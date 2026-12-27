@@ -1,0 +1,3272 @@
+<!doctype html>
+<html lang="ta"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SRI SABARI BILLING V16</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
+:root{--green:#176b45;--green2:#218456;--mint:#eaf5ee;--bg:#f4f7f5;--ink:#18251e;--muted:#738078;--line:#e5ece7;--red:#dc5555;--shadow:0 8px 24px rgba(24,65,43,.07)}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,'Noto Sans Tamil',sans-serif}.app{display:flex;min-height:100vh}.sidebar{width:235px;background:#123f2c;color:#fff;padding:22px 14px;display:flex;flex-direction:column;gap:18px}.brand{display:flex;align-items:center;gap:11px;padding:0 8px}.brand-logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#e8c77b,#fff0c5);display:grid;place-items:center;color:#17442e;font-size:22px}.brand strong{font-size:14px}.brand small{display:block;color:#b9d3c4;font-size:10px;margin-top:4px}.nav-label{font-size:10px;color:#91b6a0;padding:0 10px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#d9e9df;padding:11px;border-radius:10px;text-align:left;font:600 12px inherit;display:flex;gap:10px;cursor:pointer}.nav button.active,.nav button:hover{background:#246345;color:white}.side-foot{margin-top:auto;padding:12px;color:#a9c9b6;font-size:10px;line-height:1.7;border-top:1px solid #2b5c42}.main{flex:1;min-width:0}.topbar{height:68px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 25px;position:sticky;top:0;z-index:3}.crumb{font-size:11px;color:var(--muted)}.crumb b{display:block;color:var(--ink);font-size:16px;margin-top:3px}.content{padding:23px;max-width:1500px;margin:auto}.page{display:none}.page.active{display:block}.welcome{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.welcome h1{font-size:21px;margin:0 0 6px}.welcome p{margin:0;color:var(--muted);font-size:11px}.card{background:white;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}.box,.panel{padding:18px}.box h3,.panel h3{font-size:14px;margin:0 0 14px}.form-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-bottom:12px}.form-row.three{grid-template-columns:repeat(3,minmax(0,1fr))}.field label{display:block;font-size:11px;color:var(--muted);margin-bottom:6px}.field input,.field select{width:100%;padding:10px;border:1px solid #dfe8e1;border-radius:9px;background:#fff;font:12px inherit;min-width:0}.btn{border:0;border-radius:9px;padding:10px 14px;background:var(--green);color:white;font:700 11px inherit;cursor:pointer}.btn:hover{background:#105637}.btn.light{background:var(--mint);color:var(--green)}.btn.outline{background:#fff;color:var(--green);border:1px solid #cfe2d5}.btn.danger{background:#fff0f0;color:#b33}.actions{display:flex;flex-wrap:wrap;gap:8px}.table-wrap{overflow:auto;margin-top:12px}table{border-collapse:collapse;width:100%;font-size:11px;white-space:nowrap}th{text-align:left;color:var(--muted);background:#f8faf8;padding:11px}td{padding:10px 11px;border-bottom:1px solid #edf1ee}tr:last-child td{border-bottom:0}.empty{text-align:center;color:#9aa69e;padding:24px}.search-row{display:flex;gap:8px;margin-bottom:12px}.search-row input{flex:1;min-width:0;padding:11px;border:1px solid #dfe8e1;border-radius:9px;font:12px inherit}.notice{font-size:11px;color:var(--muted);line-height:1.6}.billing-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(290px,.8fr);gap:15px}.qty{width:65px;padding:6px;border:1px solid var(--line);border-radius:6px}.summary{background:#f8fbf9;border-radius:12px;padding:13px;margin-top:13px}.sumline{display:flex;justify-content:space-between;padding:6px 0;font-size:12px;color:#5e6b63}.sumline.total{border-top:1px solid #dce8df;margin-top:6px;padding-top:12px;font-size:17px;font-weight:800;color:var(--green)}.pay-buttons{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-top:10px}.pay-buttons button{border:1px solid #dce8df;background:white;border-radius:8px;padding:9px;font-size:11px}.pay-buttons button.selected{background:var(--mint);border-color:#69a783;color:var(--green);font-weight:700}.finish{width:100%;margin-top:10px;padding:13px}.shop-home{max-width:1050px;margin:18px auto;background:white;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}.shop-photo-frame{height:min(58vh,520px);min-height:260px;background:#edf3ee;position:relative;display:grid;place-items:center;overflow:hidden}.shop-photo-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:none}.photo-placeholder{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:9px;color:#557363;text-align:center}.photo-placeholder span{font-size:55px}.shop-media-controls{display:flex;flex-wrap:wrap;gap:9px;padding:12px 18px;background:#fbfdfb;border-bottom:1px solid var(--line)}.upload-btn{display:inline-flex;padding:9px 12px;border-radius:9px;background:var(--green);color:white;font-size:11px;font-weight:700;cursor:pointer}.upload-btn.secondary{background:var(--mint);color:var(--green)}.upload-btn.reset{background:#fff0f0;color:#a44}.shop-address{display:flex;gap:14px;padding:22px}.shop-identity{display:flex;align-items:center;gap:13px}.shop-logo-preview{width:60px;height:60px;object-fit:contain;border:1px solid var(--line);border-radius:10px;padding:4px;display:none}.shop-address h1{font-size:19px;color:var(--green);margin:0 0 8px}.shop-address p{font-size:13px;line-height:1.8;margin:0}.shop-phones{font-size:12px;color:var(--green);font-weight:700;margin-top:8px}.date{font-size:11px;color:var(--muted)}
+@media(max-width:900px){.sidebar{width:200px}.billing-layout{grid-template-columns:1fr}.content{padding:18px}}@media(max-width:650px){.app{display:block}.sidebar{width:100%;padding:10px;display:block}.nav-label,.side-foot{display:none}.nav{display:flex;overflow:auto;margin-top:10px}.nav button{white-space:nowrap;padding:9px;font-size:10px}.topbar{height:58px;padding:0 13px}.content{padding:14px 10px}.welcome h1{font-size:18px}.form-row,.form-row.three{grid-template-columns:1fr}.shop-home{margin:6px;border-radius:14px}.shop-photo-frame{height:50vh;min-height:230px}.shop-address{padding:16px}.shop-address h1{font-size:16px}.shop-address p{font-size:12px}.shop-logo-preview{width:48px;height:48px}.shop-media-controls{padding:10px}.upload-btn{font-size:10px}}
+.suggest-wrap{position:relative;flex:1;min-width:0}.suggest-wrap input{width:100%}.suggest-list{display:none;position:absolute;left:0;right:0;top:calc(100% + 3px);z-index:8;background:#fff;border:1px solid #d9e6dd;border-radius:10px;box-shadow:0 8px 22px rgba(0,0,0,.12);max-height:230px;overflow:auto}.suggest-list.show{display:block}.suggest-item{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #edf1ee;background:#fff;padding:10px 12px;font:12px inherit;cursor:pointer;color:var(--ink)}.suggest-item:hover,.suggest-item:focus{background:var(--mint)}.suggest-item small{display:block;color:var(--muted);margin-top:3px}@media print{.nav,.sidebar,.actions,button,input,select,textarea{display:none!important}.page{display:block!important}.card{box-shadow:none;break-inside:avoid}}textarea{font:12px inherit;border:1px solid #dfe8e1;border-radius:8px}
+</style></head><body><div class="app">
+<aside class="sidebar"><div class="brand"><div class="brand-logo"><img id="sidebarLogoPreview" alt="Shop logo" style="width:100%;height:100%;object-fit:contain;border-radius:12px;display:none"><span id="sidebarLogoFallback">🌿</span></div><div><strong>SRI SABARI</strong><small>GENERAL STORE • BILLING V16</small></div></div><div class="nav-label">முதன்மை மெனு / MAIN MENU</div><nav class="nav"><button class="active" data-page="dashboard">▦ Dashboard</button><button data-page="billing">🧾 Billing / விற்பனை</button><button data-page="products">📦 Products / பொருட்கள்</button><button data-page="purchase">🛒 Purchase</button><button data-page="customers">👥 Customers</button><button data-page="suppliers">🏭 Suppliers</button><button data-page="expenses">💸 Expenses</button><button data-page="outstanding">📒 Outstanding</button><button data-page="reports">📊 Reports</button><button data-page="settings">⚙️ Settings</button></nav><div class="side-foot">SRI SABARI GENERAL STORE<br>Billing • Stock • Accounts • Reports<br>V15</div></aside>
+<main class="main"><header class="topbar"><div class="crumb">SRI SABARI / <b id="pageTitle">Dashboard / முகப்பு</b></div><div class="date" id="today"></div></header><div class="content">
+<section class="page active" id="dashboard"><div class="shop-home"><div class="shop-photo-frame"><img id="shopPhotoPreview" alt="கடை புகைப்படம்"><div id="photoPlaceholder" class="photo-placeholder"><span>🏪</span><strong>கடையின் புகைப்படம்</strong><small>கீழே புகைப்படம் சேர்க்கவும்</small></div></div><div class="shop-media-controls"><label class="upload-btn" for="shopPhotoInput">📷 கடையின் புகைப்படம் சேர்க்க</label><input id="shopPhotoInput" type="file" accept="image/*" hidden><label class="upload-btn secondary" for="shopLogoInput">🌿 லோகோ சேர்க்க</label><input id="shopLogoInput" type="file" accept="image/*" hidden><button class="upload-btn reset" onclick="removeShopImages()">படங்களை நீக்க</button></div><div class="shop-address"><div>📍</div><div class="shop-identity"><img id="shopLogoPreview" class="shop-logo-preview" alt="கடை லோகோ"><div><h1>SRI SABARI GENERAL STORE</h1><p>153C/11, கற்பகசுந்தர விநாயகர் கோவில் தெரு,<br>விஷால் நகர், கிருஷ்ணாபுரம்,<br>கடையநல்லூர் – 627759.</p><div class="shop-phones">📞 9944929089 | 8608908560</div></div></div></div></div></section>
+<section class="page" id="products"><div class="welcome"><div><h1>பொருட்கள் / Products</h1><p>பொருள் பட்டியல், விலை மற்றும் இருப்பை நிர்வகிக்கவும்</p></div><div class="actions"><button class="btn light" onclick="exportProducts()">CSV Export</button><label class="btn outline" for="csvInput" style="cursor:pointer">CSV Import</label><input id="csvInput" type="file" accept=".csv,text/csv" hidden></div></div><div class="card box"><h3 id="productFormTitle">புதிய பொருள் சேர்க்க / Add Product</h3><form id="productForm"><input id="editProductId" type="hidden"><div class="form-row three"><div class="field"><label>தமிழ் பெயர் *</label><input id="pTamil" required placeholder="அரிசி"></div><div class="field"><label>English Name</label><input id="pEnglish" placeholder="Rice"></div><div class="field"><label>Brand / நிறுவனம்</label><input id="pBrand" placeholder="Brand"></div></div><div class="form-row three"><div class="field"><label>Pack Size / அளவு</label><input id="pPack" placeholder="1 kg / 500 g"></div><div class="field"><label>Unit / அலகு</label><select id="pUnit"><option value="pcs">pcs / எண்ணிக்கை</option><option value="kg">kg / கிலோ</option><option value="g">g / கிராம்</option><option value="L">L / லிட்டர்</option><option value="ml">ml / மில்லி</option><option value="pkt">pkt / பாக்கெட்</option><option value="box">box / பெட்டி</option></select></div><div class="field"><label>Barcode / குறியீடு</label><input id="pBarcode" placeholder="Barcode (optional)"></div><div class="field"><label>Expiry Date / காலாவதி தேதி</label><input id="pExpiry" type="date"></div></div><div class="form-row three"><div class="field"><label>Purchase Price / கொள்முதல் விலை *</label><input id="pPurchase" type="number" min="0" step="0.01" required value="0"></div><div class="field"><label>Sale Price / விற்பனை விலை *</label><input id="pSale" type="number" min="0" step="0.01" required value="0"></div><div class="field"><label>Opening Stock / இருப்பு *</label><input id="pStock" type="number" min="0" step="0.01" required value="0"></div><div class="field"><label>Low Stock Alert Limit</label><input id="pLowStock" type="number" min="0" step="0.01" value="5"></div></div><div class="actions"><button class="btn" type="submit" id="saveProductBtn">பொருளைச் சேமிக்கவும்</button><button class="btn outline" type="button" onclick="resetProductForm()">Clear / ரத்து</button></div></form><p class="notice">குறிப்பு: பொருள் விவரங்கள் இந்த சாதனத்தின் உலாவியில் சேமிக்கப்படும். CSV Import தலைப்புகள்: tamil,english,brand,pack,unit,purchase,sale,stock,barcode.</p></div> <div class="card box" style="margin-top:15px">
+  <h3>இருப்பு சரிசெய்தல் / Stock Adjustment</h3>
+
+  <div class="form-row three">
+    <div class="field">
+      <label>பொருளைத் தேர்வு செய்யவும்</label>
+      <select id="adjustProduct">
+        <option value="">பொருளைத் தேர்வு செய்யவும்</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>தற்போதைய இருப்பு</label>
+      <input id="adjustCurrentStock" readonly value="0">
+    </div>
+
+    <div class="field">
+      <label>சரிசெய்யும் வகை</label>
+      <select id="adjustType">
+        <option value="in">Stock In / இருப்பு கூட்டுதல்</option>
+        <option value="out">Stock Out / இருப்பு குறைத்தல்</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="form-row three">
+    <div class="field">
+      <label>அளவு</label>
+      <input id="adjustQty" type="number" min="0.01" step="0.01" placeholder="அளவு">
+    </div>
+
+    <div class="field">
+      <label>காரணம்</label>
+      <select id="adjustReason">
+        <option value="">காரணத்தைத் தேர்வு செய்யவும்</option>
+        <option value="Damaged">சேதமடைந்த பொருள்</option>
+        <option value="Expired">காலாவதியான பொருள்</option>
+        <option value="Missing">காணாமல் போனது</option>
+        <option value="Mismatch">இருப்பு வேறுபாடு</option>
+        <option value="Other">மற்றவை</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>தேதி</label>
+      <input id="adjustDate" type="date">
+    </div>
+  </div>
+
+  <div class="field">
+    <label>குறிப்புகள்</label>
+    <input id="adjustNotes" placeholder="கூடுதல் விவரம் (விருப்பம்)">
+  </div>
+
+  <div class="actions">
+  <button class="btn" type="button" onclick="saveStockAdjustment()">இருப்பைச் சரிசெய்யவும்</button>
+  <button class="btn outline" type="button" onclick="clearStockAdjustment()">Clear</button>
+</div>
+</div>
+<div class="card panel" style="margin-top:15px">
+<h3>Stock Movement Report / இருப்பு மாற்ற வரலாறு</h3>
+<div class="search-row"><input id="adjustHistorySearch" placeholder="பொருள் / காரணம் தேடுக" oninput="renderStockAdjustmentHistory()"><button class="btn light" onclick="exportStockMovements()">Excel Export</button><button class="btn outline" onclick="printStockMovements()">PDF / Print</button></div>
+<div class="table-wrap"><table><thead><tr><th>தேதி</th><th>பொருள்</th><th>வகை</th><th>அளவு</th><th>பழைய இருப்பு</th><th>புதிய இருப்பு</th><th>காரணம்</th><th>குறிப்பு</th></tr></thead><tbody id="adjustHistoryRows"><tr><td colspan="8" class="empty">பதிவுகள் இல்லை</td></tr></tbody></table></div></div>
+<div class="card panel" style="margin-top:15px"><h3>Expiry Date Tracking / காலாவதி கண்காணிப்பு</h3><div class="table-wrap"><table><thead><tr><th>பொருள்</th><th>Barcode</th><th>Expiry Date</th><th>இருப்பு</th><th>நிலை</th></tr></thead><tbody id="expiryRows"></tbody></table></div></div>
+<div class="card panel" style="margin-top:15px"><h3>Barcode Scanner / பார்கோடு ஸ்கேன்</h3>
+<div class="form-row"><div class="field"><label>Barcode உள்ளிடவும்</label><input id="barcodeLookup" placeholder="Barcode..." onkeydown="if(event.key==='Enter')lookupBarcode()"></div><div class="actions" style="align-items:end"><button class="btn" onclick="lookupBarcode()">பொருளைக் கண்டறி</button><button class="btn light" onclick="startBarcodeScanner()">Camera Scan</button><button class="btn outline" onclick="stopBarcodeScanner()">Stop</button></div></div>
+<video id="barcodeVideo" playsinline style="display:none;max-width:100%;width:360px"></video><p class="notice" id="barcodeStatus">ஆதரவு உள்ள Browser மற்றும் camera permission தேவை.</p></div>
+<div class="card panel" style="margin-top:15px"><div class="search-row"><input id="productFilter" placeholder="பொருள் பெயர் / Brand / Barcode தேடவும்..."><button class="btn light" onclick="renderProducts()">தேடுக</button></div><div class="table-wrap"><table><thead><tr><th>தமிழ் பெயர்</th><th>English</th><th>Brand</th><th>Pack</th><th>கொள்முதல்</th><th>விற்பனை</th><th>Stock</th><th>Barcode</th><th>Expiry</th><th>செயல்</th></tr></thead><tbody id="productRows"></tbody></table></div></div></section>
+<section class="page" id="billing"><div class="welcome"><div><h1>புதிய பில் / New Bill</h1><p>Product Master-ல் உள்ள பொருட்களைத் தேர்வு செய்யவும்</p></div><div class="date">Bill No: <b id="billNo"></b></div></div><div class="billing-layout"><div class="card box"><h3>வாடிக்கையாளர் விவரம் / Customer Details</h3><div class="form-row"><div class="field"><label>வாடிக்கையாளர் பெயர்</label><div class="suggest-wrap"><input id="customer" autocomplete="off" placeholder="ஒரு எழுத்து தட்டச்சு செய்யவும்"><div id="customerSuggestions" class="suggest-list"></div></div></div><div class="field"><label>மொபைல் எண்</label><input id="customerMobile" inputmode="numeric" placeholder="10 இலக்க எண்" maxlength="10" pattern="[0-9]{10}"></div></div><h3>பொருட்கள் சேர்க்க / Add Products</h3><div class="search-row"><div class="suggest-wrap"><input id="billingSearch" autocomplete="off" placeholder="ஒரு அல்லது இரண்டு எழுத்தில் பொருள் தேடவும்"><div id="billingSuggestions" class="suggest-list"></div></div><datalist id="billingProductList"></datalist><button class="btn" onclick="addFromBillingSearch()">+ சேர்க்க</button></div><div class="table-wrap"><table><thead><tr><th>பொருள்</th><th>விலை</th><th>அளவு</th><th>மொத்தம்</th><th></th></tr></thead><tbody id="cartRows"></tbody></table></div></div><div class="card box"><h3>பில் சுருக்கம் / Bill Summary</h3><div class="field"><label>தள்ளுபடி / Discount (₹)</label><input id="discount" type="number" min="0" step="0.01" value="0" oninput="renderCart()"></div><div class="summary"><div class="sumline"><span>பொருட்கள் எண்ணிக்கை</span><b id="itemCount">0</b></div><div class="sumline"><span>மொத்தம் / Subtotal</span><b id="subtotal">₹ 0.00</b></div><div class="sumline"><span>தள்ளுபடி</span><b id="discountView">₹ 0.00</b></div><div class="sumline total"><span>செலுத்த வேண்டியது</span><b id="grandTotal">₹ 0.00</b></div></div><h3 style="margin-top:18px">பணம் செலுத்தும் முறை</h3><div class="pay-buttons"><button class="selected" data-pay="Cash">💵 Cash / பணம்</button><button data-pay="UPI">📱 UPI</button><button data-pay="Bank">🏦 Bank</button><button data-pay="Credit">📒 Credit / கடன்</button></div><button class="btn finish" onclick="finishBill()">✓ பில் முடிக்க / Complete Bill</button><button class="btn outline finish" onclick="clearCart()">புதிய பில் / Clear</button></div></div></section>
+<section class="page" id="purchase"><div class="welcome"><div><h1>கொள்முதல் / Purchase</h1><p>Supplier-இடமிருந்து பொருட்கள் வாங்கி இருப்பை அதிகரிக்கவும்.</p></div><div class="date">Purchase No: <b id="purchaseNo"></b></div></div><div class="billing-layout"><div class="card box"><h3>கொள்முதல் விவரம் / Purchase Details</h3><div class="form-row"><div class="field"><label>Supplier பெயர் / Supplier</label><div class="suggest-wrap"><input id="purchaseSupplier" autocomplete="off" placeholder="பெயர் அல்லது மொபைல் எண்"><div id="purchaseSupplierSuggestions" class="suggest-list"></div></div></div><div class="field"><label>Supplier Mobile</label><input id="purchaseSupplierMobile" inputmode="numeric" placeholder="மொபைல் எண்" maxlength="10" pattern="[0-9]{10}"></div><div class="field"><label>Invoice No</label><input id="purchaseInvoice" placeholder="Supplier Bill No"></div></div><div class="form-row"><div class="field"><label>தேதி / Date</label><input id="purchaseDate" type="date"></div><div class="field"><label>குறிப்பு / Notes</label><input id="purchaseNotes" placeholder="விருப்பமான குறிப்பு"></div></div><h3>பொருட்கள் சேர்க்க / Add Products</h3><div class="search-row"><div class="suggest-wrap"><input id="purchaseSearch" autocomplete="off" placeholder="ஒரு எழுத்து தட்டச்சு செய்தாலே பொருள் பரிந்துரை வரும்"><div id="purchaseSuggestions" class="suggest-list"></div></div><button class="btn" type="button" onclick="addPurchaseFromSearch()">+ சேர்க்க</button></div><div class="table-wrap"><table><thead><tr><th>பொருள்</th><th>கொள்முதல் விலை</th><th>அளவு</th><th>மொத்தம்</th><th></th></tr></thead><tbody id="purchaseRows"></tbody></table></div></div><div class="card box"><h3>கொள்முதல் சுருக்கம்</h3><div class="summary"><div class="sumline"><span>பொருட்கள் எண்ணிக்கை</span><b id="purchaseCount">0</b></div><div class="sumline total"><span>மொத்த கொள்முதல்</span><b id="purchaseTotal">₹ 0.00</b></div></div><div class="field" style="margin-top:12px"><label>கட்டண முறை / Payment Method *</label><select id="purchasePayment"><option value="Cash">Cash / பணம்</option><option value="UPI">UPI</option><option value="Bank">Bank / வங்கி</option><option value="Credit">Credit / கடன்</option></select></div><div class="field" style="margin-top:10px"><label>செலுத்திய தொகை ₹</label><input id="purchasePaidAmount" type="number" min="0" step="0.01" value=""></div><p class="notice">கடன் கொள்முதலுக்கு செலுத்திய தொகை 0 ஆக இருக்கலாம். மீதித் தொகை Supplier நிலுவையில் சேரும்.</p><button class="btn finish" onclick="savePurchase()">✓ கொள்முதலைச் சேமிக்கவும்</button><button class="btn outline finish" onclick="clearPurchase()">புதிய கொள்முதல் / Clear</button></div></div><div class="card panel" style="margin-top:15px"><h3>கொள்முதல் வரலாறு / Purchase History</h3><div class="table-wrap"><table><thead><tr><th>No</th><th>தேதி</th><th>Supplier</th><th>Invoice</th><th>Items</th><th>மொத்தம்</th></tr></thead><tbody id="purchaseHistoryRows"></tbody></table></div></div></section><section class="page" id="customers"><div class="welcome"><div><h1>வாடிக்கையாளர்கள் / Customers</h1><p>வாடிக்கையாளர் விவரங்கள், நிலுவை மற்றும் கட்டண வரலாறு.</p></div></div><div class="card box"><h3 id="customerFormTitle">புதிய வாடிக்கையாளர் சேர்க்க</h3><input id="customerEditId" type="hidden"><div class="form-row three"><div class="field"><label>பெயர் *</label><input id="customerName" placeholder="வாடிக்கையாளர் பெயர்"></div><div class="field"><label>மொபைல்</label><input id="custMobile" inputmode="numeric" placeholder="மொபைல் எண்" maxlength="10" pattern="[0-9]{10}"></div><div class="field"><label>முகவரி</label><input id="customerAddress" placeholder="முகவரி"></div></div><div class="actions"><button class="btn" onclick="saveCustomer()">வாடிக்கையாளரைச் சேமிக்க</button><button class="btn outline" onclick="resetCustomerForm()">புதிய பதிவு</button></div></div><div class="card panel" style="margin-top:14px"><h3>வாடிக்கையாளர் பட்டியல்</h3><input id="customerFilter" placeholder="பெயர் / மொபைல் தேடுக" oninput="renderCustomers()" style="width:100%;padding:10px;border:1px solid #dfe8e1;border-radius:9px"><div class="table-wrap"><table><thead><tr><th>பெயர்</th><th>மொபைல்</th><th>முகவரி</th><th>மொத்த விற்பனை</th><th>கடன் நிலுவை</th><th>செயல்</th></tr></thead><tbody id="customerRows"></tbody></table></div></div></section><section class="page" id="suppliers"><div class="welcome"><div><h1>சப்ளையர்கள் / Suppliers</h1><p>கொள்முதல் வழங்குநர் விவரங்களைச் சேமிக்கவும்.</p></div></div><div class="card box"><h3>புதிய Supplier சேர்க்க</h3><div class="mini-form"><div class="field"><label>பெயர் *</label><input id="supplierName" placeholder="Supplier பெயர்"></div><div class="field"><label>மொபைல்</label><input id="supplierMobile" inputmode="numeric" placeholder="மொபைல் எண்" maxlength="10" pattern="[0-9]{10}"></div><div class="field"><label>முகவரி</label><input id="supplierAddress" placeholder="முகவரி"></div></div><div class="actions" style="margin-top:12px"><button class="btn" onclick="addSupplier()">Supplier சேமிக்க</button></div><div class="table-wrap"><table><thead><tr><th>பெயர்</th><th>மொபைல்</th><th>முகவரி</th><th></th></tr></thead><tbody id="supplierRows"></tbody></table></div></div></section>
+<section class="page" id="expenses"><div class="welcome"><div><h1>செலவுகள் / Expenses</h1><p>கடை தினசரி செலவுகளைப் பதிவு செய்யவும்.</p></div></div><div class="card box"><h3>புதிய செலவு</h3><div class="mini-form"><div class="field"><label>தேதி</label><input id="expenseDate" type="date"></div><div class="field"><label>செலவு வகை</label><select id="expenseType"><option>வாடகை</option><option>மின்சாரம்</option><option>போக்குவரத்து</option><option>சம்பளம்</option><option>இதர செலவு</option></select></div><div class="field"><label>தொகை ₹</label><input id="expenseAmount" type="number" min="0.01" step="0.01"></div></div><div class="field" style="margin-top:10px"><label>குறிப்பு</label><input id="expenseNote" placeholder="செலவு விவரம்"></div><div class="actions" style="margin-top:12px"><button class="btn" onclick="addExpense()">செலவைச் சேமிக்க</button></div><div class="table-wrap"><table><thead><tr><th>தேதி</th><th>வகை</th><th>குறிப்பு</th><th>தொகை</th><th></th></tr></thead><tbody id="expenseRows"></tbody></table></div></div></section>
+<section class="page" id="outstanding"><div class="welcome"><div><h1>நிலுவைக் கணக்கு / Outstanding</h1><p>கடன் விற்பனை மற்றும் பெறப்பட்ட தொகை விவரம்.</p></div></div><div class="card box"><div class="stat-grid"><div class="stat-tile">மொத்த கடன் விற்பனை<b id="creditSalesTotal">₹ 0.00</b></div><div class="stat-tile">பெறப்பட்ட தொகை<b id="receivedTotal">₹ 0.00</b></div><div class="stat-tile">நிலுவை<b id="balanceTotal">₹ 0.00</b></div></div><h3 style="margin-top:18px">வாடிக்கையாளர் தொகை பெறுதல்</h3><div class="mini-form"><div class="field"><label>வாடிக்கையாளர்</label><select id="receiveCustomer" class="input">
+<option value="">வாடிக்கையாளரைத் தேர்வு செய்யவும்</option>
+</select></div><div class="field"><label>பெறும் தொகை ₹</label><input id="receiveAmount" type="number" min="0.01" step="0.01"></div><div class="field"><label>தேதி</label><input id="receiveDate" type="date"></div></div><div class="actions" style="margin-top:12px">
+<button class="btn" onclick="receivePayment()">தொகை சேமிக்க</button>
+<button class="btn light" onclick="printOutstandingStatement()">Print Statement</button>
+</div><div class="table-wrap"><table><thead><tr><th>வாடிக்கையாளர்</th><th>பில் எண்</th><th>தேதி</th><th>பில் தொகை</th><th>செலுத்தியது</th><th>நிலுவை</th></tr></thead><tbody id="outstandingRows"></tbody></table></div></div></section>
+<section class="page" id="settings"><div class="welcome"><div><h1>அமைப்புகள் / Settings</h1><p>கடை விவரங்கள் மற்றும் தரவு காப்புப்பிரதி.</p></div></div><div class="card box"><h3>கடை விவரங்கள்</h3><div class="mini-form"><div class="field"><label>கடை பெயர்</label><input id="setShopName" value="SRI SABARI GENERAL STORE"></div><div class="field"><label>தொலைபேசி 1</label><input id="setPhone1" value="9944929089"></div><div class="field"><label>தொலைபேசி 2</label><input id="setPhone2" value="8608908560"></div></div><div class="field" style="margin-top:10px"><label>முகவரி</label><input id="setAddress" value="153C/11, கற்பகசுந்தர விநாயகர் கோவில் தெரு, விஷால் நகர், கிருஷ்ணாபுரம், கடையநல்லூர் – 627759"></div><div class="actions" style="margin-top:12px"><button class="btn" onclick="saveSettings()">அமைப்புகளைச் சேமிக்க</button><button class="btn light" onclick="backupData()">Backup JSON</button><label class="btn outline" for="restoreInput" style="cursor:pointer">Restore JSON</label><input id="restoreInput" type="file" accept="application/json,.json" hidden></div><p class="notice">Backup கோப்பை பாதுகாப்பாக வைத்துக்கொள்ளவும். Restore செய்தால் தற்போதைய தரவு மாற்றப்படும்.</p></div>
+<div class="card box" style="margin-top:15px"><h3>Excel / PDF / Security</h3>
+<div class="actions"><button class="btn light" onclick="exportAllExcel()">Excel Export</button><button class="btn outline" onclick="printAllReports()">PDF Reports / Print</button></div>
+<div class="form-row" style="margin-top:12px"><div class="field"><label>Login PIN (4–8 இலக்கங்கள்)</label><input id="securityPin" type="password" inputmode="numeric" maxlength="8"></div><div class="field"><label>PIN உறுதிப்படுத்தவும்</label><input id="securityPinConfirm" type="password" inputmode="numeric" maxlength="8"></div></div>
+<div class="actions"><button class="btn" onclick="setSecurityPin()">PIN சேமிக்கவும்</button><button class="btn danger" onclick="removeSecurityPin()">PIN நீக்கவும்</button></div>
+<p class="notice">PIN பாதுகாப்பு இந்த Browser/Device-இல் மட்டுமே. Backup அவசியம்.</p></div>
+<div class="card box" style="margin-top:15px"><h3>Firebase Sync / மொபைல் - கணினி ஒத்திசைவு</h3>
+<p class="notice">Firebase Web App Config, Email/Password Authentication மற்றும் Firestore Rules தேவை. ஒரே Firebase account-ஐ மொபைல்/கணினி இரண்டிலும் பயன்படுத்தவும்.</p>
+<div class="field"><label>Firebase Web App Config JSON</label><textarea id="firebaseConfigInput" rows="5" style="width:100%;padding:10px" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}'></textarea></div>
+<div class="form-row"><div class="field"><label>Firebase Email</label><input id="firebaseEmail" type="email" placeholder="உங்கள் Firebase login email"></div><div class="field"><label>Password</label><input id="firebasePassword" type="password" placeholder="Firebase password"></div></div>
+<div class="actions"><button class="btn" onclick="saveFirebaseConfig()">Config சேமிக்கவும்</button><button class="btn light" onclick="firebaseSignIn(false)">Login</button><button class="btn outline" onclick="firebaseSignIn(true)">புதிய கணக்கு</button><button class="btn" onclick="firebaseSyncNow()">Cloud-க்கு Upload</button><button class="btn light" onclick="firebaseRestoreNow()">Cloud-இலிருந்து Restore</button></div><p id="firebaseStatus" class="notice">Firebase Config அமைக்கப்படவில்லை.</p></div>
+</section>
+<section class="page" id="reports"><div class="welcome"><div><h1>அறிக்கைகள் / Reports</h1><p>சேமிக்கப்பட்ட விற்பனை விவரங்கள்</p></div></div><div class="card panel" style="margin-bottom:14px"><h3>கணக்கு சுருக்கம்</h3><div class="form-row three"><div><small>இன்றைய விற்பனை</small><h2 id="reportToday">₹ 0.00</h2></div><div><small>மொத்த விற்பனை</small><h2 id="reportTotal">₹ 0.00</h2></div><div><small>மொத்த செலவு</small><h2 id="reportExpenses">₹ 0.00</h2></div></div></div><div class="card panel"><h3>விற்பனை வரலாறு / Sales History</h3><div class="table-wrap"><table><thead><tr><th>Bill No</th><th>தேதி</th><th>வாடிக்கையாளர்</th><th>Items</th><th>மொத்தம்</th><th>Payment</th><th>Print</th></tr></thead><tbody id="salesRows"></tbody></table></div></div><div class="card panel" style="margin-top:14px">
+  <h3>கொள்முதல் அறிக்கை / Purchase Report</h3>
+
+  <div class="form-row three">
+    <div class="field">
+      <label>தொடக்க தேதி</label>
+      <input type="date" id="purchaseReportFrom">
+    </div>
+    <div class="field">
+      <label>முடிவு தேதி</label>
+      <input type="date" id="purchaseReportTo">
+    </div>
+    <div class="field">
+      <label>வழங்குநர் பெயர்</label>
+      <input type="text" id="purchaseReportSupplier" placeholder="Supplier பெயர்">
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn" onclick="renderPurchaseReport()">பார்க்க</button>
+    <button class="btn light" onclick="clearPurchaseReport()">அனைத்தும்</button>
+  </div>
+
+  <h3>மொத்த கொள்முதல்: <span id="purchaseReportTotal">₹ 0.00</span></h3>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Purchase No</th>
+          <th>தேதி</th>
+          <th>Supplier</th>
+          <th>Invoice</th>
+          <th>Items</th>
+          <th>தொகை</th>
+        </tr>
+      </thead>
+      <tbody id="purchaseReportRows"></tbody>
+    </table>
+  </div>
+</div><div class="card panel" style="margin-top:14px">
+  <h3>லாப அறிக்கை / Profit Report</h3>
+
+  <div class="form-row two">
+    <div class="field">
+      <label>தொடக்க தேதி</label>
+      <input type="date" id="profitReportFrom">
+    </div>
+    <div class="field">
+      <label>முடிவு தேதி</label>
+      <input type="date" id="profitReportTo">
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn" onclick="renderProfitReport()">பார்க்க</button>
+    <button class="btn light" onclick="clearProfitReport()">அனைத்தும்</button>
+  </div>
+
+  <div class="form-row two" style="margin-top:14px">
+    <div><small>மொத்த விற்பனை</small><h3 id="profitSales">₹ 0.00</h3></div>
+    <div><small>விற்ற பொருட்களின் கொள்முதல் செலவு</small><h3 id="profitCost">₹ 0.00</h3></div>
+    <div><small>மொத்த லாபம்</small><h3 id="profitAmount">₹ 0.00</h3></div>
+    <div><small>லாப சதவீதம்</small><h3 id="profitPercent">0%</h3></div>
+  </div>
+
+  <p class="notice" id="profitNotice">
+    புதிய பில்களில் சேமிக்கப்பட்ட கொள்முதல் விலையை வைத்து லாபம் கணக்கிடப்படும்.
+  </p>
+</div>
+<div class="card panel" style="margin-top:14px">
+  <h3>செலவு அறிக்கை / Expense Report</h3>
+  <div class="form-row three">
+    <div class="field">
+      <label>தொடக்க தேதி</label>
+      <input type="date" id="expenseReportFrom">
+    </div>
+    <div class="field">
+      <label>முடிவு தேதி</label>
+      <input type="date" id="expenseReportTo">
+    </div>
+    <div class="field">
+      <label>செலவு வகை</label>
+      <input type="text" id="expenseReportType" placeholder="செலவு வகை">
+    </div>
+  </div>
+  <div class="actions">
+    <button class="btn" onclick="renderExpenseReport()">பார்க்க</button>
+    <button class="btn light" onclick="clearExpenseReport()">அனைத்தும்</button>
+  </div>
+  <h3>மொத்த செலவு: <span id="expenseReportTotal">₹ 0.00</span></h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>தேதி</th><th>செலவு வகை</th><th>விவரம்</th><th>தொகை</th></tr>
+      </thead>
+      <tbody id="expenseReportRows"></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card panel" style="margin-top:14px">
+  <h3>தினசரி வசூல் அறிக்கை / Daily Collection Report</h3>
+  <div class="form-row two">
+    <div class="field"><label>தொடக்க தேதி</label><input type="date" id="collectionReportFrom"></div>
+    <div class="field"><label>முடிவு தேதி</label><input type="date" id="collectionReportTo"></div>
+  </div>
+  <div class="actions">
+    <button class="btn" onclick="renderDailyCollectionReport()">பார்க்க</button>
+    <button class="btn light" onclick="clearDailyCollectionReport()">அனைத்தும்</button>
+  </div>
+  <div class="form-row two" style="margin-top:14px">
+    <div><small>Cash வசூல்</small><h3 id="collectionCash">₹ 0.00</h3></div>
+    <div><small>UPI வசூல்</small><h3 id="collectionUPI">₹ 0.00</h3></div>
+    <div><small>Bank வசூல்</small><h3 id="collectionBank">₹ 0.00</h3></div>
+    <div><small>கடன் வசூல்</small><h3 id="collectionCredit">₹ 0.00</h3></div>
+  </div>
+  <h3>மொத்த வசூல்: <span id="collectionGrandTotal">₹ 0.00</span></h3>
+  <p class="notice">Credit பில்கள் விற்பனை நேரத்தில் வசூலாகக் கணக்கிடப்படாது. பின்னர் பெறப்பட்ட தொகை கடன் வசூலாகக் கணக்கிடப்படும்.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>தேதி</th><th>விவரம்</th><th>வாடிக்கையாளர்</th><th>வசூல் வகை</th><th>தொகை</th></tr></thead>
+    <tbody id="collectionReportRows"></tbody>
+  </table></div>
+</div>
+
+<div class="card panel" style="margin-top:14px">
+  <h3>சப்ளையர் கட்டண அறிக்கை / Supplier Payment Report</h3>
+  <div class="form-row three">
+    <div class="field"><label>தொடக்க தேதி</label><input type="date" id="supplierPayReportFrom"></div>
+    <div class="field"><label>முடிவு தேதி</label><input type="date" id="supplierPayReportTo"></div>
+    <div class="field"><label>Supplier பெயர்</label><input type="text" id="supplierPayReportName" list="supplierPayReportNames" placeholder="Supplier பெயர்"></div>
+    <datalist id="supplierPayReportNames"></datalist>
+  </div>
+  <div class="form-row two">
+    <div class="field"><label>Payment Mode</label><select id="supplierPayReportMode"><option value="">அனைத்தும்</option><option value="Cash">Cash</option><option value="UPI">UPI</option><option value="Bank">Bank</option></select></div>
+  </div>
+  <div class="actions">
+    <button class="btn" onclick="renderSupplierPaymentReport()">பார்க்க</button>
+    <button class="btn light" onclick="clearSupplierPaymentReport()">அனைத்தும்</button>
+  </div>
+  <div class="form-row two" style="margin-top:14px">
+    <div><small>Cash செலுத்தியது</small><h3 id="supplierPayReportCash">₹ 0.00</h3></div>
+    <div><small>UPI செலுத்தியது</small><h3 id="supplierPayReportUPI">₹ 0.00</h3></div>
+    <div><small>Bank செலுத்தியது</small><h3 id="supplierPayReportBank">₹ 0.00</h3></div>
+    <div><small>மொத்தம் செலுத்தியது</small><h3 id="supplierPayReportTotal">₹ 0.00</h3></div>
+  </div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Receipt No</th><th>தேதி</th><th>Supplier</th><th>Payment Mode</th><th>குறிப்பு</th><th>தொகை</th></tr></thead>
+    <tbody id="supplierPayReportRows"></tbody>
+  </table></div>
+</div>
+
+<div class="card panel" style="margin-top:14px">
+  <h3>வாடிக்கையாளர் பணம் பெறுதல் அறிக்கை / Customer Payment Report</h3>
+  <div class="form-row three">
+    <div class="field"><label>தொடக்க தேதி</label><input type="date" id="customerPayReportFrom"></div>
+    <div class="field"><label>முடிவு தேதி</label><input type="date" id="customerPayReportTo"></div>
+    <div class="field"><label>வாடிக்கையாளர் பெயர்</label><input type="text" id="customerPayReportName" list="customerPayReportNames" placeholder="வாடிக்கையாளர் பெயர்"></div>
+    <datalist id="customerPayReportNames"></datalist>
+  </div>
+  <div class="form-row two">
+    <div class="field"><label>Payment Mode</label><select id="customerPayReportMode"><option value="">அனைத்தும்</option><option value="Cash">Cash</option><option value="UPI">UPI</option><option value="Bank">Bank</option></select></div>
+  </div>
+  <div class="actions">
+    <button class="btn" onclick="renderCustomerPaymentReport()">பார்க்க</button>
+    <button class="btn light" onclick="clearCustomerPaymentReport()">அனைத்தும்</button>
+  </div>
+  <div class="form-row two" style="margin-top:14px">
+    <div><small>Cash வசூல்</small><h3 id="customerPayReportCash">₹ 0.00</h3></div>
+    <div><small>UPI வசூல்</small><h3 id="customerPayReportUPI">₹ 0.00</h3></div>
+    <div><small>Bank வசூல்</small><h3 id="customerPayReportBank">₹ 0.00</h3></div>
+    <div><small>மொத்தம் பெற்ற தொகை</small><h3 id="customerPayReportTotal">₹ 0.00</h3></div>
+  </div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Receipt No</th><th>தேதி</th><th>வாடிக்கையாளர்</th><th>Payment Mode</th><th>தொகை</th></tr></thead>
+    <tbody id="customerPayReportRows"></tbody>
+  </table></div>
+</div><!-- STOCK REPORT -->
+
+<div class="card panel" style="margin-top:14px">
+
+ <h3>இருப்பு அறிக்கை / Stock Report</h3>
+
+ <div class="form-row three">
+
+  <div class="field">
+   <label>பொருள் தேடல்</label>
+   <input type="text" id="stockReportSearch"
+    placeholder="தமிழ் / English / Barcode">
+  </div>
+
+  <div class="field">
+   <label>குறைந்த இருப்பு அளவு</label>
+   <input type="number" id="stockLowLimit"
+    value="5" min="0" step="0.01">
+  </div>
+
+  <div class="field">
+   <label>இருப்பு வகை</label>
+   <select id="stockReportFilter">
+    <option value="">அனைத்தும்</option>
+    <option value="available">இருப்பு உள்ளவை</option>
+    <option value="low">குறைந்த இருப்பு</option>
+    <option value="zero">இருப்பு இல்லை</option>
+   </select>
+  </div>
+
+ </div>
+
+ <div class="actions">
+  <button class="btn" onclick="renderStockReport()">பார்க்க</button>
+  <button class="btn light" onclick="clearStockReport()">அனைத்தும்</button>
+ </div>
+
+ <div class="form-row three" style="margin-top:14px">
+
+  <div>
+   <small>மொத்த பொருட்கள்</small>
+   <h3 id="stockProductCount">0</h3>
+  </div>
+
+  <div>
+   <small>மொத்த இருப்பு அளவு</small>
+   <h3 id="stockTotalQty">0.00</h3>
+  </div>
+
+  <div>
+   <small>மொத்த Stock Value</small>
+   <h3 id="stockTotalValue">₹ 0.00</h3>
+  </div>
+
+ </div>
+
+ <div class="table-wrap">
+  <table>
+   <thead>
+    <tr>
+     <th>பொருள்</th>
+     <th>Brand</th>
+     <th>Unit</th>
+     <th>கொள்முதல் அளவு</th>
+     <th>விற்பனை அளவு</th>
+     <th>தற்போதைய இருப்பு</th>
+     <th>கொள்முதல் விலை</th>
+     <th>இருப்பு மதிப்பு</th>
+     <th>நிலை</th>
+    </tr>
+   </thead>
+
+   <tbody id="stockReportRows"></tbody>
+  </table>
+ </div>
+
+</div>
+</section>
+
+</div></main></div>
+<script>
+function renderStockReport(){
+
+ const host=document.getElementById('stockReportRows');
+ if(!host)return;
+
+ const search=(document.getElementById('stockReportSearch')?.value||'')
+  .trim().toLocaleLowerCase('ta-IN');
+
+ const limit=Math.max(0,Number(document.getElementById('stockLowLimit')?.value)||0);
+ const filter=document.getElementById('stockReportFilter')?.value||'';
+
+ const num=v=>Number(v)||0;
+
+ const fmt=v=>'₹ '+num(v).toFixed(2);
+
+ const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[c]));
+
+ // மொத்த இருப்பு சுருக்கம்
+ let totalQty=0;
+ let totalValue=0;
+
+ products.forEach(p=>{
+  const stock=num(p.stock);
+  totalQty+=stock;
+  totalValue+=stock*num(p.purchase);
+ });
+
+ document.getElementById('stockProductCount').textContent=products.length;
+ document.getElementById('stockTotalQty').textContent=totalQty.toFixed(2);
+ document.getElementById('stockTotalValue').textContent=fmt(totalValue);
+
+ // பொருள் பட்டியல்
+ let rows=products.map(p=>{
+
+  const stock=num(p.stock);
+  const purchasePrice=num(p.purchase);
+
+  const purchased=purchases.reduce((sum,rec)=>
+   sum+(rec.items||[]).reduce((s,x)=>
+    s+(String(x.id)===String(p.id)?num(x.qty):0),0),0);
+
+  const sold=sales.reduce((sum,rec)=>
+   sum+(rec.items||[]).reduce((s,x)=>
+    s+(String(x.id)===String(p.id)?num(x.qty):0),0),0);
+
+  const value=stock*purchasePrice;
+
+  let status=stock<=0?'இருப்பு இல்லை':
+   stock<=limit?'குறைந்த இருப்பு':'போதுமான இருப்பு';
+
+  return {
+   p,stock,purchased,sold,purchasePrice,value,status
+  };
+
+ });
+
+ // தேடல்
+ if(search){
+  rows=rows.filter(r=>{
+   const p=r.p;
+   const text=[p.tamil,p.english,p.brand,p.barcode]
+    .join(' ').toLocaleLowerCase('ta-IN');
+   return text.includes(search);
+  });
+ }
+
+ // இருப்பு வகை
+ if(filter==='available'){
+  rows=rows.filter(r=>r.stock>0);
+ }
+ if(filter==='low'){
+  rows=rows.filter(r=>r.stock>0&&r.stock<=limit);
+ }
+ if(filter==='zero'){
+  rows=rows.filter(r=>r.stock<=0);
+ }
+
+ if(!rows.length){
+  host.innerHTML='<tr><td colspan="9">பொருட்கள் இல்லை</td></tr>';
+  return;
+ }
+
+ host.innerHTML=rows.map(r=>`
+  <tr>
+   <td>${safe(r.p.tamil||r.p.english||'-')}</td>
+   <td>${safe(r.p.brand||'-')}</td>
+   <td>${safe(r.p.unit||'-')}</td>
+   <td>${r.purchased.toFixed(2)}</td>
+   <td>${r.sold.toFixed(2)}</td>
+   <td>${r.stock.toFixed(2)}</td>
+   <td>${fmt(r.purchasePrice)}</td>
+   <td>${fmt(r.value)}</td>
+   <td>${r.status}</td>
+  </tr>
+ `).join('');
+
+}
+
+
+function clearStockReport(){
+
+ document.getElementById('stockReportSearch').value='';
+ document.getElementById('stockLowLimit').value=5;
+ document.getElementById('stockReportFilter').value='';
+
+ renderStockReport();
+
+}
+const KEYS={products:'sriSabariV15Products',sales:'sriSabariV15Sales',purchases:'sriSabariV15Purchases',customers:'sriSabariV15Customers',adjustments:'sriSabariV15StockAdjustments'};const read=(k,d=[])=>{try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(d))}catch{return d}};const write=(k,v)=>localStorage.setItem(k,JSON.stringify(v));let products=read(KEYS.products),sales=read(KEYS.sales),purchases=read(KEYS.purchases),customers=read(KEYS.customers),cart=[],purchaseCart=[],payment='Cash',editingId='';let nextBill=Number(localStorage.getItem('sriSabariV15NextBill')||125);const titles={dashboard:'Dashboard / முகப்பு',billing:'Billing / விற்பனை',products:'Products / பொருட்கள்',purchase:'Purchase / கொள்முதல்',customers:'Customers / வாடிக்கையாளர்கள்',suppliers:'Suppliers / சப்ளையர்கள்',expenses:'Expenses / செலவுகள்',outstanding:'Outstanding / நிலுவை',reports:'Reports / அறிக்கைகள்',settings:'Settings / அமைப்புகள்'};document.getElementById('today').textContent=fmtDate(new Date().toISOString().slice(0,10));let stockAdjustments=read(KEYS.adjustments);
+
+function loadAdjustmentProducts(){
+ const select=document.getElementById('adjustProduct');
+ if(!select)return;
+
+ select.innerHTML='<option value="">பொருளைத் தேர்வு செய்யவும்</option>';
+
+ products.forEach(p=>{
+  const name=p.tamil||p.english||'பொருள்';
+  select.innerHTML+=`<option value="${esc(p.id)}">${esc(name)}</option>`;
+ });
+}
+
+document.getElementById('adjustProduct')?.addEventListener('change',function(){
+ const p=products.find(x=>String(x.id)===String(this.value));
+ document.getElementById('adjustCurrentStock').value=p?Number(p.stock||0).toFixed(2):'0';
+});
+
+document.getElementById('adjustDate').value=new Date().toISOString().slice(0,10);function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('pageTitle').textContent=titles[id];window.scrollTo(0,0);if(id==='products'){
+ renderProducts();
+ loadAdjustmentProducts();
+ renderStockAdjustmentHistory();
+ renderExpiryTracking();
+}if(id==='billing')refreshProductChoices();if(id==='reports'){renderSales();renderPurchaseReport();renderProfitReport();renderExpenseReport();renderDailyCollectionReport();renderSupplierPaymentReport();  renderCustomerPaymentReport();
+renderStockReport();
+}
+
+if(id==='purchase'){renderPurchaseHistory();document.getElementById('purchaseNo').textContent='PUR-'+String(purchases.length+1).padStart(5,'0')}if(id==='suppliers')renderSuppliers();if(id==='expenses')renderExpenses();if(id==='outstanding')renderOutstanding()}function clearStockAdjustment(){
+ document.getElementById('adjustProduct').value='';
+ document.getElementById('adjustCurrentStock').value='0';
+ document.getElementById('adjustType').value='in';
+ document.getElementById('adjustQty').value='';
+ document.getElementById('adjustReason').value='';
+ document.getElementById('adjustDate').value=new Date().toISOString().slice(0,10);
+ document.getElementById('adjustNotes').value='';
+}function saveStockAdjustment(){
+
+ const productId=document.getElementById('adjustProduct').value;
+ const type=document.getElementById('adjustType').value;
+ const qty=Number(document.getElementById('adjustQty').value);
+ const reason=document.getElementById('adjustReason').value;
+ const date=document.getElementById('adjustDate').value;
+ const notes=document.getElementById('adjustNotes').value.trim();
+
+ if(!productId){
+  alert('பொருளைத் தேர்வு செய்யவும்.');
+  return;
+ }
+
+ if(!(qty>0)){
+  alert('சரியான அளவை உள்ளிடவும்.');
+  return;
+ }
+
+ if(!reason){
+  alert('காரணத்தைத் தேர்வு செய்யவும்.');
+  return;
+ }
+
+ if(!date){
+  alert('தேதியைத் தேர்வு செய்யவும்.');
+  return;
+ }
+
+ const p=products.find(x=>String(x.id)===String(productId));
+
+ if(!p){
+  alert('பொருள் கிடைக்கவில்லை.');
+  return;
+ }
+
+ const previousStock=Number(p.stock||0);
+
+ if(type==='out' && qty>previousStock){
+  alert('இருப்பு போதவில்லை. தற்போதைய இருப்பு: '+previousStock);
+  return;
+ }
+
+ const newStock=Number(
+  (type==='in'?previousStock+qty:previousStock-qty).toFixed(3)
+ );
+
+ p.stock=newStock;
+
+ const record={
+  id:uid(),
+  productId:p.id,
+  productName:p.tamil||p.english||'பொருள்',
+  direction:type,
+  qty,
+  previousStock,
+  newStock,
+  reason,
+  notes,
+  date,
+  createdAt:new Date().toISOString()
+ };
+
+ stockAdjustments.unshift(record);
+
+ write(KEYS.adjustments,stockAdjustments);
+ write(KEYS.products,products);
+
+ renderProducts();
+ loadAdjustmentProducts();
+ renderStockAdjustmentHistory();
+
+ document.getElementById('adjustProduct').value=productId;
+ document.getElementById('adjustCurrentStock').value=newStock.toFixed(2);
+ document.getElementById('adjustQty').value='';
+ document.getElementById('adjustReason').value='';
+ document.getElementById('adjustNotes').value='';
+
+ alert('இருப்பு சரிசெய்யப்பட்டது.\nபுதிய இருப்பு: '+newStock.toFixed(2));
+}document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));function money(n){return '₹ '+Number(n||0).toFixed(2)}function fmtDate(v){if(!v)return '';const m=String(v).match(/^(\d{4})-(\d{2})-(\d{2})/);return m?`${m[3]}-${m[2]}-${m[1]}`:String(v)}function uid(){return 'P'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function resetProductForm(){document.getElementById('productForm').reset();document.getElementById('editProductId').value='';document.getElementById('productFormTitle').textContent='புதிய பொருள் சேர்க்க / Add Product';document.getElementById('saveProductBtn').textContent='பொருளைச் சேமிக்கவும்';document.getElementById('pPurchase').value=0;document.getElementById('pSale').value=0;document.getElementById('pStock').value=0}
+document.getElementById('productForm').addEventListener('submit',e=>{e.preventDefault();const id=document.getElementById('editProductId').value;const p={id:id||uid(),tamil:document.getElementById('pTamil').value.trim(),english:document.getElementById('pEnglish').value.trim(),brand:document.getElementById('pBrand').value.trim(),pack:document.getElementById('pPack').value.trim(),unit:document.getElementById('pUnit').value,barcode:document.getElementById('pBarcode').value.trim(),expiry:document.getElementById('pExpiry')?.value||'',lowStockLimit:Number(document.getElementById('pLowStock')?.value||5),purchase:Number(document.getElementById('pPurchase').value),sale:Number(document.getElementById('pSale').value),stock:Number(document.getElementById('pStock').value)};if(id){const ix=products.findIndex(x=>x.id===id);if(ix>=0)products[ix]=p}else products.push(p);write(KEYS.products,products);resetProductForm();renderProducts();refreshProductChoices();alert('பொருள் சேமிக்கப்பட்டது / Product saved')});function renderProducts(){const q=(document.getElementById('productFilter').value||'').toLocaleLowerCase();const list=products.filter(p=>[p.tamil,p.english,p.brand,p.barcode].join(' ').toLocaleLowerCase().includes(q));document.getElementById('productRows').innerHTML=list.length?list.map(p=>`<tr><td>${esc(p.tamil)}</td><td>${esc(p.english)}</td><td>${esc(p.brand)}</td><td>${esc(p.pack)}</td><td>${money(p.purchase)}</td><td>${money(p.sale)}</td><td>${Number(p.stock).toFixed(2)} ${esc(p.unit)}</td><td>${esc(p.barcode)}</td><td>${esc(fmtDate(p.expiry||""))}</td><td><button class="btn light" onclick="editProduct('${p.id}')">திருத்து</button> <button class="btn danger" onclick="deleteProduct('${p.id}')">நீக்கு</button></td></tr>`).join(''):'<tr><td colspan="10" class="empty">பொருட்கள் இல்லை. முதலில் புதிய பொருளைச் சேர்க்கவும்.</td></tr>'}function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}document.getElementById('productFilter').addEventListener('input',renderProducts);function editProduct(id){const p=products.find(x=>x.id===id);if(!p)return;document.getElementById('editProductId').value=p.id;for(const [id2,val] of Object.entries({pTamil:p.tamil,pEnglish:p.english,pBrand:p.brand,pPack:p.pack,pUnit:p.unit,pBarcode:p.barcode,pExpiry:p.expiry||'',pLowStock:p.lowStockLimit??5,pPurchase:p.purchase,pSale:p.sale,pStock:p.stock}))document.getElementById(id2).value=val??'';document.getElementById('productFormTitle').textContent='பொருளைத் திருத்தவும் / Edit Product';document.getElementById('saveProductBtn').textContent='மாற்றத்தைச் சேமிக்கவும்';window.scrollTo(0,0)}function deleteProduct(id){if(!confirm('இந்தப் பொருளை நீக்கவா?'))return;products=products.filter(p=>p.id!==id);write(KEYS.products,products);renderProducts();refreshProductChoices()}
+function refreshProductChoices(){document.getElementById('billingProductList').innerHTML=products.map(p=>`<option value="${esc(p.tamil+' / '+p.english)}"></option><option value="${esc(p.barcode)}"></option>`).join('')}function addFromBillingSearch(){const m=productMatches(document.getElementById('billingSearch').value);if(!m.length){alert('இந்தப் பொருள் Product Master-ல் இல்லை.');return}addProductToBill(m[0].p)}function renderCart(){const body=document.getElementById('cartRows');body.innerHTML=cart.length?cart.map((x,i)=>`<tr><td>${esc(x.name)}</td><td>${money(x.price)}</td><td><input class="qty" type="number" min="0.01" step="0.01" value="${x.qty}" onchange="setQty(${i},this.value)"> ${esc(x.unit)}</td><td>${money(x.price*x.qty)}</td><td><button class="btn danger" onclick="removeItem(${i})">×</button></td></tr>`).join(''):'<tr><td colspan="5" class="empty">இன்னும் பொருட்கள் சேர்க்கப்படவில்லை</td></tr>';const sub=cart.reduce((s,x)=>s+x.price*x.qty,0),disc=Math.min(sub,Math.max(0,Number(document.getElementById('discount').value)||0));document.getElementById('itemCount').textContent=cart.length;document.getElementById('subtotal').textContent=money(sub);document.getElementById('discountView').textContent=money(disc);document.getElementById('grandTotal').textContent=money(sub-disc)}function setQty(i,v){const q=Number(v),p=products.find(x=>x.id===cart[i].id);if(!(q>0)){cart.splice(i,1)}else if(p&&q>p.stock){alert('இருப்பு போதவில்லை. இருப்பு: '+p.stock);cart[i].qty=p.stock}else cart[i].qty=q;renderCart()}function removeItem(i){cart.splice(i,1);renderCart()}function clearCart(){cart=[];document.getElementById('discount').value=0;document.getElementById('customer').value='';document.getElementById('customerMobile').value='';renderCart()}document.querySelectorAll('[data-pay]').forEach(b=>b.addEventListener('click',()=>{payment=b.dataset.pay;document.querySelectorAll('[data-pay]').forEach(x=>x.classList.toggle('selected',x===b))}));function finishBill(){if(!cart.length){alert('முதலில் பொருட்களைச் சேர்க்கவும்');return}for(const x of cart){const p=products.find(y=>y.id===x.id);if(!p||x.qty>p.stock){alert('Stock மாற்றப்பட்டுள்ளது. '+x.name+' இருப்பைச் சரிபார்க்கவும்.');return}}const subtotal=cart.reduce((s,x)=>s+x.price*x.qty,0),discount=Math.min(subtotal,Math.max(0,Number(document.getElementById('discount').value)||0)),bill={no:'SB-'+String(nextBill).padStart(5,'0'),date:new Date().toISOString(),customer:document.getElementById('customer').value.trim()||'Cash Customer',mobile:document.getElementById('customerMobile').value.trim(),items:cart.map(x=>{
+ const p=products.find(y=>y.id===x.id);
+ return {...x,cost:Number(p?.purchase||0)};
+}),subtotal,discount,total:subtotal-discount,payment};for(const x of cart){const p=products.find(y=>y.id===x.id);p.stock=Number((p.stock-x.qty).toFixed(3))}sales.unshift(bill);if(bill.customer!=='Cash Customer'&&!customers.some(c=>normText(c.name)===normText(bill.customer))){customers.push({name:bill.customer,mobile:bill.mobile});write(KEYS.customers,customers)}else if(bill.customer!=='Cash Customer'){const ci=customers.findIndex(c=>normText(c.name)===normText(bill.customer));if(ci>=0&&bill.mobile)customers[ci].mobile=bill.mobile;write(KEYS.customers,customers)}nextBill++;write(KEYS.products,products);write(KEYS.sales,sales);localStorage.setItem('sriSabariV15NextBill',nextBill);alert('பில் சேமிக்கப்பட்டது: '+bill.no+'\nமொத்தம்: '+money(bill.total)+'\nStock தானாகக் குறைக்கப்பட்டது.');clearCart();document.getElementById('billNo').textContent='SB-'+String(nextBill).padStart(5,'0');renderProducts()}function renderSales(){document.getElementById('salesRows').innerHTML=sales.length?sales.map((s,i)=>`<tr><td>${s.no}</td><td>${new Date(s.date).toLocaleDateString('ta-IN')}</td><td>${esc(s.customer)}</td><td>${s.items.length}</td><td>${money(s.total)}</td><td>${s.payment}</td><td><button class="btn light" onclick="printBill(${i})">Print</button></td></tr>`).join(''):'<tr><td colspan="7" class="empty">விற்பனை பதிவுகள் இல்லை</td></tr>'}function printBill(i){const s=sales[i],rows=s.items.map(x=>`<tr><td>${esc(x.name)}</td><td>${x.qty} ${esc(x.unit)}</td><td>${money(x.price)}</td><td>${money(x.qty*x.price)}</td></tr>`).join('');const w=window.open('','_blank');if(!w){alert('Print window திறக்க அனுமதி அளிக்கவும்');return}w.document.write(`<html><head><title>${s.no}</title><style>body{font:14px Arial;padding:25px}h2{text-align:center;color:#176b45}table{width:100%;border-collapse:collapse;margin-top:20px}td,th{border:1px solid #ccc;padding:8px;text-align:left}.right{text-align:right}.suggest-wrap{position:relative;flex:1;min-width:0}.suggest-wrap input{width:100%}.suggest-list{display:none;position:absolute;left:0;right:0;top:calc(100% + 3px);z-index:8;background:#fff;border:1px solid #d9e6dd;border-radius:10px;box-shadow:0 8px 22px rgba(0,0,0,.12);max-height:230px;overflow:auto}.suggest-list.show{display:block}.suggest-item{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #edf1ee;background:#fff;padding:10px 12px;font:12px inherit;cursor:pointer;color:var(--ink)}.suggest-item:hover,.suggest-item:focus{background:var(--mint)}.suggest-item small{display:block;color:var(--muted);margin-top:3px}</style></head><body><h2>SRI SABARI GENERAL STORE</h2><p style="text-align:center">153C/11, கற்பகசுந்தர விநாயகர் கோவில் தெரு, விஷால் நகர், கிருஷ்ணாபுரம், கடையநல்லூர் – 627759<br>9944929089 | 8608908560</p><hr><p>Bill: ${s.no}<br>Date: ${new Date(s.date).toLocaleString('ta-IN')}<br>Customer: ${esc(s.customer)} ${esc(s.mobile)}</p><table><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Amount</th></tr>${rows}</table><p class="right">Subtotal: ${money(s.subtotal)}<br>Discount: ${money(s.discount)}<br><b>Total: ${money(s.total)}</b><br>Payment: ${s.payment}</p><p style="text-align:center">நன்றி! மீண்டும் வருக.</p><script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close()}
+// Fast suggestions: show matching products/customers from the first typed character.
+function normText(v){return String(v||'').toLocaleLowerCase('ta-IN').trim()}
+function showSuggestions(box,items,onPick){box.innerHTML=items.length?items.map((it,i)=>`<button type="button" class="suggest-item" data-i="${i}">${esc(it.label)}<small>${esc(it.meta||'')}</small></button>`).join(''):'<div class="suggest-item">பொருத்தமான விவரம் இல்லை</div>';box.classList.add('show');box.querySelectorAll('button[data-i]').forEach(b=>b.addEventListener('click',()=>{onPick(items[Number(b.dataset.i)]);box.classList.remove('show')}))}
+function productMatches(q){const n=normText(q);if(!n)return [];return products.filter(p=>[p.tamil,p.english,p.brand,p.barcode,p.pack].some(v=>normText(v).includes(n))).slice(0,12).map(p=>({p,label:(p.tamil||'')+(p.english?' / '+p.english:''),meta:`${p.brand||''} ${p.pack||''} • விலை ₹${Number(p.sale||0).toFixed(2)} • Stock ${Number(p.stock||0)}`}))}
+const bs=document.getElementById('billingSearch'),bsg=document.getElementById('billingSuggestions');bs.addEventListener('input',()=>{const m=productMatches(bs.value);showSuggestions(bsg,m,x=>{bs.value=x.label;addProductToBill(x.p)})});bs.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const m=productMatches(bs.value);if(m.length){addProductToBill(m[0].p);bsg.classList.remove('show')}}});document.addEventListener('click',e=>{if(!e.target.closest('#billingSearch')&&!e.target.closest('#billingSuggestions'))bsg.classList.remove('show')});
+function addProductToBill(p){if(!p){return}if(Number(p.stock)<=0){alert('இந்தப் பொருளின் இருப்பு இல்லை.');return}const found=cart.find(x=>x.id===p.id);if(found){if(found.qty+1>p.stock){alert('இருப்பு போதவில்லை. இருப்பு: '+p.stock);return}found.qty++}else cart.push({id:p.id,name:p.tamil+(p.english?' / '+p.english:''),price:Number(p.sale)||0,qty:1,unit:p.unit||'pcs'});bs.value='';renderCart()}
+// Saved customer name suggestions (from previous bills and customer list).
+const customerInput=document.getElementById('customer'),customerBox=document.getElementById('customerSuggestions');function knownCustomers(){const map=new Map();[...customers,...sales.map(s=>({name:s.customer,mobile:s.mobile||''}))].forEach(c=>{const name=String(c.name||c.customer||'').trim();if(name&&name!=='Cash Customer')map.set(normText(name),{name,mobile:c.mobile||''})});return [...map.values()]}
+customerInput.addEventListener('input',()=>{const q=normText(customerInput.value);const exact=knownCustomers().find(c=>normText(c.name)===q||normText(c.mobile)===q);if(exact)document.getElementById('customerMobile').value=exact.mobile||'';if(!q){customerBox.classList.remove('show');return}const matches=knownCustomers().filter(c=>normText(c.name).includes(q)||normText(c.mobile).includes(q)).slice(0,10).map(c=>({label:c.name,meta:c.mobile,on:c}));showSuggestions(customerBox,matches,x=>{customerInput.value=x.label;document.getElementById('customerMobile').value=x.on.mobile||''})});document.addEventListener('click',e=>{if(!e.target.closest('#customer')&&!e.target.closest('#customerSuggestions'))customerBox.classList.remove('show')});
+// Purchase workflow: adding purchase quantities increases product stock only on Save.
+let nextPurchase=Number(localStorage.getItem('sriSabariV15NextPurchase')||1);document.getElementById('purchaseDate').value=new Date().toISOString().slice(0,10);
+const ps=document.getElementById('purchaseSearch'),psg=document.getElementById('purchaseSuggestions');ps.addEventListener('input',()=>showSuggestions(psg,productMatches(ps.value),x=>{ps.value=x.label;addPurchaseProduct(x.p)}));ps.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const m=productMatches(ps.value);if(m.length){addPurchaseProduct(m[0].p);psg.classList.remove('show')}}});document.addEventListener('click',e=>{if(!e.target.closest('#purchaseSearch')&&!e.target.closest('#purchaseSuggestions'))psg.classList.remove('show')});
+function addPurchaseFromSearch(){const m=productMatches(ps.value);if(!m.length){alert('முதலில் Products பகுதியில் பொருளைச் சேர்க்கவும்.');return}addPurchaseProduct(m[0].p)}function addPurchaseProduct(p){let f=purchaseCart.find(x=>x.id===p.id);if(f)f.qty+=1;else purchaseCart.push({id:p.id,name:p.tamil+(p.english?' / '+p.english:''),price:Number(p.purchase)||0,qty:1,unit:p.unit||'pcs'});ps.value='';renderPurchaseCart()}
+function renderPurchaseCart(){document.getElementById('purchaseRows').innerHTML=purchaseCart.length?purchaseCart.map((x,i)=>`<tr><td>${esc(x.name)}</td><td><input class="qty" type="number" min="0" step="0.01" value="${x.price}" onchange="setPurchasePrice(${i},this.value)"></td><td><input class="qty" type="number" min="0.01" step="0.01" value="${x.qty}" onchange="setPurchaseQty(${i},this.value)"> ${esc(x.unit)}</td><td>${money(x.price*x.qty)}</td><td><button class="btn danger" onclick="removePurchaseItem(${i})">×</button></td></tr>`).join(''):'<tr><td colspan="5" class="empty">கொள்முதல் பொருட்கள் இன்னும் சேர்க்கப்படவில்லை</td></tr>';document.getElementById('purchaseCount').textContent=purchaseCart.length;document.getElementById('purchaseTotal').textContent=money(purchaseCart.reduce((a,x)=>a+x.price*x.qty,0))}
+function setPurchasePrice(i,v){purchaseCart[i].price=Math.max(0,Number(v)||0);renderPurchaseCart()}function setPurchaseQty(i,v){const q=Number(v);if(q>0)purchaseCart[i].qty=q;else purchaseCart.splice(i,1);renderPurchaseCart()}function removePurchaseItem(i){purchaseCart.splice(i,1);renderPurchaseCart()}function clearPurchase(){purchaseCart=[];['purchaseSupplier','purchaseSupplierMobile','purchaseInvoice','purchaseNotes'].forEach(id=>document.getElementById(id).value='');renderPurchaseCart();document.getElementById('purchaseNo').textContent='PUR-'+String(nextPurchase).padStart(5,'0')}
+function savePurchase(){if(!purchaseCart.length){alert('முதலில் கொள்முதல் பொருட்களைச் சேர்க்கவும்.');return}const supplier=document.getElementById('purchaseSupplier').value.trim();if(!supplier){alert('Supplier பெயரை உள்ளிடவும்.');document.getElementById('purchaseSupplier').focus();return}for(const x of purchaseCart){const p=products.find(y=>y.id===x.id);if(!p){alert('பொருள் கிடைக்கவில்லை: '+x.name);return}}const total=purchaseCart.reduce((a,x)=>a+x.price*x.qty,0),rec={no:'PUR-'+String(nextPurchase).padStart(5,'0'),date:document.getElementById('purchaseDate').value||new Date().toISOString().slice(0,10),supplier,invoice:document.getElementById('purchaseInvoice').value.trim(),notes:document.getElementById('purchaseNotes').value.trim(),items:purchaseCart.map(x=>({...x})),total};purchaseCart.forEach(x=>{const p=products.find(y=>y.id===x.id);p.stock=Number((Number(p.stock||0)+x.qty).toFixed(3));p.purchase=x.price});purchases.unshift(rec);write(KEYS.products,products);write(KEYS.purchases,purchases);if(!customers.some(c=>normText(c.name)===normText(supplier))){}nextPurchase++;localStorage.setItem('sriSabariV15NextPurchase',nextPurchase);alert('கொள்முதல் சேமிக்கப்பட்டது: '+rec.no+'\nமொத்தம்: '+money(total)+'\nStock அதிகரிக்கப்பட்டது.');clearPurchase();renderProducts();refreshProductChoices();renderPurchaseHistory()}
+function renderPurchaseHistory(){const el=document.getElementById('purchaseHistoryRows');if(!el)return;el.innerHTML=purchases.length?purchases.map(x=>`<tr><td>${esc(x.no)}</td><td>${esc(fmtDate(x.date))}</td><td>${esc(x.supplier)}</td><td>${esc(x.invoice)}</td><td>${x.items.length}</td><td>${money(x.total)}</td></tr>`).join(''):'<tr><td colspan="6" class="empty">கொள்முதல் பதிவுகள் இல்லை</td></tr>'}function renderPurchaseReport(){
+
+ const from=document.getElementById('purchaseReportFrom').value;
+ const to=document.getElementById('purchaseReportTo').value;
+ const supplier=normText(document.getElementById('purchaseReportSupplier').value);
+
+ const filtered=purchases.filter(x=>{
+
+  const date=String(x.date||'').slice(0,10);
+  const name=normText(x.supplier);
+
+  if(from && date<from)return false;
+  if(to && date>to)return false;
+  if(supplier && !name.includes(supplier))return false;
+
+  return true;
+ });
+
+ const total=filtered.reduce((sum,x)=>sum+Number(x.total||0),0);
+
+ document.getElementById('purchaseReportTotal').textContent=money(total);
+
+ const rows=document.getElementById('purchaseReportRows');
+
+ rows.innerHTML=filtered.length
+ ? filtered.map(x=>`
+   <tr>
+    <td>${esc(x.no)}</td>
+    <td>${esc(fmtDate(x.date))}</td>
+    <td>${esc(x.supplier)}</td>
+    <td>${esc(x.invoice||'-')}</td>
+    <td>${(x.items||[]).length}</td>
+    <td>${money(x.total)}</td>
+   </tr>
+ `).join('')
+ : '<tr><td colspan="6" class="empty">கொள்முதல் பதிவுகள் இல்லை</td></tr>';
+
+}
+
+function renderProfitReport(){
+
+ const from=document.getElementById('profitReportFrom').value;
+ const to=document.getElementById('profitReportTo').value;
+
+ const filtered=sales.filter(s=>{
+  const date=String(s.date||'').slice(0,10);
+  if(from && date<from)return false;
+  if(to && date>to)return false;
+  return true;
+ });
+
+ let totalSales=0;
+ let totalCost=0;
+ let validBills=0;
+ let oldBills=0;
+
+ filtered.forEach(s=>{
+
+  const items=s.items||[];
+  const hasCost=items.length>0 && items.every(x=>
+   x.cost!==undefined && Number.isFinite(Number(x.cost))
+  );
+
+  if(!hasCost){
+   oldBills++;
+   return;
+  }
+
+  totalSales+=Number(s.total||0);
+  totalCost+=items.reduce((sum,x)=>
+   sum+Number(x.qty||0)*Number(x.cost||0),0
+  );
+
+  validBills++;
+ });
+
+ const profit=totalSales-totalCost;
+ const percent=totalSales>0?(profit/totalSales)*100:0;
+
+ document.getElementById('profitSales').textContent=money(totalSales);
+ document.getElementById('profitCost').textContent=money(totalCost);
+ document.getElementById('profitAmount').textContent=money(profit);
+ document.getElementById('profitPercent').textContent=percent.toFixed(2)+'%';
+
+ document.getElementById('profitNotice').textContent=
+  'கணக்கிடப்பட்ட புதிய பில்கள்: '+validBills+
+  ' | கொள்முதல் விலை இல்லாத பழைய பில்கள்: '+oldBills+
+  ' | பழைய பில்கள் லாபக் கணக்கில் சேர்க்கப்படவில்லை.';
+
+}
+
+function clearProfitReport(){
+
+ document.getElementById('profitReportFrom').value='';
+ document.getElementById('profitReportTo').value='';
+
+ renderProfitReport();
+}
+
+function renderExpenseReport(){
+ const from=document.getElementById('expenseReportFrom').value;
+ const to=document.getElementById('expenseReportTo').value;
+ const type=normText(document.getElementById('expenseReportType').value);
+
+ const filtered=expenses.filter(x=>{
+  const date=String(x.date||'').slice(0,10);
+  const expenseType=normText(x.type);
+  if(from && date<from)return false;
+  if(to && date>to)return false;
+  if(type && !expenseType.includes(type))return false;
+  return true;
+ }).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+
+ const total=filtered.reduce((sum,x)=>sum+Number(x.amount||0),0);
+ document.getElementById('expenseReportTotal').textContent=money(total);
+
+ const rows=document.getElementById('expenseReportRows');
+ rows.innerHTML=filtered.length
+ ?filtered.map(x=>`
+  <tr>
+   <td>${escText(x.date||'')}</td>
+   <td>${escText(x.type||'')}</td>
+   <td>${escText(x.note||'-')}</td>
+   <td>${money(x.amount)}</td>
+  </tr>
+ `).join('')
+ :'<tr><td colspan="4" class="empty">செலவு பதிவுகள் இல்லை</td></tr>';
+}
+
+function clearExpenseReport(){
+ document.getElementById('expenseReportFrom').value='';
+ document.getElementById('expenseReportTo').value='';
+ document.getElementById('expenseReportType').value='';
+ renderExpenseReport();
+}
+
+
+function renderDailyCollectionReport(){
+ const from=document.getElementById('collectionReportFrom').value;
+ const to=document.getElementById('collectionReportTo').value;
+ const inRange=d=>{const date=String(d||'').slice(0,10);return (!from||date>=from)&&(!to||date<=to)};
+ const rows=[];
+ const totals={cash:0,upi:0,bank:0,credit:0};
+ sales.filter(x=>inRange(x.date)).forEach(x=>{
+  const mode=String(x.payment||'Cash').trim().toLowerCase();
+  if(mode==='credit')return;
+  const key=mode==='upi'?'upi':(mode==='bank'?'bank':'cash');
+  const amount=Number(x.total||0);totals[key]+=amount;
+  rows.push({date:String(x.date||'').slice(0,10),detail:x.no||'விற்பனை',customer:x.customer||'-',mode:key==='upi'?'UPI':key==='bank'?'Bank':'Cash',amount});
+ });
+ receipts.filter(x=>inRange(x.date)).forEach(x=>{
+  const amount=Number(x.amount||0);totals.credit+=amount;
+  rows.push({date:String(x.date||'').slice(0,10),detail:'கடன் வசூல்',customer:x.customer||'-',mode:'Credit Collection',amount});
+ });
+ rows.sort((a,b)=>b.date.localeCompare(a.date));
+ document.getElementById('collectionCash').textContent=money(totals.cash);
+ document.getElementById('collectionUPI').textContent=money(totals.upi);
+ document.getElementById('collectionBank').textContent=money(totals.bank);
+ document.getElementById('collectionCredit').textContent=money(totals.credit);
+ const grand=totals.cash+totals.upi+totals.bank+totals.credit;
+ document.getElementById('collectionGrandTotal').textContent=money(grand);
+ const host=document.getElementById('collectionReportRows');
+ host.innerHTML=rows.length?rows.map(x=>`<tr><td>${escText(fmtDate(x.date))}</td><td>${escText(x.detail)}</td><td>${escText(x.customer)}</td><td>${escText(x.mode)}</td><td>${money(x.amount)}</td></tr>`).join(''):'<tr><td colspan="5" class="empty">இந்த தேதிகளில் வசூல் பதிவுகள் இல்லை</td></tr>';
+}
+function clearDailyCollectionReport(){
+ document.getElementById('collectionReportFrom').value='';
+ document.getElementById('collectionReportTo').value='';
+ renderDailyCollectionReport();
+}
+
+function exportProducts(){const head=['tamil','english','brand','pack','unit','purchase','sale','stock','barcode'];const lines=[head,...products.map(p=>head.map(k=>p[k]??''))].map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');const blob=new Blob(['\ufeff'+lines],{type:'text/csv;charset=utf-8'});downloadBlob(blob,'sri-sabari-products.csv')}function downloadBlob(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}document.getElementById('csvInput').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const text=await f.text(),lines=text.replace(/^\uFEFF/,'').split(/\r?\n/).filter(Boolean),headers=csvLine(lines.shift()).map(x=>x.toLowerCase().trim()),idx=k=>headers.indexOf(k);let added=0;for(const line of lines){const c=csvLine(line);const get=k=>idx(k)>=0?c[idx(k)]||'':'';const tamil=get('tamil').trim();if(!tamil)continue;products.push({id:uid(),tamil,english:get('english'),brand:get('brand'),pack:get('pack'),unit:get('unit')||'pcs',purchase:Number(get('purchase'))||0,sale:Number(get('sale'))||0,stock:Number(get('stock'))||0,barcode:get('barcode')}) ;added++}write(KEYS.products,products);renderProducts();refreshProductChoices();alert(added+' பொருட்கள் இறக்குமதி செய்யப்பட்டன.')}catch(err){alert('CSV வாசிக்க முடியவில்லை. மாதிரி தலைப்புகளைச் சரிபார்க்கவும்.')}e.target.value=''});function csvLine(s){let a=[],v='',q=false;for(let i=0;i<s.length;i++){const c=s[i];if(c==='"'&&s[i+1]==='"'&&q){v+='"';i++}else if(c==='"')q=!q;else if(c===','&&!q){a.push(v);v=''}else v+=c}a.push(v);return a}
+document.getElementById('billNo').textContent='SB-'+String(nextBill).padStart(5,'0');renderProducts();renderCart();refreshProductChoices();renderPurchaseCart();renderPurchaseHistory();document.getElementById('purchaseNo').textContent='PUR-'+String(nextPurchase).padStart(5,'0');
+// Shop images: immediate preview + persistent IndexedDB; reads legacy key names too.
+const DB='sriSabariV15MediaDB';function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('images'))r.result.createObjectStore('images')};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function saveImage(k,b){const d=await openDB();return new Promise((res,rej)=>{const t=d.transaction('images','readwrite');t.objectStore('images').put(b,k);t.oncomplete=()=>{d.close();res()};t.onerror=()=>{d.close();rej(t.error)}})}
+async function getImage(k){const d=await openDB();return new Promise((res,rej)=>{const t=d.transaction('images','readonly'),r=t.objectStore('images').get(k);r.onsuccess=()=>{d.close();res(r.result||null)};r.onerror=()=>{d.close();rej(r.error)}})}
+function displayImage(blob,id,ph){if(!blob)return;const im=document.getElementById(id);if(im.dataset.url)URL.revokeObjectURL(im.dataset.url);const url=URL.createObjectURL(blob);im.onload=()=>{im.style.display='block';if(ph)document.getElementById(ph).style.display='none'};im.onerror=()=>{im.style.display='none';console.error('Image preview failed',id)};im.src=url;im.dataset.url=url;if(id==='shopLogoPreview'){const side=document.getElementById('sidebarLogoPreview'),fallback=document.getElementById('sidebarLogoFallback');if(side){if(side.dataset.url)URL.revokeObjectURL(side.dataset.url);const su=URL.createObjectURL(blob);side.onload=()=>{side.style.display='block';if(fallback)fallback.style.display='none'};side.src=su;side.dataset.url=su}}}
+function imageInput(input,k,id,ph,max){document.getElementById(input).addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){alert('படத்தை மட்டும் தேர்வு செய்யவும்');e.target.value='';return}const temp=URL.createObjectURL(f);const im=new Image();im.onload=async()=>{try{const scale=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*scale));c.height=Math.max(1,Math.round(im.naturalHeight*scale));c.getContext('2d').drawImage(im,0,0,c.width,c.height);const b=await new Promise((resolve,reject)=>c.toBlob(x=>x?resolve(x):reject(new Error('படத்தை மாற்ற முடியவில்லை')),'image/jpeg',.88));displayImage(b,id,ph);await saveImage(k,b);await saveImage(k==='logo'?'sriSabariV15ShopLogo':'sriSabariV15ShopPhoto',b);alert('படம் சேமிக்கப்பட்டது.');}catch(err){alert('படம் சேமிக்க முடியவில்லை: '+err.message)}finally{URL.revokeObjectURL(temp);e.target.value=''}};im.onerror=()=>{URL.revokeObjectURL(temp);e.target.value='';alert('படத்தை திறக்க முடியவில்லை')}})}
+async function loadImageCompat(keys,id,ph){for(const key of keys){try{let b=await getImage(key);if(b){displayImage(b,id,ph);return}}catch(e){console.warn(e)}}for(const key of (id==='shopLogoPreview'?['sriSabariV15ShopLogo','shopLogo','logoData']:['sriSabariV15ShopPhoto','shopPhoto','photoData'])){try{const raw=localStorage.getItem(key);if(raw&&raw.startsWith('data:image')){const b=await (await fetch(raw)).blob();displayImage(b,id,ph);return}}catch(e){}}}
+imageInput('shopPhotoInput','photo','shopPhotoPreview','photoPlaceholder',1600);imageInput('shopLogoInput','logo','shopLogoPreview',null,700);loadImageCompat(['logo','sriSabariV15ShopLogo','shopLogo'],'shopLogoPreview',null);loadImageCompat(['photo','sriSabariV15ShopPhoto','shopPhoto'],'shopPhotoPreview','photoPlaceholder');
+async function removeShopImages(){if(!confirm('கடை புகைப்படம் மற்றும் லோகோ நீக்கவா?'))return;try{const d=await openDB();await new Promise((res,rej)=>{const t=d.transaction('images','readwrite');t.objectStore('images').clear();t.oncomplete=res;t.onerror=()=>rej(t.error)});d.close();['shopPhotoPreview','shopLogoPreview','sidebarLogoPreview'].forEach(id=>{const im=document.getElementById(id);if(im.dataset.url)URL.revokeObjectURL(im.dataset.url);im.removeAttribute('src');im.style.display='none'});document.getElementById('photoPlaceholder').style.display='grid';const fb=document.getElementById('sidebarLogoFallback');if(fb)fb.style.display='';alert('புகைப்படம் மற்றும் லோகோ நீக்கப்பட்டன')}catch(e){alert('படங்களை நீக்க முடியவில்லை: '+e.message)}}
+
+// V15 additional connected modules
+const V15_SUP='sriSabariV15Suppliers',V15_EXP='sriSabariV15Expenses',V15_REC='sriSabariV15Receipts',V15_SET='sriSabariV15Settings';
+let suppliers=read(V15_SUP),expenses=read(V15_EXP),receipts=read(V15_REC),shopSettings=read(V15_SET,{});
+function escText(v){return esc(String(v??''))}
+function renderCustomers(){const el=document.getElementById('customerRows');if(!el)return;const q=(document.getElementById('customerFilter')?.value||'').toLowerCase();const list=customers.filter(c=>(c.name+' '+(c.mobile||'')+' '+(c.address||'')).toLowerCase().includes(q));el.innerHTML=list.length?list.map(c=>{const related=sales.filter(x=>normText(x.customer)===normText(c.name));const total=related.reduce((a,x)=>a+Number(x.total||0),0),credit=related.filter(x=>String(x.payment).toLowerCase()==='credit').reduce((a,x)=>a+Number(x.total||0),0),paid=receipts.filter(x=>normText(x.customer)===normText(c.name)).reduce((a,x)=>a+Number(x.amount||0),0),due=Math.max(0,credit-paid);return `<tr><td>${escText(c.name)}</td><td>${escText(c.mobile)}</td><td>${escText(c.address)}</td><td>${money(total)}</td><td>${money(due)}</td><td><button class="btn light" onclick="editCustomer('${String(c.id||'').replace(/'/g,"\\'")}')">திருத்து</button> <button class="btn danger" onclick="deleteCustomer('${String(c.id||'').replace(/'/g,"\\'")}')">நீக்கு</button></td></tr>`}).join(''):'<tr><td colspan="6" class="empty">வாடிக்கையாளர்கள் இல்லை</td></tr>'}
+function saveCustomer(){const name=document.getElementById('customerName').value.trim(),mobile=document.getElementById('custMobile').value.trim(),address=document.getElementById('customerAddress').value.trim(),id=document.getElementById('customerEditId').value;if(!name){alert('வாடிக்கையாளர் பெயரை உள்ளிடவும்');return}const duplicate=customers.find(c=>normText(c.name)===normText(name)&&String(c.id)!==id);if(duplicate){alert('இந்தப் பெயரில் வாடிக்கையாளர் ஏற்கனவே உள்ளார்');return}if(id){const i=customers.findIndex(c=>String(c.id)===id);if(i>=0)customers[i]={...customers[i],name,mobile,address}}else customers.push({id:uid(),name,mobile,address});write(KEYS.customers,customers);resetCustomerForm();renderCustomers();alert('வாடிக்கையாளர் விவரம் சேமிக்கப்பட்டது')}
+function editCustomer(id){const c=customers.find(x=>String(x.id||'')===String(id));if(!c)return;document.getElementById('customerEditId').value=c.id||'';document.getElementById('customerName').value=c.name||'';document.getElementById('custMobile').value=c.mobile||'';document.getElementById('customerAddress').value=c.address||'';document.getElementById('customerFormTitle').textContent='வாடிக்கையாளர் விவரம் திருத்தம்';window.scrollTo(0,0)}
+function deleteCustomer(id){const c=customers.find(x=>String(x.id||'')===String(id));if(!c)return;if(!confirm(c.name+' விவரத்தை நீக்கவா? விற்பனைப் பதிவுகள் நீக்கப்படாது.'))return;customers=customers.filter(x=>String(x.id||'')!==String(id));write(KEYS.customers,customers);renderCustomers()}
+function resetCustomerForm(){['customerEditId','customerName','custMobile','customerAddress'].forEach(id=>document.getElementById(id).value='');document.getElementById('customerFormTitle').textContent='புதிய வாடிக்கையாளர் சேர்க்க'}
+function renderSuppliers(){const el=document.getElementById('supplierRows');if(!el)return;el.innerHTML=suppliers.length?suppliers.map(x=>`<tr><td>${escText(x.name)}</td><td>${escText(x.mobile)}</td><td>${escText(x.address)}</td><td><button class="btn danger" onclick="deleteSupplier('${x.id}')">நீக்கு</button></td></tr>`).join(''):'<tr><td colspan="4" class="empty">Supplier பதிவுகள் இல்லை</td></tr>'}
+function addSupplier(){const name=document.getElementById('supplierName').value.trim();if(!name){alert('Supplier பெயரை உள்ளிடவும்');return}if(suppliers.some(x=>normText(x.name)===normText(name))){alert('இந்த Supplier ஏற்கனவே உள்ளார்');return}suppliers.push({id:uid(),name,mobile:document.getElementById('supplierMobile').value.trim(),address:document.getElementById('supplierAddress').value.trim()});write(V15_SUP,suppliers);['supplierName','supplierMobile','supplierAddress'].forEach(id=>document.getElementById(id).value='');renderSuppliers();refreshSupplierChoices();alert('Supplier சேமிக்கப்பட்டார்')}
+function deleteSupplier(id){if(!confirm('இந்த Supplier-ஐ நீக்கவா? பழைய Purchase பதிவுகள் மாறாது.'))return;suppliers=suppliers.filter(x=>x.id!==id);write(V15_SUP,suppliers);renderSuppliers();refreshSupplierChoices()}
+function refreshSupplierChoices(){const inp=document.getElementById('purchaseSupplier'),box=document.getElementById('purchaseSupplierSuggestions');if(!inp||!box)return;inp.oninput=()=>{const q=normText(inp.value);if(!q){box.classList.remove('show');return}const matches=suppliers.filter(x=>normText(x.name).includes(q)||normText(x.mobile).includes(q)).slice(0,12).map(x=>({label:x.name,meta:x.mobile||x.address||'',supplier:x}));showSuggestions(box,matches,x=>{inp.value=x.supplier.name;document.getElementById('purchaseSupplierMobile').value=x.supplier.mobile||''})};inp.onkeydown=e=>{if(e.key==='Enter'){const q=normText(inp.value),x=suppliers.find(x=>normText(x.name)===q||normText(x.mobile)===q);if(x){e.preventDefault();inp.value=x.name;document.getElementById('purchaseSupplierMobile').value=x.mobile||'';box.classList.remove('show')}}};document.addEventListener('click',e=>{if(!e.target.closest('#purchaseSupplier')&&!e.target.closest('#purchaseSupplierSuggestions'))box.classList.remove('show')})}
+
+function renderExpenses(){const el=document.getElementById('expenseRows');if(!el)return;el.innerHTML=expenses.length?expenses.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`<tr><td>${escText(x.date)}</td><td>${escText(x.type)}</td><td>${escText(x.note)}</td><td>${money(x.amount)}</td><td><button class="btn danger" onclick="deleteExpense('${x.id}')">நீக்கு</button></td></tr>`).join(''):'<tr><td colspan="5" class="empty">செலவு பதிவுகள் இல்லை</td></tr>'}
+function addExpense(){const amount=Number(document.getElementById('expenseAmount').value);if(!(amount>0)){alert('சரியான தொகையை உள்ளிடவும்');return}expenses.push({id:uid(),date:document.getElementById('expenseDate').value||new Date().toISOString().slice(0,10),type:document.getElementById('expenseType').value,amount,note:document.getElementById('expenseNote').value.trim()});write(V15_EXP,expenses);document.getElementById('expenseAmount').value='';document.getElementById('expenseNote').value='';renderExpenses();renderSales();alert('செலவு சேமிக்கப்பட்டது')}
+function deleteExpense(id){if(!confirm('இந்த செலவு பதிவை நீக்கவா?'))return;expenses=expenses.filter(x=>x.id!==id);write(V15_EXP,expenses);renderExpenses();renderSales()}
+function renderOutstanding(){
+
+ const host=document.getElementById('outstandingRows');
+ if(!host)return;
+
+ const names=[...new Map([
+  ...customers.map(c=>c.name),
+  ...sales.filter(x=>String(x.payment).toLowerCase()==='credit').map(x=>x.customer)
+ ].filter(Boolean).map(n=>[normText(n),n])).values()];
+
+ const rows=[];
+
+ names.forEach(name=>{
+  const bills=sales.filter(x=>
+   String(x.payment).toLowerCase()==='credit' &&
+   normText(x.customer)===normText(name)
+  );
+
+  const credit=bills.reduce((a,x)=>a+Number(x.total||0),0);
+
+  const paid=receipts
+   .filter(x=>normText(x.customer)===normText(name))
+   .reduce((a,x)=>a+Number(x.amount||0),0);
+
+  const due=Math.max(0,credit-paid);
+
+  if(bills.length){
+   bills.forEach((b,i)=>{
+    rows.push(`<tr>
+     <td>${escText(name)}</td>
+     <td>${escText(b.no||b.billNo||'-')}</td>
+     <td>${escText(fmtDate(b.date))}</td>
+     <td>${money(b.total)}</td>
+     <td>${i===0?money(paid):'—'}</td>
+     <td>${i===0?money(due):'—'}</td>
+    </tr>`);
+   });
+  }else{
+   rows.push(`<tr>
+    <td>${escText(name)}</td>
+    <td>—</td><td>—</td>
+    <td>${money(0)}</td>
+    <td>${money(paid)}</td>
+    <td>${money(0)}</td>
+   </tr>`);
+  }
+ });
+
+ host.innerHTML=rows.length
+  ?rows.join('')
+  :'<tr><td colspan="6">வாடிக்கையாளர் பதிவுகள் இல்லை</td></tr>';
+
+ const creditTotal=sales
+  .filter(x=>String(x.payment).toLowerCase()==='credit')
+  .reduce((a,x)=>a+Number(x.total||0),0);
+
+ const received=receipts.reduce((a,x)=>a+Number(x.amount||0),0);
+
+ [
+  ['outstandingTotal',Math.max(0,creditTotal-received)],
+  ['outstandingReceived',received],
+  ['creditSalesTotal',creditTotal],
+  ['receivedTotal',received],
+  ['balanceTotal',Math.max(0,creditTotal-received)]
+ ].forEach(([id,v])=>{
+  const e=document.getElementById(id);
+  if(e)e.textContent=money(v);
+ });
+
+ const r=document.getElementById('receiveCustomer');
+
+if(r){
+ const old=r.value;
+
+ r.innerHTML='<option value="">வாடிக்கையாளரைத் தேர்வு செய்யவும்</option>'+
+ names.map(n=>
+  `<option value="${escText(n)}">${escText(n)}</option>`
+ ).join('');
+
+ if(names.includes(old))r.value=old;
+}
+}
+
+function receivePayment(){const name=document.getElementById('receiveCustomer')?.value||document.getElementById('outstandingCustomer')?.value,amount=Number(document.getElementById('receiveAmount')?.value);if(!name||!(amount>0)){alert('வாடிக்கையாளர் மற்றும் சரியான தொகையை உள்ளிடவும்');return}receipts.push({id:uid(),customer:name,amount,date:document.getElementById('receiveDate')?.value||new Date().toISOString().slice(0,10)});write(V15_REC,receipts);const f=document.getElementById('receiveAmount');if(f)f.value='';renderOutstanding();renderCustomers();alert('பெறப்பட்ட தொகை பதிவு செய்யப்பட்டது')}
+function saveSettings(){shopSettings={name:document.getElementById('setShopName').value.trim()||'SRI SABARI GENERAL STORE',phone1:document.getElementById('setPhone1').value.trim(),phone2:document.getElementById('setPhone2').value.trim(),address:document.getElementById('setAddress').value.trim()};write(V15_SET,shopSettings);applyShopSettings();alert('கடை அமைப்புகள் சேமிக்கப்பட்டன')}
+function applyShopSettings(){if(!shopSettings||!Object.keys(shopSettings).length)return;const h=document.querySelector('.shop-address h1'),p=document.querySelector('.shop-address p'),ph=document.querySelector('.shop-phones');if(h)h.textContent=shopSettings.name||h.textContent;if(p)p.textContent=shopSettings.address||p.textContent;if(ph)ph.textContent='📞 '+[shopSettings.phone1,shopSettings.phone2].filter(Boolean).join(' | ');['setShopName','setPhone1','setPhone2','setAddress'].forEach((id,i)=>{const el=document.getElementById(id),v=[shopSettings.name,shopSettings.phone1,shopSettings.phone2,shopSettings.address][i];if(el&&v!==undefined)el.value=v})}
+function backupData(){
+ shopSettings={
+  name:document.getElementById('setShopName').value.trim(),
+  phone1:document.getElementById('setPhone1').value.trim(),
+  phone2:document.getElementById('setPhone2').value.trim(),
+  address:document.getElementById('setAddress').value.trim()
+ };
+
+ write(V15_SET,shopSettings);
+
+ const data={
+  version:'V15',
+  createdAt:new Date().toISOString(),
+  products,sales,purchases,customers,suppliers,
+  expenses,receipts,stockAdjustments,
+  settings:shopSettings,
+  nextBill,nextPurchase
+ };
+
+ downloadBlob(
+  new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),
+  'sri-sabari-v15-backup-'+new Date().toISOString().slice(0,10)+'.json'
+ );
+
+ alert('Backup வெற்றிகரமாக உருவாக்கப்பட்டது!');
+}
+document.getElementById('restoreInput')?.addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!confirm('Backup தரவை மீட்டமைக்கவா? தற்போதைய V15 பதிவுகள் மாற்றப்படும்.'))return;for(const k of ['products','sales','purchases','customers','suppliers','expenses','receipts','stockAdjustments'])if(Array.isArray(d[k])){const map={products:KEYS.products,sales:KEYS.sales,purchases:KEYS.purchases,customers:KEYS.customers,suppliers:V15_SUP,expenses:V15_EXP,receipts:V15_REC,stockAdjustments:KEYS.adjustments};write(map[k],d[k])}products=d.products||products;sales=d.sales||sales;stockAdjustments=d.stockAdjustments||stockAdjustments;purchases=d.purchases||purchases;customers=d.customers||customers;suppliers=d.suppliers||suppliers;expenses=d.expenses||expenses;receipts=d.receipts||receipts;shopSettings=d.settings||shopSettings;write(V15_SET,shopSettings);if(d.nextBill)localStorage.setItem('sriSabariV15NextBill',d.nextBill);alert('Backup மீட்டமைக்கப்பட்டது. பக்கத்தை மீண்டும் திறக்கவும்.');location.reload()}catch(err){alert('Backup கோப்பு சரியான JSON அல்ல')}finally{e.target.value=''}});
+// Refresh relevant pages and populate customer autocomplete
+const custInput=document.getElementById('customer');if(custInput){let dl=document.getElementById('customerOptions');if(!dl){dl=document.createElement('datalist');dl.id='customerOptions';document.body.appendChild(dl)}custInput.setAttribute('list','customerOptions');dl.innerHTML=customers.map(c=>`<option value="${escText(c.name)}"></option>`).join('')}
+const expDate=document.getElementById('expenseDate');if(expDate&&!expDate.value)expDate.value=new Date().toISOString().slice(0,10);
+const oldShowPage=showPage;showPage=function(id){oldShowPage(id);if(id==='customers')renderCustomers();if(id==='settings')applyShopSettings();if(id==='outstanding')renderOutstanding()};
+refreshSupplierChoices();applyShopSettings();renderOutstanding();renderCustomers();
+
+// Final consistency fixes: legacy customer IDs, summaries, and outstanding balances.
+customers=customers.map(c=>({...c,id:c.id||uid()}));write(KEYS.customers,customers);
+const _renderSalesV15=renderSales;renderSales=function(){_renderSalesV15();const today=new Date().toISOString().slice(0,10),todayTotal=sales.filter(x=>String(x.date).slice(0,10)===today).reduce((a,x)=>a+Number(x.total||0),0),all=sales.reduce((a,x)=>a+Number(x.total||0),0),exp=expenses.reduce((a,x)=>a+Number(x.amount||0),0);const a=document.getElementById('reportToday'),b=document.getElementById('reportTotal'),c=document.getElementById('reportExpenses');if(a)a.textContent=money(todayTotal);if(b)b.textContent=money(all);if(c)c.textContent=money(exp)};
+const _renderOutstandingV15=renderOutstanding;renderOutstanding=function(){_renderOutstandingV15();const total=sales.filter(x=>String(x.payment).toLowerCase()==='credit').reduce((a,x)=>a+Number(x.total||0),0),paid=receipts.reduce((a,x)=>a+Number(x.amount||0),0),el=document.getElementById('outstandingRemaining');if(el)el.textContent=money(Math.max(0,total-paid))};
+const _saveCustomerV15=saveCustomer;saveCustomer=function(){_saveCustomerV15();const dl=document.getElementById('customerOptions');if(dl)dl.innerHTML=customers.map(c=>`<option value="${escText(c.name)}"></option>`).join('')};
+// ===== V15 CUSTOMER PAYMENT LEDGER =====
+
+function addCustomerLedger(){
+ const table=document.getElementById('customerRows');
+ if(!table)return;
+
+ if(document.getElementById('customerLedger'))return;
+
+ const section=document.createElement('div');
+ section.id='customerLedger';
+ section.className='card';
+ section.style.cssText='margin-top:20px;padding:16px';
+
+ section.innerHTML=`
+ <h3>வாடிக்கையாளர் கணக்கு விவரம்</h3>
+ <label>வாடிக்கையாளரைத் தேர்வு செய்யவும்</label>
+ <select id="ledgerCustomer" class="input"
+ style="width:100%;padding:10px;margin:8px 0"
+ onchange="renderCustomerLedger()">
+ <option value="">வாடிக்கையாளரைத் தேர்வு செய்யவும்</option>
+ </select>
+
+ <div id="ledgerSummary"></div>
+
+ <h4>கடன் பில் விவரங்கள்</h4>
+ <div style="overflow-x:auto">
+ <table class="data-table">
+ <thead><tr>
+ <th>Bill No</th><th>தேதி</th>
+ <th>பில் தொகை</th><th>செலுத்தியது</th><th>நிலுவை</th>
+ </tr></thead>
+ <tbody id="ledgerBills"></tbody>
+ </table>
+ </div>
+
+<h4>பணம் செலுத்திய வரலாறு</h4>
+<div style="overflow-x:auto">
+<table class="data-table">
+<thead></thead>
+</thead>
+<tbody id="ledgerPayments"></tbody>
+</table>
+</div>`;
+ 
+ table.closest('table').insertAdjacentElement('afterend',section);
+}
+
+function renderCustomerLedger(){
+ const select=document.getElementById('ledgerCustomer');
+ if(!select)return;
+
+ const name=select.value;
+ const bills=document.getElementById('ledgerBills');
+ const payments=document.getElementById('ledgerPayments');
+ const summary=document.getElementById('ledgerSummary');
+
+ if(!name){
+  bills.innerHTML='';
+  payments.innerHTML='';
+  summary.innerHTML='';
+  return;
+ }
+
+ const related=sales.filter(x=>
+  String(x.payment).toLowerCase()==='credit' &&
+  normText(x.customer)===normText(name)
+ ).sort((a,b)=>supplierDateISO(a.date).localeCompare(supplierDateISO(b.date)));
+
+ const received=receipts.filter(x=>
+  normText(x.customer)===normText(name)
+ ).sort((a,b)=>supplierDateISO(a.date).localeCompare(supplierDateISO(b.date)));
+
+ let remainingPaid=received.reduce((a,x)=>a+Number(x.amount||0),0);
+ let total=0,paidTotal=0,dueTotal=0;
+
+ bills.innerHTML=related.length?related.map(b=>{
+  const amount=Number(b.total||0);
+  const paid=Math.min(amount,remainingPaid);
+  remainingPaid=Math.max(0,remainingPaid-paid);
+  const due=amount-paid;
+
+  total+=amount;
+  paidTotal+=paid;
+  dueTotal+=due;
+
+  return `<tr>
+   <td>${escText(b.no||b.billNo||'-')}</td>
+   <td>${escText(fmtDate(b.date))}</td>
+   <td>${money(amount)}</td>
+   <td>${money(paid)}</td>
+   <td>${money(due)}</td>
+  </tr>`;
+ }).join(''):'<tr><td colspan="5">கடன் பில்கள் இல்லை</td></tr>';
+
+ summary.innerHTML=`
+ <div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0">
+ <div class="card">மொத்த கடன்<br><b>${money(total)}</b></div>
+ <div class="card">செலுத்தியது<br><b>${money(paidTotal)}</b></div>
+ <div class="card">நிலுவை<br><b>${money(dueTotal)}</b></div>
+ </div>`;
+
+ payments.innerHTML=`
+<tr>
+ <th>Receipt No</th>
+ <th>தேதி</th>
+ <th>Payment Mode</th>
+ <th>தொகை</th>
+ <th>Print</th>
+ <th>Action</th>
+</tr>`+
+(received.slice().reverse().map(x=>`
+<tr>
+ <td>${escText(x.receiptNo||'-')}</td>
+ <td>${escText(fmtDate(x.date))}</td>
+ <td>${escText(x.mode||'Cash')}</td>
+ <td>${money(x.amount)}</td>
+ <td>
+  <button class="btn light"
+   onclick="printCustomerReceipt('${String(x.id).replace(/'/g,"\\'")}')">
+   Print
+  </button>
+ </td>
+ <td>
+  <button class="btn light"
+   onclick="editCustomerPayment('${String(x.id).replace(/'/g,"\\'")}')">Edit</button>
+  <button class="btn danger"
+   onclick="deleteCustomerPayment('${String(x.id).replace(/'/g,"\\'")}')">Delete</button>
+ </td>
+</tr>
+`).join('')||
+'<tr><td colspan="6">பணம் செலுத்திய விவரம் இல்லை</td></tr>');
+
+} // renderCustomerLedger முடிவு
+
+const _renderCustomersLedger=renderCustomers;
+
+renderCustomers=function(){
+ _renderCustomersLedger();
+
+ addCustomerLedger();
+
+ const select=document.getElementById('ledgerCustomer');
+ if(!select)return;
+
+ const old=select.value;
+
+ select.innerHTML='<option value="">வாடிக்கையாளரைத் தேர்வு செய்யவும்</option>'+
+ customers.map(c=>
+ `<option value="${escText(c.name)}">${escText(c.name)}</option>`
+ ).join('');
+
+ if(customers.some(c=>c.name===old))select.value=old;
+
+ renderCustomerLedger();
+};
+
+// நிலுவையைவிட அதிகமாகப் பணம் பெறுவதைத் தடுக்கிறது
+
+receivePayment=function(){
+ const name=document.getElementById('receiveCustomer')?.value||
+ document.getElementById('outstandingCustomer')?.value;
+
+ const amount=Number(document.getElementById('receiveAmount')?.value);
+
+ if(!name||!(amount>0)){
+  alert('வாடிக்கையாளர் மற்றும் சரியான தொகையை உள்ளிடவும்');
+  return;
+ }
+
+ const credit=sales.filter(x=>
+  String(x.payment).toLowerCase()==='credit' &&
+  normText(x.customer)===normText(name)
+ ).reduce((a,x)=>a+Number(x.total||0),0);
+
+ const paid=receipts.filter(x=>
+  normText(x.customer)===normText(name)
+ ).reduce((a,x)=>a+Number(x.amount||0),0);
+
+ const due=Math.max(0,credit-paid);
+
+ if(due<=0){
+  alert('இந்த வாடிக்கையாளருக்கு நிலுவைத் தொகை இல்லை');
+  return;
+ }
+
+ if(amount>due){
+  alert('நிலுவைத் தொகை '+money(due)+' மட்டுமே. அதற்கு மேல் பெற முடியாது.');
+  return;
+ }
+
+ receipts.push({
+  id:uid(),
+  customer:name,
+  amount:amount,
+  date:document.getElementById('receiveDate')?.value||
+  new Date().toISOString().slice(0,10)
+ });
+
+ write(V15_REC,receipts);
+
+ const f=document.getElementById('receiveAmount');
+ if(f)f.value='';
+
+ renderOutstanding();
+ renderCustomers();
+ renderCustomerLedger();
+
+ alert('பெறப்பட்ட தொகை பதிவு செய்யப்பட்டது');
+};
+
+// ===== END CUSTOMER LEDGER =====
+// ===== V15 OUTSTANDING BILL-WISE PAYMENT FIX =====
+
+renderOutstanding = function(){
+
+ const host=document.getElementById('outstandingRows');
+ if(!host)return;
+
+ const names=[
+  ...new Map([
+   ...customers.map(c=>c.name),
+   ...sales
+    .filter(x=>String(x.payment).toLowerCase()==='credit')
+    .map(x=>x.customer)
+  ].filter(Boolean).map(n=>[normText(n),n])).values()
+ ];
+
+ const rows=[];
+
+ names.forEach(name=>{
+
+  const bills=sales.filter(x=>
+   String(x.payment).toLowerCase()==='credit' &&
+   normText(x.customer)===normText(name)
+  ).sort((a,b)=>supplierDateISO(a.date).localeCompare(supplierDateISO(b.date)));
+
+  const customerReceipts=receipts.filter(x=>
+   normText(x.customer)===normText(name)
+  );
+
+  let remainingPaid=customerReceipts.reduce(
+   (a,x)=>a+Number(x.amount||0),0
+  );
+
+  const totalCredit=bills.reduce(
+   (a,x)=>a+Number(x.total||0),0
+  );
+
+  const totalReceived=customerReceipts.reduce(
+   (a,x)=>a+Number(x.amount||0),0
+  );
+
+  const totalDue=Math.max(0,totalCredit-totalReceived);
+
+  bills.forEach(b=>{
+
+   const billAmount=Number(b.total||0);
+
+   const billPaid=Math.min(billAmount,remainingPaid);
+
+   remainingPaid=Math.max(0,remainingPaid-billPaid);
+
+   const billDue=Math.max(0,billAmount-billPaid);
+
+   rows.push(`
+    <tr>
+     <td>${escText(name)}</td>
+     <td>${escText(b.no||b.billNo||'-')}</td>
+     <td>${escText(fmtDate(b.date))}</td>
+     <td>${money(billAmount)}</td>
+     <td>${money(billPaid)}</td>
+     <td>${money(billDue)}</td>
+    </tr>
+   `);
+
+  });
+
+ });
+
+ host.innerHTML=rows.length
+  ?rows.join('')
+  :'<tr><td colspan="6" class="empty">நிலுவை பதிவுகள் இல்லை</td></tr>';
+
+ const creditTotal=sales
+  .filter(x=>String(x.payment).toLowerCase()==='credit')
+  .reduce((a,x)=>a+Number(x.total||0),0);
+
+ const received=receipts.reduce(
+  (a,x)=>a+Number(x.amount||0),0
+ );
+
+ const due=Math.max(0,creditTotal-received);
+
+ [
+  ['outstandingTotal',due],
+  ['outstandingReceived',received],
+  ['creditSalesTotal',creditTotal],
+  ['receivedTotal',received],
+  ['balanceTotal',due],
+  ['outstandingRemaining',due]
+ ].forEach(([id,value])=>{
+  const el=document.getElementById(id);
+  if(el)el.textContent=money(value);
+ });
+
+ const opts=customers.map(c=>
+  `<option value="${escText(c.name)}">${escText(c.mobile||'')}</option>`
+).join('');
+
+const c=document.getElementById('outstandingCustomer');
+if(c)c.innerHTML=opts;
+
+const r=document.getElementById('receiveCustomer');
+
+if(r){
+ const old=r.value;
+
+ r.innerHTML='<option value="">வாடிக்கையாளரைத் தேர்வு செய்யவும்</option>'+
+  names.map(n=>
+   `<option value="${escText(n)}">${escText(n)}</option>`
+  ).join('');
+
+ if(names.includes(old))r.value=old;
+ }
+};
+
+// ===== END OUTSTANDING FIX =====
+// ===== V15 PAYMENT RECEIPT SYSTEM =====
+
+function getNextReceiptNo(){
+ const d=new Date();
+ const date=d.getFullYear()+
+ String(d.getMonth()+1).padStart(2,'0')+
+ String(d.getDate()).padStart(2,'0');
+
+ const prefix='REC-'+date+'-';
+ let max=0;
+
+ receipts.forEach(r=>{
+  const n=String(r.receiptNo||'');
+  if(n.startsWith(prefix)){
+   const v=parseInt(n.slice(prefix.length),10);
+   if(v>max)max=v;
+  }
+ });
+
+ return prefix+String(max+1).padStart(3,'0');
+}
+
+// Payment Mode தேர்வு வசதி
+
+(function(){
+ const amount=document.getElementById('receiveAmount');
+ if(!amount||document.getElementById('receiveMode'))return;
+
+ amount.insertAdjacentHTML('afterend',`
+ <select id="receiveMode"
+ style="width:100%;padding:10px;margin-top:8px">
+ <option value="Cash">Cash</option>
+ <option value="UPI">UPI</option>
+ <option value="Bank">Bank</option>
+ </select>`);
+})();
+
+// Customer Payment History
+
+renderCustomerLedger=function(){
+
+ const select=document.getElementById('ledgerCustomer');
+ if(!select)return;
+
+ const name=select.value;
+ const bills=document.getElementById('ledgerBills');
+ const payments=document.getElementById('ledgerPayments');
+ const summary=document.getElementById('ledgerSummary');
+
+ if(!name)return;
+
+ const related=sales.filter(x=>
+  String(x.payment).toLowerCase()==='credit' &&
+  normText(x.customer)===normText(name)
+ ).sort((a,b)=>supplierDateISO(a.date).localeCompare(supplierDateISO(b.date)));
+
+ const received=receipts.filter(x=>
+  normText(x.customer)===normText(name)
+ ).sort((a,b)=>supplierDateISO(a.date).localeCompare(supplierDateISO(b.date)));
+
+ let remainingPaid=received.reduce((a,x)=>a+Number(x.amount||0),0);
+ let total=0,paidTotal=0,dueTotal=0;
+
+ bills.innerHTML=related.map(b=>{
+  const amount=Number(b.total||0);
+  const paid=Math.min(amount,remainingPaid);
+  remainingPaid=Math.max(0,remainingPaid-paid);
+  const due=amount-paid;
+
+  total+=amount;
+  paidTotal+=paid;
+  dueTotal+=due;
+
+  return `<tr>
+   <td>${escText(b.no||b.billNo||'-')}</td>
+   <td>${escText(fmtDate(b.date))}</td>
+   <td>${money(amount)}</td>
+   <td>${money(paid)}</td>
+   <td>${money(due)}</td>
+  </tr>`;
+ }).join('')||'<tr><td colspan="5">கடன் பில்கள் இல்லை</td></tr>';
+
+ summary.innerHTML=`
+ <div style="display:flex;gap:10px;flex-wrap:wrap">
+ <div class="card">மொத்த கடன்<br><b>${money(total)}</b></div>
+ <div class="card">செலுத்தியது<br><b>${money(paidTotal)}</b></div>
+ <div class="card">நிலுவை<br><b>${money(dueTotal)}</b></div>
+ </div>`;
+
+ payments.innerHTML=`
+ <tr>
+ <th>Receipt No</th>
+ <th>தேதி</th>
+ <th>Payment Mode</th>
+ <th>தொகை</th>
+ <th>Print</th>
+ <th>Action</th>
+ </tr>`+
+ (received.slice().reverse().map(x=>`
+ <tr>
+ <td>${escText(x.receiptNo||'-')}</td>
+ <td>${escText(fmtDate(x.date))}</td>
+ <td>${escText(x.mode||'Cash')}</td>
+ <td>${money(x.amount)}</td>
+ <td>
+ <button class="btn light"
+ onclick="printCustomerReceipt('${encodeURIComponent(x.id)}')">
+ Print
+ </button>
+ </td>
+ <td>
+ <button class="btn light"
+ onclick="editCustomerPayment('${encodeURIComponent(x.id)}')">
+ Edit
+ </button>
+ <button class="btn danger"
+ onclick="deleteCustomerPayment('${encodeURIComponent(x.id)}')">
+ Delete
+ </button>
+ </td>
+ </tr>`).join('')||
+ '<tr><td colspan="6">ரசீது பதிவுகள் இல்லை</td></tr>');
+
+}; // renderCustomerLedger முடிவு
+// Customer Payment Edit
+
+function editCustomerPayment(id){
+
+ id=decodeURIComponent(id);
+
+ const r=receipts.find(x=>String(x.id)===String(id));
+ if(!r)return alert('ரசீது கிடைக்கவில்லை');
+
+ const amount=Number(prompt('புதிய தொகையை உள்ளிடவும்',r.amount));
+
+ if(!(amount>0)){
+  alert('சரியான தொகையை உள்ளிடவும்');
+  return;
+ }
+
+ const credit=sales.filter(x=>
+  String(x.payment).toLowerCase()==='credit' &&
+  normText(x.customer)===normText(r.customer)
+ ).reduce((a,x)=>a+Number(x.total||0),0);
+
+ const otherPaid=receipts.filter(x=>
+  String(x.id)!==String(id) &&
+  normText(x.customer)===normText(r.customer)
+ ).reduce((a,x)=>a+Number(x.amount||0),0);
+
+ const available=Math.max(0,credit-otherPaid);
+
+ if(amount>available){
+  alert('அதிகபட்சமாக பெறக்கூடிய தொகை: '+money(available));
+  return;
+ }
+
+ const date=prompt('தேதியை உள்ளிடவும் (YYYY-MM-DD)',r.date);
+ if(date===null)return;
+
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){
+  alert('சரியான தேதியை உள்ளிடவும்');
+  return;
+ }
+
+ const mode=prompt('Payment Mode: Cash / UPI / Bank',r.mode||'Cash');
+ if(mode===null)return;
+
+ if(!['Cash','UPI','Bank'].includes(mode)){
+  alert('சரியான Payment Mode தேர்வு செய்யவும்');
+  return;
+ }
+
+ r.amount=amount;
+ r.date=date;
+ r.mode=mode;
+
+ write(V15_REC,receipts);
+
+ renderOutstanding();
+ renderCustomers();
+ renderCustomerLedger();
+ ;
+
+ alert('Customer Payment திருத்தப்பட்டது');
+}
+
+
+// Customer Payment Delete
+
+function deleteCustomerPayment(id){
+
+ id=decodeURIComponent(id);
+
+ const r=receipts.find(x=>String(x.id)===String(id));
+ if(!r)return alert('ரசீது கிடைக்கவில்லை');
+
+ if(!confirm(
+  'இந்த ரசீதை நீக்க வேண்டுமா?\n'+
+  'Receipt No: '+(r.receiptNo||'-')+
+  '\nதொகை: '+money(r.amount)
+ ))return;
+
+ receipts=receipts.filter(x=>String(x.id)!==String(id));
+
+ write(V15_REC,receipts);
+
+ renderOutstanding();
+ renderCustomers();
+ renderCustomerLedger();
+ renderCustomerPaymentReport();
+
+ alert('Customer Payment நீக்கப்பட்டது');
+}
+
+// CUSTOMER PAYMENT EDIT
+
+function editCustomerPayment(encodedId){
+
+ const id=decodeURIComponent(encodedId);
+
+ const r=receipts.find(x=>String(x.id)===String(id));
+ if(!r)return;
+
+ const amount=prompt('புதிய தொகையை உள்ளிடவும்:',r.amount);
+ if(amount===null)return;
+
+ const newAmount=Number(amount);
+
+ if(!(newAmount>0)){
+  alert('சரியான தொகையை உள்ளிடவும்');
+  return;
+ }
+
+ const credit=sales.filter(x=>
+  String(x.payment).toLowerCase()==='credit' &&
+  normText(x.customer)===normText(r.customer)
+ ).reduce((a,x)=>a+Number(x.total||0),0);
+
+ const otherPaid=receipts.filter(x=>
+  String(x.id)!==String(id) &&
+  normText(x.customer)===normText(r.customer)
+ ).reduce((a,x)=>a+Number(x.amount||0),0);
+
+ if(newAmount>credit-otherPaid){
+  alert('அதிகபட்சம் செலுத்தக்கூடிய தொகை: '+money(credit-otherPaid));
+  return;
+ }
+
+ const mode=prompt('Payment Mode (Cash / UPI / Bank):',r.mode||'Cash');
+ if(mode===null)return;
+
+ if(!['Cash','UPI','Bank'].includes(mode.trim())){
+  alert('Cash / UPI / Bank மட்டும் தேர்வு செய்யவும்');
+  return;
+ }
+
+ r.amount=newAmount;
+ r.mode=mode.trim();
+
+ write(V15_REC,receipts);
+
+ renderCustomerLedger();
+ renderOutstanding();
+ renderCustomers();
+
+ alert('Payment திருத்தப்பட்டது');
+}
+// CUSTOMER PAYMENT DELETE
+
+function deleteCustomerPayment(encodedId){
+
+ const id=decodeURIComponent(encodedId);
+
+ const r=receipts.find(x=>String(x.id)===String(id));
+ if(!r)return;
+
+ if(!confirm(
+  'இந்த Payment பதிவை நீக்கவா?\n'+
+  'Receipt No: '+(r.receiptNo||'-')+
+  '\nதொகை: '+money(r.amount)
+ ))return;
+
+ receipts=receipts.filter(x=>
+  String(x.id)!==String(id)
+ );
+
+ write(V15_REC,receipts);
+
+ renderCustomerLedger();
+ renderOutstanding();
+ renderCustomers();
+
+ alert('Payment பதிவு நீக்கப்பட்டது');
+}
+// பணம் பெறுதல்
+
+receivePayment=function(){
+
+ const name=document.getElementById('receiveCustomer')?.value||
+ document.getElementById('outstandingCustomer')?.value;
+
+ const amount=Number(document.getElementById('receiveAmount')?.value);
+ const mode=document.getElementById('receiveMode')?.value||'Cash';
+
+ if(!name||!(amount>0)){
+  alert('வாடிக்கையாளர் மற்றும் சரியான தொகையை உள்ளிடவும்');
+  return;
+ }
+
+ const credit=sales.filter(x=>
+  String(x.payment).toLowerCase()==='credit' &&
+  normText(x.customer)===normText(name)
+ ).reduce((a,x)=>a+Number(x.total||0),0);
+
+ const paid=receipts.filter(x=>
+  normText(x.customer)===normText(name)
+ ).reduce((a,x)=>a+Number(x.amount||0),0);
+
+ const due=Math.max(0,credit-paid);
+
+ if(due<=0||amount>due){
+  alert('தற்போதைய நிலுவை: '+money(due));
+  return;
+ }
+
+ const receipt={
+  id:uid(),
+  receiptNo:getNextReceiptNo(),
+  customer:name,
+  amount,
+  mode,
+  date:document.getElementById('receiveDate')?.value||
+       new Date().toISOString().slice(0,10)
+ };
+
+ receipts.push(receipt);
+ write(V15_REC,receipts);
+
+ document.getElementById('receiveAmount').value='';
+
+ renderOutstanding();
+ renderCustomers();
+ renderCustomerLedger();
+
+ alert('ரசீது எண்: '+receipt.receiptNo+'\nபணம் பெறுதல் சேமிக்கப்பட்டது');
+};
+
+// ரசீது Print
+
+function printCustomerReceipt(id){
+
+ const r=receipts.find(x=>String(x.id)===String(id));
+ if(!r)return;
+
+ const w=window.open('','_blank','width=450,height=650');
+ if(!w){
+  alert('Print செய்ய Popup அனுமதி தேவை');
+  return;
+ }
+
+ w.document.write(`
+ <html>
+ <head><title>Payment Receipt</title>
+ <style>
+ body{font-family:Arial,sans-serif;padding:25px}
+ .receipt{text-align:center;border:1px solid #333;padding:20px}
+ h2{margin-bottom:5px}
+ hr{border:1px dashed #888}
+ .row{display:flex;justify-content:space-between;margin:15px 0}
+ .amount{font-size:24px;font-weight:bold}
+ </style></head>
+ <body>
+ <div class="receipt">
+ <h2>${escText(shopSettings.name||'SRI SABARI GENERAL STORE')}</h2>
+ <p>${escText(shopSettings.address||'')}</p>
+ <p>${escText(shopSettings.phone1||'')}</p>
+ <hr>
+ <h3>PAYMENT RECEIPT</h3>
+ <div class="row"><span>Receipt No</span><b>${escText(r.receiptNo||'-')}</b></div>
+ <div class="row"><span>Date</span><b>${escText(fmtDate(r.date))}</b></div>
+ <div class="row"><span>Customer</span><b>${escText(r.customer)}</b></div>
+ <div class="row"><span>Payment Mode</span><b>${escText(r.mode||'Cash')}</b></div>
+ <hr>
+ <p>Received Amount</p>
+ <div class="amount">${money(r.amount)}</div>
+ <hr>
+ <p>Thank You!</p>
+ </div>
+ <script>window.onload=function(){window.print()}<\/script>
+ </body></html>`);
+
+ w.document.close();
+}
+
+// ===== END PAYMENT RECEIPT SYSTEM =====
+// ===== V15 CUSTOMER STATEMENT =====
+
+const _oldCustomerLedgerStatement = renderCustomerLedger;
+
+renderCustomerLedger = function(){
+ _oldCustomerLedgerStatement();
+
+ const select=document.getElementById('ledgerCustomer');
+ if(!select || !select.value)return;
+
+ const summary=document.getElementById('ledgerSummary');
+ if(!summary)return;
+
+ if(!document.getElementById('customerStatementDates')){
+  summary.insertAdjacentHTML('beforeend',`
+   <div id="customerStatementDates"
+   style="margin-top:15px;padding:12px;border:1px solid #ddd;border-radius:10px">
+
+    <h3>Customer Statement</h3>
+
+    <label>From Date</label>
+    <input type="date" id="statementFrom"
+    style="padding:9px;width:100%;margin:5px 0 10px">
+
+    <label>To Date</label>
+    <input type="date" id="statementTo"
+    style="padding:9px;width:100%;margin:5px 0 10px">
+
+    <button class="btn light"
+    onclick="printCustomerStatement()">
+    கணக்கு அறிக்கை Print
+    </button>
+
+   </div>
+  `);
+ }
+};
+
+function printCustomerStatement(){
+
+ const name=document.getElementById('ledgerCustomer')?.value;
+ if(!name){
+  alert('வாடிக்கையாளரைத் தேர்வு செய்யவும்');
+  return;
+ }
+
+ const from=document.getElementById('statementFrom')?.value||'';
+ const to=document.getElementById('statementTo')?.value||'';
+
+ if(from && to && from>to){
+  alert('தேதி தேர்வு சரியாக இல்லை');
+  return;
+ }
+
+ const transactions=[];
+
+ sales.filter(x=>
+  String(x.payment).toLowerCase()==='credit' &&
+  normText(x.customer)===normText(name)
+ ).forEach(x=>{
+  transactions.push({
+   date:String(x.date||'').slice(0,10),
+   type:'Credit Bill',
+   ref:x.no||x.billNo||'-',
+   debit:Number(x.total||0),
+   credit:0,
+   order:0
+  });
+ });
+
+ receipts.filter(x=>
+  normText(x.customer)===normText(name)
+ ).forEach(x=>{
+  transactions.push({
+   date:String(x.date||'').slice(0,10),
+   type:'Payment Received',
+   ref:x.receiptNo||'-',
+   debit:0,
+   credit:Number(x.amount||0),
+   order:1
+  });
+ });
+
+ transactions.sort((a,b)=>
+  a.date.localeCompare(b.date)||a.order-b.order
+ );
+
+ let balance=0;
+ let opening=0;
+ let totalDebit=0;
+ let totalCredit=0;
+ const rows=[];
+
+ transactions.forEach(x=>{
+
+  balance+=x.debit-x.credit;
+
+  if(from && x.date<from){
+   opening=balance;
+   return;
+  }
+
+  if(to && x.date>to)return;
+
+  totalDebit+=x.debit;
+  totalCredit+=x.credit;
+
+  rows.push(`
+   <tr>
+    <td>${escText(fmtDate(x.date))}</td>
+    <td>${escText(x.type)}</td>
+    <td>${escText(x.ref)}</td>
+    <td>${x.debit?money(x.debit):'-'}</td>
+    <td>${x.credit?money(x.credit):'-'}</td>
+    <td>${money(balance)}</td>
+   </tr>
+  `);
+ });
+
+ const closing=opening+totalDebit-totalCredit;
+
+ const w=window.open('','_blank','width=900,height=700');
+
+ if(!w){
+  alert('Print செய்ய Popup அனுமதி தேவை');
+  return;
+ }
+
+ w.document.write(`
+ <!doctype html>
+ <html>
+ <head>
+ <meta charset="utf-8">
+ <title>Customer Statement</title>
+ <style>
+ body{font-family:Arial,sans-serif;padding:25px;color:#222}
+ h2,h3{text-align:center}
+ .info{margin:20px 0;line-height:1.8}
+ table{width:100%;border-collapse:collapse;margin-top:20px}
+ th,td{border:1px solid #999;padding:9px;text-align:left}
+ th{background:#eee}
+ .total{margin-top:20px;line-height:2}
+ .closing{font-size:20px;font-weight:bold}
+ @media print{button{display:none}}
+ </style>
+ </head>
+ <body>
+
+ <h2>${escText(shopSettings.name||'SRI SABARI GENERAL STORE')}</h2>
+ <p style="text-align:center">
+ ${escText(shopSettings.address||'')}<br>
+ ${escText(shopSettings.phone1||'')}
+ </p>
+
+ <hr>
+ <h3>CUSTOMER ACCOUNT STATEMENT</h3>
+
+ <div class="info">
+ <b>Customer:</b> ${escText(name)}<br>
+ <b>From:</b> ${from?escText(fmtDate(from)):'Beginning'}<br>
+ <b>To:</b> ${to?escText(fmtDate(to)):'Today'}
+ </div>
+
+ <table>
+ <thead>
+ <tr>
+ <th>Date</th>
+ <th>Details</th>
+ <th>Reference</th>
+ <th>Debit</th>
+ <th>Credit</th>
+ <th>Balance</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td colspan="5">Opening Balance</td>
+ <td>${money(opening)}</td>
+ </tr>
+ ${rows.join('')}
+ </tbody>
+ </table>
+
+ <div class="total">
+ <b>Opening Balance:</b> ${money(opening)}<br>
+ <b>Total Credit Bills:</b> ${money(totalDebit)}<br>
+ <b>Total Payments:</b> ${money(totalCredit)}<br>
+ <div class="closing">
+ Closing Balance: ${money(closing)}
+ </div>
+ </div>
+
+ <p style="text-align:center;margin-top:35px">
+ Thank You!
+ </p>
+
+ <script>
+ window.onload=function(){window.print()};
+ <\/script>
+ </body>
+ </html>
+ `);
+
+ w.document.close();
+}
+
+// ===== END CUSTOMER STATEMENT =====
+/* ===== SRI SABARI V15 SUPPLIER LEDGER ===== */
+
+const V15_SUP_PAY='sriSabariV15SupplierPayments';
+let supplierPayments=read(V15_SUP_PAY,[]);
+
+function supplierNameList(){
+ const names=[...suppliers.map(x=>x.name),...purchases.map(x=>x.supplier)]
+ .filter(Boolean);
+ return [...new Map(names.map(n=>[normText(n),n])).values()];
+}
+
+function supplierTotal(name){
+ return purchases
+ .filter(x=>normText(x.supplier)===normText(name))
+ .reduce((a,x)=>a+Number(x.total||0),0);
+}
+
+function supplierPaid(name){
+ return supplierPayments
+ .filter(x=>normText(x.supplier)===normText(name))
+ .reduce((a,x)=>a+Number(x.amount||0),0);
+}
+
+function supplierDue(name){
+ return Math.max(0,supplierTotal(name)-supplierPaid(name));
+}
+
+function addSupplierLedgerPanel(){
+ const rows=document.getElementById('supplierRows');
+ if(!rows)return;
+ if(document.getElementById('supplierLedgerPanel'))return;
+
+ const table=rows.closest('table');
+ if(!table)return;
+
+ table.insertAdjacentHTML('afterend',`
+ <div class="card" id="supplierLedgerPanel" style="margin-top:18px;padding:16px">
+  <h3>Supplier Ledger / சப்ளையர் கணக்கு</h3>
+
+  <div class="form-grid">
+   <div>
+    <label>Supplier பெயர்</label>
+    <select id="slSupplier" onchange="renderSupplierLedger()"></select>
+   </div>
+   <div>
+    <label>மொத்த கொள்முதல்</label>
+    <input id="slTotal" readonly>
+   </div>
+   <div>
+    <label>செலுத்திய தொகை</label>
+    <input id="slPaid" readonly>
+   </div>
+   <div>
+    <label>நிலுவைத் தொகை</label>
+    <input id="slDue" readonly>
+   </div>
+  </div>
+
+  <hr>
+  <h3>Supplier Payment / பணம் செலுத்துதல்</h3>
+
+  <div class="form-grid">
+   <div>
+    <label>தேதி</label>
+    <input type="date" id="slDate">
+   </div>
+   <div>
+    <label>தொகை</label>
+    <input type="number" id="slAmount" min="0.01" step="0.01">
+   </div>
+   <div>
+    <label>Payment Mode</label>
+    <select id="slMode">
+     <option>Cash</option>
+     <option>UPI</option>
+     <option>Bank</option>
+    </select>
+   </div>
+   <div>
+    <label>குறிப்பு</label>
+    <input id="slNotes" placeholder="குறிப்பு">
+   </div>
+  </div>
+
+  <button class="btn primary" onclick="saveSupplierPayment()">
+   பணம் செலுத்து
+  </button>
+
+  <hr>
+  <h3>Supplier Account Statement</h3>
+  <div style="overflow-x:auto">
+   <table>
+    <thead>
+     <tr>
+  <th>தேதி</th>
+<th>விவரம்</th>
+<th>கொள்முதல்</th>
+<th>செலுத்தியது</th>
+<th>நிலுவை</th>
+
+     </tr>
+    </thead>
+    <tbody id="supplierLedgerRows"></tbody>
+   </table>
+  </div>
+  <button class="btn light" onclick="printSupplierLedger()">Print Statement</button>
+ </div>
+ `);
+
+ const date=document.getElementById('slDate');
+ if(date)date.value=new Date().toISOString().slice(0,10);
+
+ const sel=document.getElementById('slSupplier');
+ sel.innerHTML=supplierNameList().map(n=>
+  `<option value="${escText(n)}">${escText(n)}</option>`
+ ).join('');
+
+ renderSupplierLedger();
+}
+
+/* ===== SUPPLIER LEDGER FIX ===== */
+
+function renderSupplierLedger(){
+ const sel=document.getElementById('slSupplier');
+ if(!sel)return;
+
+ const name=sel.value;
+ const total=supplierTotal(name);
+ const paid=supplierPaid(name);
+ const due=Math.max(0,total-paid);
+
+ document.getElementById('slTotal').value=money(total);
+ document.getElementById('slPaid').value=money(paid);
+ document.getElementById('slDue').value=money(due);
+
+ const from=document.getElementById('slFromDate')?.value||'';
+ const to=document.getElementById('slToDate')?.value||'';
+
+ if(from && to && from>to){
+  alert('From Date, To Date-ஐ விட அதிகமாக இருக்கக்கூடாது.');
+  return;
+ }
+
+ const entries=[];
+
+ purchases
+ .filter(x=>normText(x.supplier)===normText(name))
+ .forEach(x=>entries.push({
+  date:x.date,
+  type:'Purchase '+x.no,
+  purchase:Number(x.total||0),
+  payment:0,
+  id:x.no
+ }));
+
+ supplierPayments
+ .filter(x=>normText(x.supplier)===normText(name))
+ .forEach(x=>entries.push({
+  date:x.date,
+  type:'Payment '+x.receiptNo,
+  purchase:0,
+  payment:Number(x.amount||0),
+  id:x.id
+ }));
+
+ entries.sort((a,b)=>
+ supplierDateISO(a.date).localeCompare(supplierDateISO(b.date)) ||
+ (b.purchase>0)-(a.purchase>0)
+);
+
+ let balance=from
+  ? entries
+     .filter(x=>supplierDateISO(x.date)<from)
+     .reduce((a,x)=>a+x.purchase-x.payment,0)
+  : 0;
+
+ const opening=balance;
+
+ const filtered=entries.filter(x=>
+  (!from||supplierDateISO(x.date)>=from)&&
+  (!to||supplierDateISO(x.date)<=to)
+ );
+
+ let html=`
+ <tr>
+  <td colspan="4"><b>Opening Balance</b></td>
+  <td><b>${money(opening)}</b></td>
+  <td>-</td>
+ </tr>`;
+
+ filtered.forEach(x=>{
+  balance+=x.purchase-x.payment;
+
+  const action=x.payment>0?`
+   <button class="btn light"
+   onclick="editSupplierPayment('${encodeURIComponent(x.id)}')">Edit</button>
+
+   <button class="btn danger"
+   onclick="deleteSupplierPayment('${encodeURIComponent(x.id)}')">Delete</button>
+  `:'-';
+
+  html+=`<tr>
+   <td>${escText(fmtDate(x.date))}</td>
+   <td>${escText(x.type)}</td>
+   <td>${x.purchase?money(x.purchase):'-'}</td>
+   <td>${x.payment?money(x.payment):'-'}</td>
+   <td>${money(balance)}</td>
+   <td>${action}</td>
+  </tr>`;
+ });
+
+ html+=`
+ <tr>
+  <td colspan="4"><b>Closing Balance</b></td>
+  <td><b>${money(balance)}</b></td>
+  <td>-</td>
+ </tr>`;
+
+ const body=document.getElementById('supplierLedgerRows');
+ if(body)body.innerHTML=html;
+}
+
+/* ===== SAVE SUPPLIER PAYMENT ===== */
+function supplierDateISO(v){
+ const s=String(v||'').trim();
+
+ let m=s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+ if(m)return `${m[1]}-${m[2]}-${m[3]}`;
+
+ m=s.match(/^(\d{2})-(\d{2})-(\d{4})$/);
+ if(m)return `${m[3]}-${m[2]}-${m[1]}`;
+
+ return '';
+}
+function saveSupplierPayment(){
+ const name=document.getElementById('slSupplier').value;
+ const amount=Number(document.getElementById('slAmount').value);
+ const due=supplierDue(name);
+
+ if(!name){alert('Supplier தேர்வு செய்யவும்');return}
+ if(!amount||amount<=0){alert('சரியான தொகையை உள்ளிடவும்');return}
+ if(amount>due){alert('நிலுவைத் தொகையை விட அதிகமாக செலுத்த முடியாது');return}
+
+ const date=document.getElementById('slDate').value||new Date().toISOString().slice(0,10);
+ const receiptNo='SPAY-'+date.replace(/-/g,'')+'-'+String(supplierPayments.length+1).padStart(3,'0');
+
+ const rec={
+  id:uid(),receiptNo,supplier:name,amount,
+  mode:document.getElementById('slMode').value,
+  date,
+  notes:document.getElementById('slNotes').value.trim()
+ };
+
+ supplierPayments.unshift(rec);
+ write(V15_SUP_PAY,supplierPayments);
+
+ document.getElementById('slAmount').value='';
+ document.getElementById('slNotes').value='';
+
+ renderSupplierLedger();
+ alert('Supplier Payment சேமிக்கப்பட்டது: '+receiptNo);
+ printSupplierPaymentReceipt(rec.receiptNo);
+}
+
+function printSupplierPaymentReceipt(receiptNo){
+ const r=supplierPayments.find(x=>x.receiptNo===receiptNo);
+ if(!r)return;
+
+ const w=window.open('','_blank');
+ if(!w){alert('Print திறக்கப்படவில்லை. Pop-up அனுமதிக்கவும்.');return}
+
+ w.document.write(`
+ <html><head><title>Supplier Payment Receipt</title>
+ <style>body{font-family:Arial;padding:25px}h2{text-align:center}
+ table{width:100%;border-collapse:collapse}
+ td{padding:10px;border-bottom:1px solid #ddd}</style>
+ </head><body>
+ <h2>SRI SABARI GENERAL STORE</h2>
+ <h3>Supplier Payment Receipt</h3>
+ <table>
+ <tr><td>Receipt No</td><td>${escText(r.receiptNo)}</td></tr>
+ <tr><td>Date</td><td>${escText(fmtDate(r.date))}</td></tr>
+ <tr><td>Supplier</td><td>${escText(r.supplier)}</td></tr>
+ <tr><td>Amount</td><td>${money(r.amount)}</td></tr>
+ <tr><td>Payment Mode</td><td>${escText(r.mode)}</td></tr>
+ <tr><td>Notes</td><td>${escText(r.notes)}</td></tr>
+ </table><p style="text-align:center">Thank You</p>
+ <script>window.onload=()=>window.print()<\/script>
+ </body></html>`);
+ w.document.close();
+}
+
+function printSupplierLedger(){
+ const sel=document.getElementById('slSupplier');
+ const name=sel?.value?.trim();
+
+ if(!name){
+  alert('Supplier தேர்வு செய்யவும்');
+  return;
+ }
+
+ const total=supplierTotal(name);
+ const paid=supplierPaid(name);
+ const due=total-paid;
+
+ const from=document.getElementById('slFromDate')?.value||'';
+ const to=document.getElementById('slToDate')?.value||'';
+
+ const entries=[];
+
+ purchases
+ .filter(x=>normText(x.supplier)===normText(name))
+ .forEach(x=>entries.push({
+  date:x.date,
+  detail:'Purchase '+x.no,
+  purchase:Number(x.total||0),
+  payment:0,
+  id:x.no
+ }));
+
+ supplierPayments
+ .filter(x=>normText(x.supplier)===normText(name))
+ .forEach(x=>entries.push({
+  date:x.date,
+  detail:'Payment '+x.receiptNo,
+  purchase:0,
+  payment:Number(x.amount||0),
+  id:x.receiptNo
+ }));
+
+ entries.sort((a,b)=>
+  supplierDateISO(a.date).localeCompare(supplierDateISO(b.date)) ||
+  String(a.id).localeCompare(String(b.id))
+ );
+
+ let balance=from
+  ?entries.filter(x=>supplierDateISO(x.date)<from)
+    .reduce((a,x)=>a+x.purchase-x.payment,0)
+  :0;
+
+ let html='';
+
+ html+=`<tr><td colspan="4">Opening Balance</td>
+ <td>${money(balance)}</td></tr>`;
+
+ entries.filter(x=>
+  (!from||supplierDateISO(x.date)>=from)&&
+  (!to||supplierDateISO(x.date)<=to)
+ ).forEach(x=>{
+  balance+=x.purchase-x.payment;
+
+  html+=`<tr>
+   <td>${escText(fmtDate(x.date))}</td>
+   <td>${escText(x.detail)}</td>
+   <td>${money(x.purchase)}</td>
+   <td>${money(x.payment)}</td>
+   <td>${money(balance)}</td>
+  </tr>`;
+ });
+
+ html+=`<tr>
+  <td colspan="4"><b>Closing Balance</b></td>
+  <td><b>${money(balance)}</b></td>
+ </tr>`;
+
+ const w=window.open('','_blank');
+ if(!w){
+  alert('Print திறக்கப்படவில்லை. Pop-up அனுமதிக்கவும்.');
+  return;
+ }
+
+ w.document.write(`
+ <html>
+ <head>
+ <title>Supplier Statement</title>
+ <style>
+ body{font-family:Arial;padding:20px}
+ table{width:100%;border-collapse:collapse}
+ th,td{border:1px solid #aaa;padding:8px;text-align:left}
+ h2,h3{text-align:center}
+ </style>
+ </head>
+ <body>
+ <h2>SRI SABARI GENERAL STORE</h2>
+ <h3>Supplier Account Statement</h3>
+
+ <p>Supplier: ${escText(name)}</p>
+ <p>Total Purchase: ${money(total)}</p>
+ <p>Total Paid: ${money(paid)}</p>
+ <p>Outstanding: ${money(due)}</p>
+
+ <table>
+ <thead>
+ <tr>
+ <th>Date</th>
+ <th>Details</th>
+ <th>Purchase</th>
+ <th>Paid</th>
+ <th>Balance</th>
+ </tr>
+ </thead>
+ <tbody>${html}</tbody>
+ </table>
+
+ <script>window.onload=()=>window.print()<\/script>
+ </body>
+ </html>
+ `);
+
+ w.document.close();
+}
+
+const oldRenderSuppliers=renderSuppliers;
+renderSuppliers=function(){
+ oldRenderSuppliers();
+ addSupplierLedgerPanel();
+};/* ===== SUPPLIER DATE-WISE STATEMENT ===== */
+
+function addSupplierDateFilter(){
+ const panel=document.getElementById('supplierLedgerPanel');
+ if(!panel || document.getElementById('slFromDate'))return;
+
+ const heading=[...panel.querySelectorAll('h3')]
+ .find(x=>x.textContent.includes('Supplier Account Statement'));
+
+ if(!heading)return;
+
+ heading.insertAdjacentHTML('afterend',`
+ <div class="form-grid" style="margin:12px 0">
+  <div>
+   <label>From Date</label>
+   <input type="date" id="slFromDate" onchange="renderSupplierLedger()">
+  </div>
+  <div>
+   <label>To Date</label>
+   <input type="date" id="slToDate" onchange="renderSupplierLedger()">
+  </div>
+ </div>
+ <button class="btn light" onclick="clearSupplierDateFilter()">
+  எல்லா தேதிகளையும் காட்டு
+ </button>
+ `);
+}
+
+function clearSupplierDateFilter(){
+ document.getElementById('slFromDate').value='';
+ document.getElementById('slToDate').value='';
+ renderSupplierLedger();
+}
+/* ===== SUPPLIER LEDGER WITH PAYMENT EDIT / DELETE ===== */
+
+renderSupplierLedger=function(){
+ const sel=document.getElementById('slSupplier');
+ if(!sel)return;
+
+ const name=sel.value;
+ const total=supplierTotal(name);
+ const paid=supplierPaid(name);
+
+ document.getElementById('slTotal').value=money(total);
+ document.getElementById('slPaid').value=money(paid);
+ document.getElementById('slDue').value=money(Math.max(0,total-paid));
+
+ const from=document.getElementById('slFromDate')?.value||'';
+ const to=document.getElementById('slToDate')?.value||'';
+
+ if(from && to && from>to){
+  alert('From Date, To Date-ஐ விட அதிகமாக இருக்கக்கூடாது.');
+  return;
+ }
+
+ const entries=[];
+
+ purchases
+ .filter(x=>normText(x.supplier)===normText(name))
+ .forEach(x=>entries.push({
+  date:x.date,
+  type:'Purchase '+x.no,
+  purchase:Number(x.total||0),
+  payment:0,
+  id:x.no
+ }));
+
+ supplierPayments
+ .filter(x=>normText(x.supplier)===normText(name))
+ .forEach(x=>entries.push({
+  date:x.date,
+  type:'Payment '+x.receiptNo,
+  purchase:0,
+  payment:Number(x.amount||0),
+  id:x.id
+ }));
+
+ entries.sort((a,b)=>{
+ const dateCompare=
+  supplierDateISO(a.date).localeCompare(supplierDateISO(b.date));
+
+ if(dateCompare!==0)return dateCompare;
+
+ if(a.purchase>0 && b.payment>0)return -1;
+ if(a.payment>0 && b.purchase>0)return 1;
+
+ return String(a.id).localeCompare(String(b.id));
+});
+ // Opening Balance
+ let balance=from
+  ?entries
+    .filter(x=>supplierDateISO(x.date)<from)
+    .reduce((a,x)=>a+x.purchase-x.payment,0)
+  :0;
+
+ const opening=balance;
+
+ const filtered=entries.filter(x=>
+  (!from||supplierDateISO(x.date)>=from)&&
+  (!to||supplierDateISO(x.date)<=to)
+ );
+
+ let html=`
+ <tr>
+  <td colspan="4"><b>Opening Balance</b></td>
+  <td><b>${money(opening)}</b></td>
+  <td>-</td>
+ </tr>`;
+
+ filtered.forEach(x=>{
+  balance+=x.purchase-x.payment;
+
+  const action=x.payment>0
+   ? `<button class="btn light"
+      onclick="editSupplierPayment('${encodeURIComponent(x.id)}')">Edit</button>
+      <button class="btn danger"
+      onclick="deleteSupplierPayment('${encodeURIComponent(x.id)}')">Delete</button>`
+   : '-';
+
+  html+=`<tr>
+   <td>${escText(fmtDate(x.date))}</td>
+   <td>${escText(x.type)}</td>
+   <td>${x.purchase?money(x.purchase):'-'}</td>
+   <td>${x.payment?money(x.payment):'-'}</td>
+   <td>${money(balance)}</td>
+   <td>${action}</td>
+  </tr>`;
+ });
+
+ html+=`
+ <tr>
+  <td colspan="4"><b>Closing Balance</b></td>
+  <td><b>${money(balance)}</b></td>
+  <td>-</td>
+ </tr>`;
+
+ const body=document.getElementById('supplierLedgerRows');
+
+ if(body)body.innerHTML=html;
+
+ const header=body?.closest('table')?.querySelector('thead tr');
+
+ if(header && !header.querySelector('.supplierPaymentActionHeader')){
+  header.insertAdjacentHTML(
+   'beforeend',
+   '<th class="supplierPaymentActionHeader">Action</th>'
+  );
+ }
+};
+
+
+/* ===== EDIT SUPPLIER PAYMENT ===== */
+
+window.editSupplierPayment=function(encodedId){
+ const id=decodeURIComponent(encodedId);
+
+ const p=supplierPayments.find(x=>String(x.id)===String(id));
+ if(!p){
+  alert('Payment பதிவு கிடைக்கவில்லை.');
+  return;
+ }
+
+ const amount=prompt('புதிய Payment தொகையை உள்ளிடவும்:',p.amount);
+
+ if(amount===null)return;
+
+ const value=Number(amount);
+
+ if(!Number.isFinite(value)||value<=0){
+  alert('சரியான தொகையை உள்ளிடவும்.');
+  return;
+ }
+
+ p.amount=value;
+
+ write('sriSabariV15SupplierPayments',supplierPayments);
+
+ renderSupplierLedger();
+
+ alert('Supplier Payment திருத்தப்பட்டது.');
+};
+
+
+/* ===== DELETE SUPPLIER PAYMENT ===== */
+
+window.deleteSupplierPayment=function(encodedId){
+ const id=decodeURIComponent(encodedId);
+
+ const index=supplierPayments.findIndex(
+  x=>String(x.id)===String(id)
+ );
+
+ if(index<0){
+  alert('Payment பதிவு கிடைக்கவில்லை.');
+  return;
+ }
+
+ if(!confirm('இந்த Supplier Payment பதிவை நீக்கவா?'))return;
+
+ supplierPayments.splice(index,1);
+
+ write('sriSabariV15SupplierPayments',supplierPayments);
+
+ renderSupplierLedger();
+
+ alert('Supplier Payment நீக்கப்பட்டது.');
+};/* ===== FIX SUPPLIER PAYMENT ACTION BUTTONS ===== */
+
+window.fixSupplierPaymentActions=function(){
+
+ const body=document.getElementById('supplierLedgerRows');
+ if(!body)return;
+
+ [...body.querySelectorAll('tr')].forEach(row=>{
+
+  const cells=row.querySelectorAll('td');
+  if(cells.length<6)return;
+
+  const detail=cells[1]?.textContent.trim()||'';
+
+  if(!detail.startsWith('Payment '))return;
+
+  const receiptNo=detail.replace('Payment ','').trim();
+
+  const p=supplierPayments.find(x=>
+   String(x.receiptNo)===receiptNo
+  );
+
+  if(!p)return;
+
+  cells[5].innerHTML=`
+   <button class="btn light"
+   onclick="editSupplierPayment('${encodeURIComponent(p.id||p.receiptNo)}')">
+   Edit</button>
+
+   <button class="btn danger"
+   onclick="deleteSupplierPayment('${encodeURIComponent(p.id||p.receiptNo)}')">
+   Delete</button>`;
+ });
+};
+
+const oldLedgerRenderForActions=renderSupplierLedger;
+
+renderSupplierLedger=function(){
+ oldLedgerRenderForActions();
+ window.fixSupplierPaymentActions();
+};
+
+
+// ===== OUTSTANDING STATEMENT PRINT =====
+function printOutstandingStatement(){
+ const body=document.getElementById('outstandingRows');
+ if(!body){
+  alert('Outstanding விவரங்கள் கிடைக்கவில்லை.');
+  return;
+ }
+
+ const table=body.closest('table');
+ if(!table){
+  alert('Outstanding அட்டவணை கிடைக்கவில்லை.');
+  return;
+ }
+
+ const frame=document.createElement('iframe');
+ frame.style.cssText='position:fixed;width:0;height:0;border:0;left:0;bottom:0';
+ document.body.appendChild(frame);
+
+ const doc=frame.contentWindow.document;
+ const shopName=shopSettings?.name||'SRI SABARI GENERAL STORE';
+ const address=shopSettings?.address||'';
+ const phone=[shopSettings?.phone1,shopSettings?.phone2].filter(Boolean).join(' | ');
+ const credit=document.getElementById('creditSalesTotal')?.textContent||'₹ 0.00';
+ const received=document.getElementById('receivedTotal')?.textContent||'₹ 0.00';
+ const due=document.getElementById('balanceTotal')?.textContent||'₹ 0.00';
+
+ doc.open();
+ doc.write(`<!doctype html>
+ <html><head><meta charset="utf-8"><title>Outstanding Statement</title>
+ <style>
+ body{font-family:Arial,sans-serif;padding:20px;color:#222}
+ h2,h3,p{text-align:center}
+ .summary{display:flex;justify-content:space-around;gap:12px;margin:18px 0}
+ .summary div{border:1px solid #aaa;padding:10px;flex:1;text-align:center}
+ table{width:100%;border-collapse:collapse;margin-top:18px}
+ th,td{border:1px solid #999;padding:8px;text-align:left}
+ @media print{body{padding:8mm}}
+ </style></head><body>
+ <h2>${escText(shopName)}</h2>
+ <p>${escText(address)}<br>${escText(phone)}</p>
+ <h3>OUTSTANDING STATEMENT / நிலுவைக் கணக்கு</h3>
+ <div class="summary">
+  <div>Credit Sales<br><b>${escText(credit)}</b></div>
+  <div>Received<br><b>${escText(received)}</b></div>
+  <div>Balance Due<br><b>${escText(due)}</b></div>
+ </div>
+ ${table.outerHTML}
+ <script>window.onload=function(){window.focus();window.print()}<\/script>
+ </body></html>`);
+ doc.close();
+ setTimeout(()=>{try{frame.contentWindow.focus();frame.contentWindow.print()}catch(e){}},500);
+}
+function editSalePayment(index){
+ const bill=sales[index];
+ if(!bill)return;
+
+ const choice=prompt(
+  'Payment முறையைத் தேர்வு செய்யவும்:\n\n'+
+  '1 - Cash\n2 - UPI\n3 - Bank\n4 - Credit\n\n'+
+  'எண் உள்ளிடவும்:'
+ );
+
+ if(choice===null)return;
+
+ const modes={
+  '1':'Cash',
+  '2':'UPI',
+  '3':'Bank',
+  '4':'Credit'
+ };
+
+ if(!modes[choice]){
+  alert('தவறான தேர்வு!');
+  return;
+ }
+
+ if(!confirm(bill.no+' Payment-ஐ '+modes[choice]+' ஆக மாற்றவா?'))return;
+
+ bill.payment=modes[choice];
+ write(KEYS.sales,sales);
+
+ renderSales();
+ renderOutstanding();
+ renderCustomers();
+
+ alert('Payment முறை மாற்றப்பட்டது!');
+}
+
+renderSales=function(){
+ const host=document.getElementById('salesRows');
+ if(!host)return;
+
+ host.innerHTML=sales.length
+ ?sales.map((s,i)=>`
+ <tr>
+  <td>${esc(s.no)}</td>
+  <td>${fmtDate(s.date)}</td>
+  <td>${esc(s.customer)}</td>
+  <td>${s.items.length}</td>
+  <td>${money(s.total)}</td>
+  <td>${esc(s.payment)}</td>
+  <td>
+   <button class="btn light" onclick="printBill(${i})">Print</button>
+   <button class="btn light" onclick="editSalePayment(${i})">Payment Edit</button>
+  </td>
+ </tr>
+ `).join('')
+ :'<tr><td colspan="7" class="empty">விற்பனை பதிவுகள் இல்லை</td></tr>';
+};
+
+
+
+
+
+// ===== CUSTOMER PAYMENT REPORT =====
+function renderCustomerPaymentReport(){
+ const from=document.getElementById('customerPayReportFrom')?.value||'';
+ const to=document.getElementById('customerPayReportTo')?.value||'';
+ const customer=normText(document.getElementById('customerPayReportName')?.value||'');
+ const mode=document.getElementById('customerPayReportMode')?.value||'';
+ const names=[...new Set([...customers.map(x=>x.name),...receipts.map(x=>x.customer)].filter(Boolean))];
+ const list=document.getElementById('customerPayReportNames');
+ if(list)list.innerHTML=names.map(n=>`<option value="${escText(n)}"></option>`).join('');
+ const filtered=receipts.filter(x=>{
+  const date=supplierDateISO(x.date);
+  if(from&&date<from)return false;
+  if(to&&date>to)return false;
+  if(customer&&!normText(x.customer).includes(customer))return false;
+  if(mode&&String(x.mode||'Cash').toLowerCase()!==mode.toLowerCase())return false;
+  return true;
+ }).slice().sort((a,b)=>supplierDateISO(b.date).localeCompare(supplierDateISO(a.date)));
+ const totals={Cash:0,UPI:0,Bank:0};
+ filtered.forEach(x=>{const m=String(x.mode||'Cash');if(Object.prototype.hasOwnProperty.call(totals,m))totals[m]+=Number(x.amount||0)});
+ const total=filtered.reduce((sum,x)=>sum+Number(x.amount||0),0);
+ document.getElementById('customerPayReportCash').textContent=money(totals.Cash);
+ document.getElementById('customerPayReportUPI').textContent=money(totals.UPI);
+ document.getElementById('customerPayReportBank').textContent=money(totals.Bank);
+ document.getElementById('customerPayReportTotal').textContent=money(total);
+ const body=document.getElementById('customerPayReportRows');
+ body.innerHTML=filtered.length?filtered.map(x=>`<tr><td>${escText(x.receiptNo||'-')}</td><td>${escText(fmtDate(x.date))}</td><td>${escText(x.customer||'-')}</td><td>${escText(x.mode||'Cash')}</td><td>${money(x.amount)}</td></tr>`).join(''):'<tr><td colspan="5" class="empty">வாடிக்கையாளர் பணம் பெறுதல் பதிவுகள் இல்லை</td></tr>';
+}
+function clearCustomerPaymentReport(){
+ document.getElementById('customerPayReportFrom').value='';
+ document.getElementById('customerPayReportTo').value='';
+ document.getElementById('customerPayReportName').value='';
+ document.getElementById('customerPayReportMode').value='';
+ renderCustomerPaymentReport();
+}
+
+// ===== SUPPLIER PAYMENT REPORT =====
+function renderSupplierPaymentReport(){
+ const from=document.getElementById('supplierPayReportFrom')?.value||'';
+ const to=document.getElementById('supplierPayReportTo')?.value||'';
+ const supplier=normText(document.getElementById('supplierPayReportName')?.value||'');
+ const mode=document.getElementById('supplierPayReportMode')?.value||'';
+ const names=[...new Set([...suppliers.map(x=>x.name),...purchases.map(x=>x.supplier),...supplierPayments.map(x=>x.supplier)].filter(Boolean))];
+ const list=document.getElementById('supplierPayReportNames');
+ if(list)list.innerHTML=names.map(n=>`<option value="${escText(n)}"></option>`).join('');
+ const filtered=supplierPayments.filter(x=>{
+  const date=supplierDateISO(x.date);
+  if(from&&date<from)return false;
+  if(to&&date>to)return false;
+  if(supplier&&!normText(x.supplier).includes(supplier))return false;
+  if(mode&&String(x.mode||'Cash').toLowerCase()!==mode.toLowerCase())return false;
+  return true;
+ }).slice().sort((a,b)=>supplierDateISO(b.date).localeCompare(supplierDateISO(a.date)));
+ const totals={Cash:0,UPI:0,Bank:0};
+ filtered.forEach(x=>{const m=String(x.mode||'Cash');if(Object.prototype.hasOwnProperty.call(totals,m))totals[m]+=Number(x.amount||0)});
+ const total=filtered.reduce((sum,x)=>sum+Number(x.amount||0),0);
+ document.getElementById('supplierPayReportCash').textContent=money(totals.Cash);
+ document.getElementById('supplierPayReportUPI').textContent=money(totals.UPI);
+ document.getElementById('supplierPayReportBank').textContent=money(totals.Bank);
+ document.getElementById('supplierPayReportTotal').textContent=money(total);
+ const body=document.getElementById('supplierPayReportRows');
+ body.innerHTML=filtered.length?filtered.map(x=>`<tr><td>${escText(x.receiptNo||'-')}</td><td>${escText(fmtDate(x.date))}</td><td>${escText(x.supplier||'-')}</td><td>${escText(x.mode||'Cash')}</td><td>${escText(x.notes||'-')}</td><td>${money(x.amount)}</td></tr>`).join(''):'<tr><td colspan="6" class="empty">Supplier Payment பதிவுகள் இல்லை</td></tr>';
+}
+function clearSupplierPaymentReport(){
+ document.getElementById('supplierPayReportFrom').value='';
+ document.getElementById('supplierPayReportTo').value='';
+ document.getElementById('supplierPayReportName').value='';
+ document.getElementById('supplierPayReportMode').value='';
+ renderSupplierPaymentReport();
+}
+
+// ===== V15 EXTRA FEATURES =====
+function renderStockAdjustmentHistory(){
+ const host=document.getElementById('adjustHistoryRows');if(!host)return;
+ const q=(document.getElementById('adjustHistorySearch')?.value||'').trim().toLocaleLowerCase('ta-IN');
+ const names={Damaged:'சேதமடைந்த பொருள்',Expired:'காலாவதியான பொருள்',Missing:'காணாமல் போனது',Mismatch:'இருப்பு வேறுபாடு',Other:'மற்றவை'};
+ const rows=(stockAdjustments||[]).filter(x=>[x.productName,x.reason,x.notes].join(' ').toLocaleLowerCase('ta-IN').includes(q));
+ host.innerHTML=rows.length?rows.map(x=>`<tr><td>${esc(fmtDate(x.date))}</td><td>${esc(x.productName||'')}</td><td>${x.direction==='in'?'Stock In':'Stock Out'}</td><td>${Number(x.qty||0).toFixed(2)}</td><td>${Number(x.previousStock||0).toFixed(2)}</td><td>${Number(x.newStock||0).toFixed(2)}</td><td>${esc(names[x.reason]||x.reason||'')}</td><td>${esc(x.notes||'')}</td></tr>`).join(''):'<tr><td colspan="8" class="empty">பதிவுகள் இல்லை</td></tr>';
+}
+function renderExpiryTracking(){
+ const host=document.getElementById('expiryRows');if(!host)return;
+ const today=new Date().toISOString().slice(0,10),rows=products.filter(p=>p.expiry).sort((a,b)=>String(a.expiry).localeCompare(String(b.expiry)));
+ host.innerHTML=rows.length?rows.map(p=>{const expired=p.expiry<today,days=(new Date(p.expiry)-new Date(today))/86400000;return `<tr><td>${esc(p.tamil||p.english)}</td><td>${esc(p.barcode||'-')}</td><td>${esc(fmtDate(p.expiry))}</td><td>${Number(p.stock||0).toFixed(2)}</td><td>${expired?'காலாவதி முடிந்தது':days<=30?'30 நாட்களுக்குள்':'சரி'}</td></tr>`}).join(''):'<tr><td colspan="5" class="empty">Expiry Date பதிவு இல்லை</td></tr>';
+ const alertRows=rows.filter(p=>p.expiry<today||(new Date(p.expiry)-new Date(today))/86400000<=30);
+ if(alertRows.length&&!sessionStorage.getItem('expiryAlertShown')){sessionStorage.setItem('expiryAlertShown','1');setTimeout(()=>alert('Expiry Alert: '+alertRows.length+' பொருட்கள் காலாவதியானவை அல்லது 30 நாட்களுக்குள் காலாவதியாகும்.'),500)}
+}
+function showLowStockAlerts(){
+ const low=products.filter(p=>Number(p.stock||0)<=Number(p.lowStockLimit??5));
+ if(low.length&&!sessionStorage.getItem('lowStockAlertShown')){sessionStorage.setItem('lowStockAlertShown','1');setTimeout(()=>alert('Low Stock Alert: '+low.length+' பொருட்களின் இருப்பு குறைவாக உள்ளது.'),800)}
+}
+function lookupBarcode(){
+ const code=(document.getElementById('barcodeLookup')?.value||'').trim(),p=products.find(x=>String(x.barcode||'').trim()===code);
+ if(!p)return alert('இந்த Barcode-க்கு பொருள் இல்லை.');
+ document.getElementById('productFilter').value=code;renderProducts();alert('பொருள்: '+(p.tamil||p.english)+'\nஇருப்பு: '+Number(p.stock||0).toFixed(2));
+}
+let barcodeStream=null,barcodeTimer=null;
+async function startBarcodeScanner(){
+ const video=document.getElementById('barcodeVideo'),status=document.getElementById('barcodeStatus');
+ if(!('BarcodeDetector'in window)){status.textContent='இந்த Browser-ல் BarcodeDetector இல்லை. கையால் Barcode உள்ளிடவும்.';return}
+ try{barcodeStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});video.srcObject=barcodeStream;video.style.display='block';await video.play();const detector=new BarcodeDetector();status.textContent='Barcode-ஐ கேமரா முன் காட்டவும்';barcodeTimer=setInterval(async()=>{try{const codes=await detector.detect(video);if(codes.length){document.getElementById('barcodeLookup').value=codes[0].rawValue;lookupBarcode();stopBarcodeScanner()}}catch(e){}},500)}catch(e){status.textContent='Camera அனுமதி கிடைக்கவில்லை: '+e.message}
+}
+function stopBarcodeScanner(){if(barcodeTimer)clearInterval(barcodeTimer);barcodeTimer=null;if(barcodeStream)barcodeStream.getTracks().forEach(t=>t.stop());barcodeStream=null;const v=document.getElementById('barcodeVideo');if(v){v.pause();v.srcObject=null;v.style.display='none'}}
+function downloadCSV(rows,name){const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');downloadBlob(new Blob([csv],{type:'text/csv;charset=utf-8'}),name)}
+function exportStockMovements(){downloadCSV([['Date','Product','Movement','Qty','Previous Stock','New Stock','Reason','Notes'],...(stockAdjustments||[]).map(x=>[x.date,x.productName,x.direction,x.qty,x.previousStock,x.newStock,x.reason,x.notes])],'stock-movement-report.csv')}
+function exportAllExcel(){downloadCSV([['Tamil','English','Brand','Pack','Unit','Barcode','Expiry','Purchase','Sale','Stock'],...products.map(p=>[p.tamil,p.english,p.brand,p.pack,p.unit,p.barcode,p.expiry,p.purchase,p.sale,p.stock])],'sri-sabari-products-excel.csv')}
+function printStockMovements(){const w=window.open('','_blank');if(!w)return alert('Print window அனுமதிக்கவும்');w.document.write('<html><head><meta charset="utf-8"></head><body><h2>SRI SABARI - Stock Movement Report</h2>'+document.querySelector('#adjustHistoryRows').parentElement.parentElement.outerHTML+'</body></html>');w.document.close();w.print()}
+function printAllReports(){window.print()}
+function setSecurityPin(){const a=document.getElementById('securityPin').value,b=document.getElementById('securityPinConfirm').value;if(!/^\d{4,8}$/.test(a)||a!==b)return alert('4–8 இலக்க ஒரே PIN உள்ளிடவும்');localStorage.setItem('sriSabariV15SecurityPin',a);document.getElementById('securityPin').value='';document.getElementById('securityPinConfirm').value='';alert('PIN சேமிக்கப்பட்டது. அடுத்த முறை திறக்கும் போது கேட்கப்படும்.')}
+function removeSecurityPin(){if(confirm('Login PIN நீக்கவா?')){localStorage.removeItem('sriSabariV15SecurityPin');alert('PIN நீக்கப்பட்டது')}}
+function enforceLocalPin(){const pin=localStorage.getItem('sriSabariV15SecurityPin');if(!pin||sessionStorage.getItem('sriSabariV15Unlocked')==='1')return;const v=prompt('SRI SABARI BILLING V15 - Login PIN');if(v===pin){sessionStorage.setItem('sriSabariV15Unlocked','1');return}document.body.innerHTML='<h2 style="padding:40px;text-align:center">தவறான PIN. மீண்டும் பக்கத்தைத் திறக்கவும்.</h2>'}
+let fbApp=null,fbAuth=null,fbDb=null,fbUser=null,fbModules=null;
+async function initFirebase(){
+ const cfg=JSON.parse(localStorage.getItem('sriSabariV15FirebaseConfig')||'null');if(!cfg)throw Error('முதலில் Firebase Config சேமிக்கவும்');
+ if(!fbModules){fbModules=await Promise.all([
+  import('https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js'),
+  import('https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js'),
+  import('https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js')
+ ])}
+ const [appM,authM,dbM]=fbModules;
+ if(!fbApp){fbApp=appM.initializeApp(cfg,'sriSabariV15');fbAuth=authM.getAuth(fbApp);fbDb=dbM.getFirestore(fbApp)}
+ return {authM,dbM};
+}
+function saveFirebaseConfig(){try{const c=JSON.parse(document.getElementById('firebaseConfigInput').value);if(!c.apiKey||!c.projectId||!c.appId)throw Error('apiKey, projectId, appId தேவை');localStorage.setItem('sriSabariV15FirebaseConfig',JSON.stringify(c));document.getElementById('firebaseStatus').textContent='Firebase Config சேமிக்கப்பட்டது. Email/Password Authentication மற்றும் Firestore அமைக்கவும்.';alert('Firebase Config சேமிக்கப்பட்டது')}catch(e){alert('சரியான Firebase Config JSON உள்ளிடவும்: '+e.message)}}
+async function firebaseSignIn(create){
+alert('Login Function இயங்குகிறது');
+ try{const {authM}=await initFirebase();
+alert('Firebase Init வெற்றி');
+const email=document.getElementById('firebaseEmail').value.trim();
+const password=document.getElementById('firebasePassword').value;if(!email||password.length<6)throw Error('சரியான Email மற்றும் குறைந்தது 6 எழுத்து Password தேவை');alert('Authentication தொடங்குகிறது');const authPromise=create?authM.createUserWithEmailAndPassword(fbAuth,email,password):authM.signInWithEmailAndPassword(fbAuth,email,password);
+const waitTimer=setTimeout(()=>alert('Firebase பதில் 10 விநாடிகளாக வரவில்லை'),10000);
+const result=await authPromise;
+clearTimeout(waitTimer);alert('Firebase Authentication பதில் கிடைத்தது');fbUser=result.user;document.getElementById('firebaseStatus').textContent='Firebase Login வெற்றி: '+fbUser.email+' | UID: '+fbUser.uid;alert('Firebase Login வெற்றிகரமாக முடிந்தது')}
+ catch(e){document.getElementById('firebaseStatus').textContent='Firebase Login பிழை: '+e.message;alert('Firebase Login பிழை: '+e.message)}
+}
+function collectV15Data(){
+ const keys=[...Object.values(KEYS),'sriSabariV15Suppliers','sriSabariV15Expenses','sriSabariV15CustomerPayments','sriSabariV15SupplierPayments','sriSabariV15Receipts','sriSabariV15Settings','sriSabariV15NextBill','sriSabariV15NextPurchase'];
+ const data={version:'V15',updatedAt:new Date().toISOString(),localData:{}};
+ keys.forEach(k=>{const v=localStorage.getItem(k);if(v!==null)data.localData[k]=v});
+ return data;
+}
+async function firebaseSyncNow(){
+ try{const {dbM}=await initFirebase();if(!fbAuth.currentUser)await firebaseSignIn(false);if(!fbAuth.currentUser)throw Error('Firebase Login செய்யவும்');fbUser=fbAuth.currentUser;const ref=dbM.doc(fbDb,'users',fbUser.uid,'store','main');await dbM.setDoc(ref,collectV15Data());document.getElementById('firebaseStatus').textContent='Cloud Upload வெற்றி: '+new Date().toLocaleString('ta-IN');alert('இந்த சாதனத்தின் V15 தரவு Firebase Cloud-க்கு Upload செய்யப்பட்டது')}
+ catch(e){document.getElementById('firebaseStatus').textContent='Sync பிழை: '+e.message;alert('Firebase Sync பிழை: '+e.message)}
+}
+async function firebaseRestoreNow(){
+ try{const {dbM}=await initFirebase();if(!fbAuth.currentUser)await firebaseSignIn(false);if(!fbAuth.currentUser)throw Error('Firebase Login செய்யவும்');fbUser=fbAuth.currentUser;const ref=dbM.doc(fbDb,'users',fbUser.uid,'store','main'),snap=await dbM.getDoc(ref);if(!snap.exists())throw Error('இந்த Firebase கணக்கில் Backup இல்லை');const data=snap.data();if(!data.localData)throw Error('Cloud தரவு வடிவம் தவறானது');if(!confirm('Cloud தரவை இந்த சாதனத்தில் Restore செய்யவா? தற்போதைய உள்ளூர் தரவு மாற்றப்படும். முதலில் Backup எடுக்கவும்.'))return;Object.entries(data.localData).forEach(([k,v])=>localStorage.setItem(k,v));alert('Cloud Restore முடிந்தது. பக்கம் மீண்டும் திறக்கப்படும்.');location.reload()}
+ catch(e){document.getElementById('firebaseStatus').textContent='Restore பிழை: '+e.message;alert('Firebase Restore பிழை: '+e.message)}
+}
+function firebaseSyncStatus(){document.getElementById('firebaseStatus').textContent=localStorage.getItem('sriSabariV15FirebaseConfig')?'Firebase Config சேமிக்கப்பட்டுள்ளது. Login செய்து Upload / Restore பயன்படுத்தலாம்.':'Firebase Config இல்லை.'}
+document.addEventListener('DOMContentLoaded',()=>{enforceLocalPin();renderStockAdjustmentHistory();renderExpiryTracking();showLowStockAlerts()});
+
+</script>
+<script>
+/* SRI SABARI BILLING V16 - Advanced Business Management Extension */
+(function(){
+'use strict';
+const V16={salesReturns:'sriSabariV16SalesReturns',purchaseReturns:'sriSabariV16PurchaseReturns',batches:'sriSabariV16Batches',users:'sriSabariV16Users',points:'sriSabariV16Points',cash:'sriSabariV16Cashbook'};
+const get=(k,d=[])=>{try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(d))}catch(e){return d}};
+const put=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+let v16SalesReturns=get(V16.salesReturns),v16PurchaseReturns=get(V16.purchaseReturns),v16Batches=get(V16.batches),v16Users=get(V16.users),v16Points=get(V16.points),v16Cash=get(V16.cash);
+const $=id=>document.getElementById(id),n=v=>Number(v)||0,safe=v=>typeof esc==='function'?esc(v):String(v??'');
+function addUI(){
+ const nav=document.querySelector('.nav');if(nav&&!$('v16Nav')){const b=document.createElement('button');b.id='v16Nav';b.dataset.page='v16';b.textContent='🚀 V16 Business';b.addEventListener('click',()=>window.showPage('v16'));nav.appendChild(b);}
+ const host=document.querySelector('.content');if(!host||$('v16'))return;
+ host.insertAdjacentHTML('beforeend',`
+ <section class="page" id="v16">
+ <div class="welcome"><div><h1>V16 – Advanced Business Management</h1><p>Returns • Cash Book • Loyalty • Staff • Barcode Labels</p></div><button class="btn light" onclick="v16Refresh()">Refresh</button></div>
+ <div class="card panel" style="margin-bottom:14px"><h3>வணிக சுருக்கம் / Business Dashboard</h3><div class="form-row three"><div><small>இன்றைய நிகர விற்பனை</small><h2 id="v16TodaySales">₹ 0.00</h2></div><div><small>மொத்த Return</small><h2 id="v16ReturnTotal">₹ 0.00</h2></div><div><small>மதிப்பிடப்பட்ட லாபம்*</small><h2 id="v16Profit">₹ 0.00</h2></div></div><p class="notice">* விற்பனைப் பதிவுகளில் கொள்முதல் விலை சேமிக்கப்பட்டுள்ள பொருட்களுக்கு மட்டுமே லாபம் கணக்கிடப்படும்.</p></div>
+ <div class="card panel" style="margin-bottom:14px"><h3>1. Sales Return / விற்பனை திரும்பப் பெறுதல்</h3><div class="form-row three"><div class="field"><label>Bill No</label><select id="v16SaleBill" onchange="v16LoadSaleItems()"></select></div><div class="field"><label>திரும்பும் பொருள்</label><select id="v16SaleItem"></select></div><div class="field"><label>அளவு</label><input id="v16SaleQty" type="number" min="0.01" step="0.01"></div></div><div class="form-row three"><div class="field"><label>Refund Mode</label><select id="v16SaleRefund"><option>Cash</option><option>UPI</option><option>Bank</option><option>Credit Adjustment</option></select></div><div class="field"><label>தேதி</label><input id="v16SaleDate" type="date"></div><div class="field"><label>குறிப்பு</label><input id="v16SaleNote"></div></div><button class="btn" onclick="v16SaveSalesReturn()">Sales Return சேமிக்க</button><div class="table-wrap"><table><thead><tr><th>Return No</th><th>தேதி</th><th>Bill</th><th>பொருள்</th><th>Qty</th><th>தொகை</th><th>Mode</th></tr></thead><tbody id="v16SalesReturnRows"></tbody></table></div></div>
+ <div class="card panel" style="margin-bottom:14px"><h3>2. Purchase Return / Supplier-க்கு திருப்புதல்</h3><div class="form-row three"><div class="field"><label>Purchase No</label><select id="v16PurchaseNo" onchange="v16LoadPurchaseItems()"></select></div><div class="field"><label>பொருள்</label><select id="v16PurchaseItem"></select></div><div class="field"><label>அளவு</label><input id="v16PurchaseQty" type="number" min="0.01" step="0.01"></div></div><div class="form-row three"><div class="field"><label>தேதி</label><input id="v16PurchaseDate" type="date"></div><div class="field"><label>குறிப்பு</label><input id="v16PurchaseNote"></div></div><button class="btn" onclick="v16SavePurchaseReturn()">Purchase Return சேமிக்க</button><div class="table-wrap"><table><thead><tr><th>Return No</th><th>தேதி</th><th>Purchase</th><th>Supplier</th><th>பொருள்</th><th>Qty</th><th>தொகை</th></tr></thead><tbody id="v16PurchaseReturnRows"></tbody></table></div></div>
+ <div class="card panel" style="margin-bottom:14px"><h3>3. Bill Cancellation / பில் ரத்து</h3><div class="form-row"><div class="field"><label>Bill No</label><select id="v16CancelBill"></select></div><div class="field"><label>காரணம்</label><input id="v16CancelReason" placeholder="ரத்து செய்வதற்கான காரணம்"></div></div><button class="btn danger" onclick="v16CancelBill()">Bill-ஐ ரத்து செய்யவும்</button></div>
+ <div class="card panel" style="margin-bottom:14px"><h3>4. Barcode Label Printing / Barcode Sticker</h3><div class="form-row three"><div class="field"><label>பொருள்</label><select id="v16LabelProduct"></select></div><div class="field"><label>Sticker எண்ணிக்கை</label><input id="v16LabelCount" type="number" min="1" max="200" value="1"></div><div class="field"><label>விலை அச்சிட</label><select id="v16LabelPrice"><option value="yes">ஆம்</option><option value="no">இல்லை</option></select></div></div><button class="btn" onclick="v16PrintLabels()">Barcode Label Print</button><p class="notice">Barcode graphic உருவாக்க இணைய இணைப்பு தேவை (JsBarcode library). Barcode எண் Product Master-ல் இருக்க வேண்டும்.</p></div>
+ <div class="card panel" style="margin-bottom:14px"><h3>5. Batch-wise Expiry / Batch & Expiry Tracking</h3><div class="form-row three"><div class="field"><label>பொருள்</label><select id="v16BatchProduct"></select></div><div class="field"><label>Batch No</label><input id="v16BatchNo"></div><div class="field"><label>Expiry Date</label><input id="v16BatchExpiry" type="date"></div><div class="field"><label>Batch Qty</label><input id="v16BatchQty" type="number" min="0.01" step="0.01"></div><div class="field"><label>குறிப்பு</label><input id="v16BatchNote"></div></div><button class="btn" onclick="v16AddBatch()">Batch சேமிக்க</button><div class="table-wrap"><table><thead><tr><th>பொருள்</th><th>Batch</th><th>Expiry</th><th>Batch Qty</th><th>நிலை</th><th>குறிப்பு</th></tr></thead><tbody id="v16BatchRows"></tbody></table></div><p class="notice">இந்த Batch பதிவுகள் தனியாகக் கண்காணிக்கப்படும். தற்போதைய V15 விற்பனை FIFO முறையில் Batch Qty-ஐ தானாகக் கழிப்பதில்லை.</p></div>
+ <div class="card panel" style="margin-bottom:14px"><h3>6. Cash Book / பண வரவு செலவு</h3><div class="form-row three"><div class="field"><label>தேதி முதல்</label><input id="v16CashFrom" type="date"></div><div class="field"><label>தேதி வரை</label><input id="v16CashTo" type="date"></div><div class="field"><label>பரிவர்த்தனை</label><select id="v16CashFilter"><option value="all">அனைத்தும்</option><option value="in">வரவு</option><option value="out">செலவு</option></select></div></div><button class="btn" onclick="v16RenderCashbook()">பார்க்க</button><button class="btn light" onclick="v16ExportCashbook()">Excel CSV</button><div class="table-wrap"><table><thead><tr><th>தேதி</th><th>விவரம்</th><th>வகை</th><th>Mode</th><th>தொகை</th></tr></thead><tbody id="v16CashRows"></tbody></table></div></div>
+ <div class="card panel" style="margin-bottom:14px"><h3>7. Multi-user Login / Staff Access (இந்த சாதனத்தில்)</h3><div class="form-row three"><div class="field"><label>பயனர் பெயர்</label><input id="v16UserName"></div><div class="field"><label>Role</label><select id="v16UserRole"><option>Owner</option><option>Manager</option><option>Staff</option></select></div><div class="field"><label>4–8 இலக்க PIN</label><input id="v16UserPin" type="password" inputmode="numeric" maxlength="8"></div></div><button class="btn" onclick="v16AddUser()">பயனர் சேர்க்க</button><button class="btn light" onclick="v16LoginUser()">பெயர் + PIN Login</button><span id="v16LoginStatus" class="notice"></span><div class="table-wrap"><table><thead><tr><th>பெயர்</th><th>Role</th><th>செயல்</th></tr></thead><tbody id="v16UserRows"></tbody></table></div><p class="notice">இது Local device-level PIN role switch மட்டுமே; உண்மையான server-side multi-user permission அல்ல. பல சாதனங்களுக்கு Firebase Authentication + Firestore Rules கட்டாயம்.</p></div>
+ <div class="card panel" style="margin-bottom:14px"><h3>8. WhatsApp Bill Sharing</h3><div class="form-row"><div class="field"><label>Bill No</label><select id="v16WhatsBill"></select></div></div><button class="btn" onclick="v16ShareWhatsApp()">WhatsApp-ல் Bill பகிர்</button></div>
+ <div class="card panel" style="margin-bottom:14px"><h3>9. Customer Loyalty Points</h3><div class="form-row"><div class="field"><label>வாடிக்கையாளர்</label><select id="v16PointCustomer"></select></div></div><button class="btn light" onclick="v16ShowPoints()">Points பார்க்க</button><b id="v16PointResult"></b><p class="notice">புதிய பில் முடிக்கும் போது ஒவ்வொரு ₹100 விற்பனைக்கும் 1 Point வழங்கப்படும். Return / Cancel செய்யப்பட்ட பில்களுக்கு புள்ளிகள் திருத்தப்பட வேண்டும்; பழைய பில்களுக்கு தானாகப் புள்ளிகள் வழங்கப்படாது.</p></div>
+ <div class="card panel"><h3>10. V16 Backup / Restore</h3><button class="btn" onclick="v16Backup()">V16 முழு Backup JSON</button><label class="btn outline" for="v16RestoreFile">V16 Restore JSON</label><input id="v16RestoreFile" type="file" accept=".json,application/json" hidden></div>
+ </section>`);
+ const today=new Date().toISOString().slice(0,10);['v16SaleDate','v16PurchaseDate','v16BatchExpiry'].forEach(id=>{if($(id))$(id).value=today});
+ $('v16RestoreFile').addEventListener('change',v16Restore);
+}
+function fillSelect(id,items,label){const el=$(id);if(!el)return;el.innerHTML='<option value="">தேர்வு செய்யவும்</option>'+items.map((x,i)=>`<option value="${i}">${safe(label(x))}</option>`).join('')}
+function v16Refresh(){fillSelect('v16SaleBill',sales.filter(s=>!s.cancelled),s=>s.no);fillSelect('v16CancelBill',sales.filter(s=>!s.cancelled),s=>s.no);fillSelect('v16WhatsBill',sales,s=>s.no);fillSelect('v16PurchaseNo',purchases,s=>s.no);fillSelect('v16LabelProduct',products,p=>p.tamil||p.english);fillSelect('v16BatchProduct',products,p=>p.tamil||p.english);fillSelect('v16PointCustomer',customers,c=>c.name);v16LoadSaleItems();v16LoadPurchaseItems();v16RenderReturns();v16RenderBatches();v16RenderUsers();v16RenderCashbook();v16Dashboard()}
+function v16LoadSaleItems(){const i=Number($('v16SaleBill')?.value),s=sales.filter(x=>!x.cancelled)[i];fillSelect('v16SaleItem',s?(s.items||[]):[],x=>x.name+' (Qty '+x.qty+')')}
+function v16LoadPurchaseItems(){const i=Number($('v16PurchaseNo')?.value),p=purchases[i];fillSelect('v16PurchaseItem',p?(p.items||[]):[],x=>x.name+' (Qty '+x.qty+')')}
+function v16SaveSalesReturn(){const s=sales.filter(x=>!x.cancelled)[Number($('v16SaleBill').value)],itemIndex=Number($('v16SaleItem').value),it=s?.items?.[itemIndex],qty=n($('v16SaleQty').value);if(!s||!it||!(qty>0))return alert('Bill, பொருள், சரியான அளவைத் தேர்வு செய்யவும்');const already=v16SalesReturns.filter(r=>r.billNo===s.no&&r.itemId===it.id).reduce((a,r)=>a+n(r.qty),0);if(qty>n(it.qty)-already)return alert('திருப்பிய அளவு Bill Qty-ஐ விட அதிகம்');const amount=qty*n(it.price),p=products.find(x=>String(x.id)===String(it.id));if(!p)return alert('Product Master-ல் பொருள் இல்லை');p.stock=Number((n(p.stock)+qty).toFixed(3));const r={no:'SRET-'+Date.now(),date:$('v16SaleDate').value||new Date().toISOString().slice(0,10),billNo:s.no,itemId:it.id,product:it.name,qty,amount,mode:$('v16SaleRefund').value,note:$('v16SaleNote').value};v16SalesReturns.unshift(r);put(V16.salesReturns,v16SalesReturns);put(KEYS.products,products);v16Cash.unshift({date:r.date,description:'Sales Return '+r.no,type:'out',mode:r.mode,amount});put(V16.cash,v16Cash);$('v16SaleQty').value='';v16Refresh();if(typeof renderProducts==='function')renderProducts();alert('Sales Return சேமிக்கப்பட்டது; Stock அதிகரிக்கப்பட்டது.')}
+function v16SavePurchaseReturn(){const p=purchases[Number($('v16PurchaseNo').value)],itemIndex=Number($('v16PurchaseItem').value),it=p?.items?.[itemIndex],qty=n($('v16PurchaseQty').value);if(!p||!it||!(qty>0))return alert('Purchase, பொருள், சரியான அளவைத் தேர்வு செய்யவும்');const already=v16PurchaseReturns.filter(r=>r.purchaseNo===p.no&&r.itemId===it.id).reduce((a,r)=>a+n(r.qty),0);if(qty>n(it.qty)-already)return alert('திருப்பும் அளவு Purchase Qty-ஐ விட அதிகம்');const product=products.find(x=>String(x.id)===String(it.id));if(!product||qty>n(product.stock))return alert('தற்போதைய Stock போதவில்லை');product.stock=Number((n(product.stock)-qty).toFixed(3));const r={no:'PRET-'+Date.now(),date:$('v16PurchaseDate').value||new Date().toISOString().slice(0,10),purchaseNo:p.no,supplier:p.supplier,itemId:it.id,product:it.name,qty,amount:qty*n(it.price),note:$('v16PurchaseNote').value};v16PurchaseReturns.unshift(r);put(V16.purchaseReturns,v16PurchaseReturns);put(KEYS.products,products);v16Cash.unshift({date:r.date,description:'Purchase Return '+r.no,type:'in',mode:'Supplier Refund',amount:r.amount});put(V16.cash,v16Cash);v16Refresh();if(typeof renderProducts==='function')renderProducts();alert('Purchase Return சேமிக்கப்பட்டது; Stock குறைக்கப்பட்டது.')}
+function v16CancelBill(){const s=sales.filter(x=>!x.cancelled)[Number($('v16CancelBill').value)],reason=$('v16CancelReason').value.trim();if(!s)return alert('ரத்து செய்ய வேண்டிய Bill தேர்வு செய்யவும்');if(!reason)return alert('ரத்து காரணம் அவசியம்');if(v16SalesReturns.some(r=>r.billNo===s.no))return alert('இந்த Bill-க்கு Return பதிவு உள்ளது. முதலில் Return விவரத்தை சரிபார்க்கவும்.');if(!confirm(s.no+' பில்லை ரத்து செய்யவா? Stock மீண்டும் சேர்க்கப்படும்.'))return;s.items.forEach(it=>{const p=products.find(x=>String(x.id)===String(it.id));if(p)p.stock=Number((n(p.stock)+n(it.qty)).toFixed(3))});s.cancelled=true;s.cancelReason=reason;s.cancelledAt=new Date().toISOString();put(KEYS.products,products);put(KEYS.sales,sales);v16Cash.unshift({date:new Date().toISOString().slice(0,10),description:'Bill Cancel '+s.no,type:'out',mode:s.payment,amount:n(s.total)});put(V16.cash,v16Cash);v16Refresh();if(typeof renderProducts==='function')renderProducts();if(typeof renderSales==='function')renderSales();alert('Bill ரத்து செய்யப்பட்டது; Stock மீட்டெடுக்கப்பட்டது.')}
+function v16RenderReturns(){const a=$('v16SalesReturnRows'),b=$('v16PurchaseReturnRows');if(a)a.innerHTML=v16SalesReturns.map(r=>`<tr><td>${safe(r.no)}</td><td>${safe(fmtDate(r.date))}</td><td>${safe(r.billNo)}</td><td>${safe(r.product)}</td><td>${n(r.qty).toFixed(2)}</td><td>${money(r.amount)}</td><td>${safe(r.mode)}</td></tr>`).join('')||'<tr><td colspan="7" class="empty">Return இல்லை</td></tr>';if(b)b.innerHTML=v16PurchaseReturns.map(r=>`<tr><td>${safe(r.no)}</td><td>${safe(fmtDate(r.date))}</td><td>${safe(r.purchaseNo)}</td><td>${safe(r.supplier)}</td><td>${safe(r.product)}</td><td>${n(r.qty).toFixed(2)}</td><td>${money(r.amount)}</td></tr>`).join('')||'<tr><td colspan="7" class="empty">Return இல்லை</td></tr>'}
+function v16PrintLabels(){const p=products[Number($('v16LabelProduct').value)],count=Math.min(200,Math.max(1,Number($('v16LabelCount').value)||1));if(!p)return alert('பொருளைத் தேர்வு செய்யவும்');if(!p.barcode)return alert('இந்தப் பொருளுக்கு Barcode இல்லை. Product Master-ல் Barcode சேர்க்கவும்');const labels=Array.from({length:count},()=>`<div class="label"><b>${safe(p.tamil||p.english)}</b><svg class="bc" data-code="${safe(p.barcode)}"></svg><small>${safe(p.barcode)}</small>${$('v16LabelPrice').value==='yes'?`<strong>${money(p.sale)}</strong>`:''}</div>`).join('');const w=open('','_blank');if(!w)return alert('Print window அனுமதிக்கவும்');w.document.write(`<html><head><meta charset="utf-8"><title>Barcode Labels</title><style>body{font-family:Arial;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.label{border:1px dashed #777;padding:8px;text-align:center;break-inside:avoid}.label b,.label strong,.label small{display:block;margin:3px}.bc{width:100%;height:48px}</style></head><body>${labels}<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"><\/script><script>window.onload=()=>{document.querySelectorAll('svg.bc').forEach(x=>JsBarcode(x,x.dataset.code,{format:'CODE128',displayValue:false,margin:0}));setTimeout(()=>window.print(),500)}<\/script></body></html>`);w.document.close()}
+function v16AddBatch(){const p=products[Number($('v16BatchProduct').value)],batch=$('v16BatchNo').value.trim(),expiry=$('v16BatchExpiry').value,qty=n($('v16BatchQty').value);if(!p||!batch||!expiry||!(qty>0))return alert('பொருள், Batch No, Expiry Date, Qty அனைத்தும் தேவை');v16Batches.unshift({id:'BAT-'+Date.now(),productId:p.id,product:p.tamil||p.english,batch,expiry,qty,note:$('v16BatchNote').value});put(V16.batches,v16Batches);$('v16BatchNo').value='';$('v16BatchQty').value='';$('v16BatchNote').value='';v16RenderBatches();alert('Batch பதிவு சேமிக்கப்பட்டது')}
+function v16RenderBatches(){const h=$('v16BatchRows');if(!h)return;const today=new Date().toISOString().slice(0,10);h.innerHTML=v16Batches.map(b=>`<tr><td>${safe(b.product)}</td><td>${safe(b.batch)}</td><td>${safe(fmtDate(b.expiry))}</td><td>${n(b.qty).toFixed(2)}</td><td>${b.expiry<today?'காலாவதி':(new Date(b.expiry)-new Date(today))/86400000<=30?'30 நாட்களுக்குள்':'சரி'}</td><td>${safe(b.note)}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">Batch இல்லை</td></tr>'}
+function v16Dashboard(){const today=new Date().toISOString().slice(0,10),salesTotal=sales.filter(s=>!s.cancelled&&String(s.date).slice(0,10)===today).reduce((a,s)=>a+n(s.total),0),ret=v16SalesReturns.reduce((a,r)=>a+n(r.amount),0),profit=sales.filter(s=>!s.cancelled).reduce((a,s)=>a+(s.items||[]).reduce((v,it)=>v+(n(it.price)-n(it.cost))*n(it.qty),0),0)-ret; if($('v16TodaySales'))$('v16TodaySales').textContent=money(salesTotal);if($('v16ReturnTotal'))$('v16ReturnTotal').textContent=money(ret);if($('v16Profit'))$('v16Profit').textContent=money(profit)}
+function v16BuildCash(){const rows=[];sales.filter(s=>!s.cancelled).forEach(s=>{if(s.payment!=='Credit')rows.push({date:String(s.date).slice(0,10),description:'Sale '+s.no,type:'in',mode:s.payment,amount:n(s.total)})});expenses.forEach(e=>rows.push({date:e.date,description:e.type+' '+(e.note||''),type:'out',mode:'Cash',amount:n(e.amount)}));receipts.forEach(r=>rows.push({date:r.date,description:'Customer receipt '+(r.receiptNo||''),type:'in',mode:r.mode,amount:n(r.amount)}));const sp=get('sriSabariV15SupplierPayments',[]);sp.forEach(r=>rows.push({date:r.date,description:'Supplier payment '+(r.receiptNo||''),type:'out',mode:r.mode,amount:n(r.amount)}));v16Cash.forEach(r=>rows.push(r));return rows.sort((a,b)=>String(a.date).localeCompare(String(b.date)))}
+function v16RenderCashbook(){const h=$('v16CashRows');if(!h)return;const from=$('v16CashFrom').value,to=$('v16CashTo').value,filter=$('v16CashFilter').value;const rows=v16BuildCash().filter(r=>(!from||r.date>=from)&&(!to||r.date<=to)&&(filter==='all'||r.type===filter));h.innerHTML=rows.map(r=>`<tr><td>${safe(fmtDate(r.date))}</td><td>${safe(r.description)}</td><td>${r.type==='in'?'வரவு':'செலவு'}</td><td>${safe(r.mode||'-')}</td><td>${money(r.amount)}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">பதிவுகள் இல்லை</td></tr>'}
+function v16ExportCashbook(){const rows=[['Date','Description','Type','Mode','Amount'],...v16BuildCash().map(r=>[r.date,r.description,r.type,r.mode,r.amount])];const csv='\ufeff'+rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='sri-sabari-cashbook.csv';a.click();URL.revokeObjectURL(a.href)}
+function v16AddUser(){const name=$('v16UserName').value.trim(),role=$('v16UserRole').value,pin=$('v16UserPin').value;if(!name||!/^[0-9]{4,8}$/.test(pin))return alert('பெயர் மற்றும் 4–8 இலக்க PIN தேவை');if(v16Users.some(u=>u.name.toLowerCase()===name.toLowerCase()))return alert('இந்தப் பெயர் ஏற்கனவே உள்ளது');v16Users.push({id:'USR-'+Date.now(),name,role,pin});put(V16.users,v16Users);$('v16UserName').value='';$('v16UserPin').value='';v16RenderUsers()}
+function v16RenderUsers(){const h=$('v16UserRows');if(h)h.innerHTML=v16Users.map(u=>`<tr><td>${safe(u.name)}</td><td>${safe(u.role)}</td><td><button class="btn danger" onclick="v16DeleteUser('${u.id}')">நீக்கு</button></td></tr>`).join('')||'<tr><td colspan="3" class="empty">பயனர்கள் இல்லை</td></tr>'}
+function v16DeleteUser(id){if(!confirm('பயனரை நீக்கவா?'))return;v16Users=v16Users.filter(u=>u.id!==id);put(V16.users,v16Users);v16RenderUsers()}
+function v16LoginUser(){const pin=$('v16UserPin').value,u=v16Users.find(x=>x.pin===pin);if(!u)return alert('PIN பொருந்தவில்லை');sessionStorage.setItem('sriSabariV16User',JSON.stringify({name:u.name,role:u.role}));$('v16LoginStatus').textContent='Login: '+u.name+' ('+u.role+')';$('v16UserPin').value='';}
+function v16ShareWhatsApp(){const s=sales[Number($('v16WhatsBill').value)];if(!s)return alert('Bill தேர்வு செய்யவும்');const lines=(s.items||[]).map(i=>`${i.name} x ${i.qty} = ₹${(n(i.price)*n(i.qty)).toFixed(2)}`).join('\n');const msg=`SRI SABARI GENERAL STORE\nBill: ${s.no}\nDate: ${fmtDate(String(s.date).slice(0,10))}\nCustomer: ${s.customer}\n${lines}\nTotal: ₹${n(s.total).toFixed(2)}\nநன்றி!`;const phone=String(s.mobile||'').replace(/\D/g,'');const url='https://wa.me/'+(phone.length===10?'91'+phone:phone)+'?text='+encodeURIComponent(msg);window.open(url,'_blank')}
+function v16ShowPoints(){const c=customers[Number($('v16PointCustomer').value)];if(!c)return alert('வாடிக்கையாளரைத் தேர்வு செய்யவும்');$('v16PointResult').textContent=' '+c.name+' – '+n(v16Points[c.name]).toFixed(0)+' Points'}
+function v16Backup(){const data={version:'V16',createdAt:new Date().toISOString(),localStorage:{}};Object.keys(localStorage).filter(k=>k.startsWith('sriSabariV15')||k.startsWith('sriSabariV16')).forEach(k=>data.localStorage[k]=localStorage.getItem(k));const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='sri-sabari-v16-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href)}
+async function v16Restore(e){const f=e.target.files?.[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d.localStorage||!confirm('V16 Backup Restore செய்யவா? தற்போதைய தரவு மாற்றப்படும்.'))return;Object.entries(d.localStorage).forEach(([k,v])=>{if(k.startsWith('sriSabariV15')||k.startsWith('sriSabariV16'))localStorage.setItem(k,v)});alert('Restore முடிந்தது. பக்கம் மீண்டும் திறக்கப்படும்.');location.reload()}catch(err){alert('Backup JSON சரியான வடிவில் இல்லை')}finally{e.target.value=''}}
+// Award loyalty points only for newly completed bills.
+const oldFinish=window.finishBill;if(typeof oldFinish==='function'){window.finishBill=function(){const before=sales.length;oldFinish();if(sales.length>before){const s=sales[0];if(s&&s.customer&&s.customer!=='Cash Customer'){const pts=Math.floor(n(s.total)/100);v16Points[s.customer]=n(v16Points[s.customer])+pts;put(V16.points,v16Points)}}}}
+// Preserve cancelled bills in storage, but exclude them from the standard sales list.
+const oldRenderSales=window.renderSales;if(typeof oldRenderSales==='function'){window.renderSales=function(){oldRenderSales();const body=$('salesRows');if(!body)return;const rows=sales.filter(s=>!s.cancelled);body.innerHTML=rows.map((s)=>{const idx=sales.indexOf(s);return `<tr><td>${safe(s.no)}${s.cancelled?' (ரத்து)':''}</td><td>${safe(fmtDate(String(s.date).slice(0,10)))}</td><td>${safe(s.customer)}</td><td>${(s.items||[]).length}</td><td>${money(s.total)}</td><td>${safe(s.payment)}</td><td><button class="btn light" onclick="printBill(${idx})">Print</button> <button class="btn outline" onclick="v16QuickWhats(${idx})">WhatsApp</button></td></tr>`}).join('')||'<tr><td colspan="7" class="empty">விற்பனை பதிவுகள் இல்லை</td></tr>'}}
+window.v16QuickWhats=function(i){const s=sales[i];if(!s)return;const msg=encodeURIComponent(`SRI SABARI GENERAL STORE\nBill ${s.no}\nTotal ${money(s.total)}\nநன்றி!`);window.open('https://wa.me/'+(String(s.mobile||'').replace(/\D/g,'').length===10?'91':'')+String(s.mobile||'').replace(/\D/g,'')+'?text='+msg,'_blank')};
+Object.assign(window,{v16Refresh,v16LoadSaleItems,v16LoadPurchaseItems,v16SaveSalesReturn,v16SavePurchaseReturn,v16CancelBill,v16PrintLabels,v16AddBatch,v16RenderCashbook,v16ExportCashbook,v16AddUser,v16LoginUser,v16DeleteUser,v16ShareWhatsApp,v16ShowPoints,v16Backup});
+if(typeof titles==='object')titles.v16='V16 Business / மேம்பட்ட வசதிகள்';
+const oldShow=window.showPage;if(typeof oldShow==='function'){window.showPage=function(id){oldShow(id);if(id==='v16')v16Refresh()}}
+const oldCollect=window.collectV15Data;if(typeof oldCollect==='function'){window.collectV15Data=function(){const d=oldCollect();Object.keys(localStorage).filter(k=>k.startsWith('sriSabariV16')).forEach(k=>d.localData[k]=localStorage.getItem(k));d.version='V16';return d}}
+addUI();v16Refresh();
+// Cash entries from subsequent completed sales and expenses are generated from source records on demand.
+
+// ===== V16.1 Requested fixes =====
+(function(){
+ const $id=id=>document.getElementById(id);
+ const firebaseConfig={apiKey:"AIzaSyD_g0-XLIYcOIQkBXsB3PogudKZluTNqIw",authDomain:"sri-sabari-store-484cc.firebaseapp.com",databaseURL:"https://sri-sabari-store-484cc-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"sri-sabari-store-484cc",storageBucket:"sri-sabari-store-484cc.firebasestorage.app",messagingSenderId:"659584051889",appId:"1:659584051889:web:37215186d704c4d8b89090",measurementId:"G-TG3LR5YFV6"};
+ try{localStorage.setItem('sriSabariV15FirebaseConfig',JSON.stringify(firebaseConfig));if($id('firebaseConfigInput'))$id('firebaseConfigInput').value=JSON.stringify(firebaseConfig,null,2)}catch(e){}
+ // Strict 10-digit mobile entry (digits only)
+ ['custMobile','supplierMobile','purchaseSupplierMobile','customerMobile'].forEach(id=>{const el=$id(id);if(!el)return;el.setAttribute('inputmode','numeric');el.setAttribute('maxlength','10');el.setAttribute('pattern','[0-9]{10}');el.addEventListener('input',()=>{el.value=el.value.replace(/\D/g,'').slice(0,10)})});
+ const validMobile=(id,label,required=false)=>{const el=$id(id);if(!el)return true;const v=el.value.trim();if(!v&&!required)return true;if(!/^\d{10}$/.test(v)){alert(label+' 10 இலக்க எண்களாக இருக்க வேண்டும்.');el.focus();return false}return true};
+ const _saveCustomer=window.saveCustomer;window.saveCustomer=function(){if(!validMobile('custMobile','வாடிக்கையாளர் மொபைல்'))return;return _saveCustomer.apply(this,arguments)};
+ const _addSupplier=window.addSupplier;window.addSupplier=function(){if(!validMobile('supplierMobile','Supplier மொபைல்'))return;return _addSupplier.apply(this,arguments)};
+ const _finishBill=window.finishBill;window.finishBill=function(){if(!validMobile('customerMobile','வாடிக்கையாளர் மொபைல்'))return;return _finishBill.apply(this,arguments)};
+ // Purchase payment: save paid portion as supplier ledger receipt and retain balance on purchase.
+ const _savePurchase=window.savePurchase;window.savePurchase=function(){
+   const method=$id('purchasePayment')?.value||'Cash';
+   if(!validMobile('purchaseSupplierMobile','Supplier மொபைல்'))return;
+   const total=(purchaseCart||[]).reduce((a,x)=>a+Number(x.price||0)*Number(x.qty||0),0);
+   let paid=Number($id('purchasePaidAmount')?.value||0);
+   if(method!=='Credit' && (!$id('purchasePaidAmount')||$id('purchasePaidAmount').value===''))paid=total;
+   if(!Number.isFinite(paid)||paid<0||paid>total){alert('செலுத்திய தொகை 0 முதல் கொள்முதல் மொத்தம் வரை இருக்க வேண்டும்.');return}
+   if(method==='Credit' && paid>0){alert('Credit முறையில் செலுத்திய தொகை 0 ஆக இருக்க வேண்டும். பணம் செலுத்தியிருந்தால் Cash / UPI / Bank தேர்வு செய்யவும்.');return}
+   if(method!=='Credit' && paid<=0){alert('இந்த Payment Method-க்கு செலுத்திய தொகையை உள்ளிடவும்.');return}
+   const before=(purchases||[]).length;
+   _savePurchase.apply(this,arguments);
+   if((purchases||[]).length>before){
+     const rec=purchases[0];rec.payment=method;rec.paidAmount=paid;rec.balance=Math.max(0,Number((Number(rec.total||total)-paid).toFixed(2)));
+     if(typeof write==='function'&&typeof V15_SUP_PAY!=='undefined'&&typeof supplierPayments!=='undefined'){
+       if(paid>0){const date=rec.date||new Date().toISOString().slice(0,10);const paymentRec={id:uid(),receiptNo:'SPAY-PUR-'+String(rec.no||Date.now()),supplier:rec.supplier,amount:paid,mode:method,date,notes:'Purchase payment – '+(rec.no||'')};supplierPayments.unshift(paymentRec);write(V15_SUP_PAY,supplierPayments)}
+     }
+     write(KEYS.purchases,purchases);if(typeof renderSupplierLedger==='function')renderSupplierLedger();
+     if($id('purchasePaidAmount'))$id('purchasePaidAmount').value='0';if($id('purchasePayment'))$id('purchasePayment').value='Cash';
+   }
+ };
+ // Individual report print buttons and isolated print surface.
+ function addReportPrintButtons(){const host=$id('reports');if(!host)return;host.querySelectorAll(':scope > .card.panel').forEach((card,i)=>{if(card.querySelector('.v16-individual-print'))return;const h=card.querySelector('h3');if(!h)return;const b=document.createElement('button');b.type='button';b.className='btn outline v16-individual-print';b.textContent='இந்த அறிக்கையை Print / PDF';b.style.margin='8px 0';b.onclick=()=>printOneReport(card);h.insertAdjacentElement('afterend',b)});}
+ function printOneReport(card){const w=window.open('','_blank');if(!w){alert('Print window திறக்க Browser அனுமதி அளிக்கவும்');return}const clone=card.cloneNode(true);clone.querySelectorAll('button,.v16-individual-print,input,select,textarea').forEach(x=>x.remove());w.document.write('<!doctype html><html lang="ta"><head><meta charset="utf-8"><title>SRI SABARI Report</title><style>body{font-family:Arial,"Noto Sans Tamil",sans-serif;padding:20px;color:#17251c}h3{margin:0 0 14px;color:#176b45}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border:1px solid #aaa;padding:7px;text-align:left;font-size:12px}.sumline,h2{margin:8px 0}.notice{font-size:11px}@page{size:auto;margin:12mm}</style></head><body><h2>SRI SABARI GENERAL STORE</h2><p>153C/11, கற்பகசுந்தர விநாயகர் கோவில் தெரு, விஷால் நகர், கிருஷ்ணாபுரம், கடையநல்லூர் – 627759<br>9944929089 | 8608908560</p>'+clone.outerHTML+'<script>window.onload=()=>window.print()<\/script></body></html>');w.document.close()}
+ window.printOneReport=printOneReport;addReportPrintButtons();
+ // Correct summary: exclude cancelled bills; subtract sales returns; include purchases separately.
+ const _renderSales=window.renderSales;window.renderSales=function(){if(typeof _renderSales==='function')_renderSales.apply(this,arguments);const today=new Date().toISOString().slice(0,10);const valid=(sales||[]).filter(x=>!x.cancelled);const todayGross=valid.filter(x=>String(x.date||'').slice(0,10)===today).reduce((a,x)=>a+Number(x.total||0),0);const allGross=valid.reduce((a,x)=>a+Number(x.total||0),0);const todayReturns=(v16SalesReturns||[]).filter(x=>String(x.date||'').slice(0,10)===today).reduce((a,x)=>a+Number(x.amount||0),0);const allReturns=(v16SalesReturns||[]).reduce((a,x)=>a+Number(x.amount||0),0);const exp=(expenses||[]).reduce((a,x)=>a+Number(x.amount||0),0);const pur=(purchases||[]).reduce((a,x)=>a+Number(x.total||0),0);if($id('reportToday'))$id('reportToday').textContent=money(Math.max(0,todayGross-todayReturns));if($id('reportTotal'))$id('reportTotal').textContent=money(Math.max(0,allGross-allReturns));if($id('reportExpenses'))$id('reportExpenses').textContent=money(exp);if($id('reportPurchases'))$id('reportPurchases').textContent=money(pur)};
+ // Add purchase total metric to summary.
+ const summary=$id('reportExpenses')?.parentElement?.parentElement;if(summary&&!$id('reportPurchases')){const box=document.createElement('div');box.innerHTML='<small>மொத்த கொள்முதல்</small><h2 id="reportPurchases">₹ 0.00</h2>';summary.appendChild(box)}
+ // Unify Settings backup and V16 Business backup into one JSON.
+ window.v16Backup=function(){const localStorageData={};Object.keys(localStorage).filter(k=>k.startsWith('sriSabariV15')||k.startsWith('sriSabariV16')).forEach(k=>localStorageData[k]=localStorage.getItem(k));const data={version:'SRI-SABARI-V16-COMPLETE',createdAt:new Date().toISOString(),localStorage:localStorageData};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='SRI-SABARI-V16-COMPLETE-BACKUP-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)};
+ window.backupData=function(){window.v16Backup()};
+ async function restoreUnified(e){e.stopImmediatePropagation();const f=e.target.files?.[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d.localStorage||!confirm('V15 + V16 அனைத்து தரவுகளையும் ஒரே Backup-இலிருந்து Restore செய்யவா? தற்போதைய தரவு மாற்றப்படும்.'))return;Object.entries(d.localStorage).forEach(([k,v])=>{if((k.startsWith('sriSabariV15')||k.startsWith('sriSabariV16'))&&typeof v==='string')localStorage.setItem(k,v)});alert('முழு Backup Restore முடிந்தது. பக்கம் மீண்டும் திறக்கப்படும்.');location.reload()}catch(err){alert('இந்த கோப்பு ஒருங்கிணைந்த V16 Backup அல்ல அல்லது சேதமடைந்துள்ளது.')}finally{e.target.value=''}}
+ const restore=$id('restoreInput');if(restore)restore.addEventListener('change',restoreUnified,true);const restore16=$id('v16RestoreFile');if(restore16)restore16.addEventListener('change',restoreUnified,true);
+ // Login requires both username and PIN.
+ window.v16LoginUser=function(){const name=($id('v16UserName')?.value||'').trim(),pin=$id('v16UserPin')?.value||'',u=(v16Users||[]).find(x=>String(x.name).toLowerCase()===name.toLowerCase()&&x.pin===pin);if(!name||!pin)return alert('பயனர் பெயர் மற்றும் PIN இரண்டையும் உள்ளிடவும்');if(!u)return alert('பயனர் பெயர் அல்லது PIN தவறு');sessionStorage.setItem('sriSabariV16User',JSON.stringify({name:u.name,role:u.role}));if($id('v16LoginStatus'))$id('v16LoginStatus').textContent='Login: '+u.name+' ('+u.role+')';$id('v16UserPin').value='';alert(u.name+' Login வெற்றிகரமாக முடிந்தது')};
+ // Share a formatted bill file (PNG) through Android/iOS share sheet where supported.
+ window.v16ShareWhatsApp=async function(){const idx=Number($id('v16WhatsBill')?.value),s=(sales||[])[idx];if(!s)return alert('Bill தேர்வு செய்யவும்');const items=(s.items||[]).map((it,i)=>`<tr><td>${i+1}. ${esc(it.name||'')}</td><td>${Number(it.qty||0).toFixed(2)}</td><td>${money(it.price)}</td><td>${money(Number(it.qty||0)*Number(it.price||0))}</td></tr>`).join('');const shop=shopSettings||{};const node=document.createElement('div');node.style.cssText='position:fixed;left:-10000px;top:0;width:760px;background:#fff;color:#17251c;padding:28px;font:16px Arial,"Noto Sans Tamil",sans-serif';node.innerHTML=`<div style="text-align:center"><h2>${esc(shop.name||'SRI SABARI GENERAL STORE')}</h2><div>${esc(shop.address||'153C/11, கற்பகசுந்தர விநாயகர் கோவில் தெரு, விஷால் நகர், கிருஷ்ணாபுரம், கடையநல்லூர் – 627759')}</div><div>${esc(shop.phone1||'9944929089')} | ${esc(shop.phone2||'8608908560')}</div></div><hr><h3>விற்பனை பில் / SALES BILL</h3><p>Bill No: ${esc(s.no)}　 தேதி: ${esc(fmtDate(String(s.date||'').slice(0,10)))}</p><p>வாடிக்கையாளர்: ${esc(s.customer||'Cash Customer')}　 மொபைல்: ${esc(s.mobile||'-')}</p><table style="width:100%;border-collapse:collapse" border="1" cellpadding="8"><tr><th>பொருள்</th><th>அளவு</th><th>விலை</th><th>தொகை</th></tr>${items}</table><div style="text-align:right;margin-top:18px;line-height:2">Subtotal: ${money(s.subtotal)}<br>Discount: ${money(s.discount)}<br><b style="font-size:22px">மொத்தம்: ${money(s.total)}</b><br>Payment: ${esc(s.payment||'Cash')}</div><hr><center>நன்றி! மீண்டும் வருக.</center>`;document.body.appendChild(node);try{if(!window.html2canvas){await new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js';sc.onload=resolve;sc.onerror=reject;document.head.appendChild(sc)})}const canvas=await html2canvas(node,{scale:2,backgroundColor:'#ffffff'});const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!blob)throw Error('படம் உருவாக்க முடியவில்லை');const file=new File([blob],`${s.no||'bill'}.png`,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){await navigator.share({files:[file],title:'SRI SABARI Bill',text:'SRI SABARI GENERAL STORE Bill'});}else{const url=URL.createObjectURL(blob);const w=window.open(url,'_blank');alert('இந்த Browser-ல் WhatsApp file share ஆதரவு இல்லை. Bill படம் திறக்கப்பட்டுள்ளது; அதை Download செய்து WhatsApp-ல் Document/Photo ஆக இணைக்கவும்.')}}catch(err){alert('Bill படம் உருவாக்க முடியவில்லை. Internet மற்றும் Share ஆதரவைச் சரிபார்க்கவும். '+err.message)}finally{node.remove()}};
+ // Camera scanner: use native BarcodeDetector; explain secure-origin requirement clearly.
+ window.startBarcodeScanner=async function(){const video=$id('barcodeVideo'),status=$id('barcodeStatus');if(!navigator.mediaDevices?.getUserMedia){status.textContent='Camera Scan-க்கு HTTPS தளம் (Firebase Hosting) மூலம் திறக்கவும். content:// அல்லது file://-ல் Camera அனுமதி கிடைக்காது.';return}try{window.stopBarcodeScanner?.();if('BarcodeDetector'in window){const detector=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e','code_128','code_39','qr_code']});window.barcodeStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});video.srcObject=window.barcodeStream;video.style.display='block';video.setAttribute('playsinline','');await video.play();status.textContent='Barcode-ஐ கேமரா முன் காட்டவும்...';window.barcodeTimer=setInterval(async()=>{if(video.readyState<2)return;try{const codes=await detector.detect(video);if(codes.length){$id('barcodeLookup').value=codes[0].rawValue;window.lookupBarcode();window.stopBarcodeScanner();status.textContent='Barcode கண்டறியப்பட்டது: '+codes[0].rawValue}}catch(e){}},350);return}status.textContent='Barcode scanner module ஏற்றப்படுகிறது...';if(!window.Html5Qrcode){await new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js';sc.onload=resolve;sc.onerror=reject;document.head.appendChild(sc)})}let box=$id('html5QrReader');if(!box){box=document.createElement('div');box.id='html5QrReader';box.style.cssText='width:min(100%,420px);margin-top:10px';video.insertAdjacentElement('afterend',box)}box.style.display='block';window.html5QrCode=new Html5Qrcode('html5QrReader');await window.html5QrCode.start({facingMode:'environment'},{fps:10,qrbox:{width:250,height:150}},text=>{$id('barcodeLookup').value=text;window.lookupBarcode();status.textContent='Barcode கண்டறியப்பட்டது: '+text;window.stopBarcodeScanner()},()=>{});status.textContent='Barcode-ஐ கேமரா முன் காட்டவும்...'}catch(e){status.textContent='Camera திறக்க முடியவில்லை: '+e.message+' | Chrome Site Settings-ல் Camera Allow செய்யவும். HTTPS வழியாக திறக்கவும்.'}};
+ window.stopBarcodeScanner=function(){if(window.barcodeTimer)clearInterval(window.barcodeTimer);window.barcodeTimer=null;if(window.barcodeStream)window.barcodeStream.getTracks().forEach(t=>t.stop());window.barcodeStream=null;if(window.html5QrCode){window.html5QrCode.stop().catch(()=>{});window.html5QrCode.clear().catch(()=>{});window.html5QrCode=null}const v=$id('barcodeVideo');if(v){v.pause();v.srcObject=null;v.style.display='none'}const box=$id('html5QrReader');if(box)box.style.display='none'};
+ // refresh report print controls after Reports page opens
+ const _show=window.showPage; if(_show)window.showPage=function(id){_show(id);if(id==='reports'){addReportPrintButtons();if(typeof renderSales==='function')renderSales()}};
+})();
+
+})();
+
+</script>
+<script>
+(function(){
+ const DB_NAME='SRI_SABARI_DAILY_BACKUP';
+ const STORE='dailyBackups';
+ const PREFIXES=['sriSabariV15','sriSabariV16'];
+
+ function todayDate(){
+  const d=new Date();
+  return d.getFullYear()+'-'+
+   String(d.getMonth()+1).padStart(2,'0')+'-'+
+   String(d.getDate()).padStart(2,'0');
+ }
+
+ function openDB(){
+  return new Promise((resolve,reject)=>{
+   const req=indexedDB.open(DB_NAME,1);
+
+   req.onupgradeneeded=()=>{
+    const db=req.result;
+    if(!db.objectStoreNames.contains(STORE)){
+     db.createObjectStore(STORE,{keyPath:'date'});
+    }
+   };
+
+   req.onsuccess=()=>resolve(req.result);
+   req.onerror=()=>reject(req.error);
+  });
+ }
+
+ async function dailyBackup(){
+  const today=todayDate();
+  const data={};
+
+  for(let i=0;i<localStorage.length;i++){
+   const key=localStorage.key(i);
+
+   if(PREFIXES.some(p=>key.startsWith(p))){
+    data[key]=localStorage.getItem(key);
+   }
+  }
+
+  if(!Object.keys(data).length)return;
+
+  const db=await openDB();
+
+  await new Promise((resolve,reject)=>{
+   const tx=db.transaction(STORE,'readwrite');
+   const store=tx.objectStore(STORE);
+   const check=store.get(today);
+
+   check.onsuccess=()=>{
+    if(!check.result){
+     store.add({
+      date:today,
+      createdAt:new Date().toISOString(),
+      version:'V16.1',
+      data:data
+     });
+    }
+   };
+
+   tx.oncomplete=resolve;
+   tx.onerror=()=>reject(tx.error);
+   tx.onabort=()=>reject(tx.error);
+  });
+
+  await new Promise((resolve,reject)=>{
+   const tx=db.transaction(STORE,'readwrite');
+   const store=tx.objectStore(STORE);
+   const req=store.getAll();
+
+   req.onsuccess=()=>{
+    const all=req.result.sort(
+     (a,b)=>b.date.localeCompare(a.date)
+    );
+
+    all.slice(30).forEach(x=>{
+     store.delete(x.date);
+    });
+   };
+
+   tx.oncomplete=resolve;
+   tx.onerror=()=>reject(tx.error);
+   tx.onabort=()=>reject(tx.error);
+  });
+
+  db.close();
+ }
+
+ window.addEventListener('load',()=>{
+  setTimeout(()=>{
+   dailyBackup().catch(e=>{
+    console.error('Daily backup error:',e);
+   });
+  },1500);
+ });
+
+})();
+</script>
+<script>
+(function(){
+ const DB='SRI_SABARI_DAILY_BACKUP';
+ const STORE='dailyBackups';
+
+ function showStatus(){
+  const box=document.createElement('div');
+  box.id='dailyBackupStatus';
+  box.style.cssText=
+   'position:fixed;bottom:10px;right:10px;z-index:99999;background:#176b45;color:white;padding:12px;border-radius:10px;font-size:13px;max-width:260px';
+  box.textContent='Backup நிலை சரிபார்க்கப்படுகிறது...';
+  document.body.appendChild(box);
+
+  if(!window.indexedDB){
+   box.textContent='Backup சேமிப்பு வசதி கிடைக்கவில்லை';
+   return;
+  }
+
+  const req=indexedDB.open(DB,1);
+
+  req.onsuccess=()=>{
+   const db=req.result;
+
+   if(!db.objectStoreNames.contains(STORE)){
+    box.textContent='இன்னும் Backup உருவாகவில்லை';
+    db.close();
+    return;
+   }
+
+   const tx=db.transaction(STORE,'readonly');
+   const r=tx.objectStore(STORE).getAll();
+
+   r.onsuccess=()=>{
+    const items=r.result.sort(
+     (a,b)=>b.date.localeCompare(a.date)
+    );
+
+    if(items.length){
+     box.textContent=
+      '✅ Backup பாதுகாப்பு\n'+
+      'மொத்தம்: '+items.length+
+      '\nகடைசி Backup: '+items[0].date;
+    }else{
+     box.textContent='இன்னும் Backup உருவாகவில்லை';
+    }
+
+    db.close();
+   };
+  };
+
+  req.onerror=()=>{
+   box.textContent='Backup நிலையைப் படிக்க முடியவில்லை';
+  };
+ }
+
+ window.addEventListener('load',()=>{
+  setTimeout(showStatus,2500);
+ });
+})();
+</script>
+<script>
+(function(){
+ const DB='SRI_SABARI_DAILY_BACKUP';
+ const STORE='dailyBackups';
+ const PREFIXES=['sriSabariV15','sriSabariV16'];
+
+ function openDB(){
+  return new Promise((resolve,reject)=>{
+   const r=indexedDB.open(DB,1);
+   r.onsuccess=()=>resolve(r.result);
+   r.onerror=()=>reject(r.error);
+  });
+ }
+
+ function collectData(){
+  const data={};
+  for(let i=0;i<localStorage.length;i++){
+   const k=localStorage.key(i);
+   if(PREFIXES.some(p=>k.startsWith(p))){
+    data[k]=localStorage.getItem(k);
+   }
+  }
+  return data;
+ }
+
+ async function saveSnapshot(label){
+  const db=await openDB();
+  const data=collectData();
+
+  const date=label+'-'+new Date().toISOString();
+
+  await new Promise((resolve,reject)=>{
+   const tx=db.transaction(STORE,'readwrite');
+   tx.objectStore(STORE).add({
+    date,
+    createdAt:new Date().toISOString(),
+    version:'V16.1',
+    data
+   });
+   tx.oncomplete=resolve;
+   tx.onerror=()=>reject(tx.error);
+  });
+
+  db.close();
+ }
+
+ async function getBackups(){
+  const db=await openDB();
+  const items=await new Promise((resolve,reject)=>{
+   const tx=db.transaction(STORE,'readonly');
+   const r=tx.objectStore(STORE).getAll();
+   r.onsuccess=()=>resolve(r.result);
+   r.onerror=()=>reject(r.error);
+  });
+  db.close();
+  return items.sort((a,b)=>b.date.localeCompare(a.date));
+ }
+
+ function downloadBackup(item){
+  const blob=new Blob(
+   [JSON.stringify(item,null,2)],
+   {type:'application/json'}
+  );
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download='SRI-SABARI-BACKUP-'+
+   item.date.replace(/[^0-9A-Za-z-]/g,'_')+'.json';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+ }
+
+ async function restoreBackup(item){
+  if(!item || !item.data ||
+     typeof item.data!=='object'){
+   alert('Backup கோப்பு சரியானதல்ல.');
+   return;
+  }
+
+  const keys=Object.keys(item.data);
+  if(!keys.length ||
+     !keys.every(k=>PREFIXES.some(p=>k.startsWith(p)))){
+   alert('Backup தரவுகள் சரிபார்ப்பில் தோல்வியடைந்தன.');
+   return;
+  }
+
+  if(!confirm(
+   'முதலில் தற்போதைய தரவுகளுக்கு பாதுகாப்பு Backup எடுக்கப்படும்.\\n'+
+   'பிறகு தேர்ந்தெடுத்த Backup Restore செய்யப்படும்.\\n'+
+   'தொடரலாமா?'
+  ))return;
+
+  try{
+   await saveSnapshot('before-restore');
+
+   keys.forEach(k=>{
+    localStorage.setItem(k,item.data[k]);
+   });
+
+   alert('Restore முடிந்தது. செயலி மீண்டும் திறக்கப்படும்.');
+   location.reload();
+  }catch(e){
+   console.error(e);
+   alert('Restore செய்ய முடியவில்லை: '+e.message);
+  }
+ }
+
+ async function showPanel(){
+  let items;
+  try{
+   items=await getBackups();
+  }catch(e){
+   alert('Backup பட்டியலைப் பெற முடியவில்லை.');
+   return;
+  }
+
+  const old=document.getElementById('backupManager');
+  if(old)old.remove();
+
+  const panel=document.createElement('div');
+  panel.id='backupManager';
+  panel.style.cssText=
+   'position:fixed;inset:0;background:#0009;z-index:100000;display:flex;align-items:center;justify-content:center;padding:12px';
+
+  const card=document.createElement('div');
+  card.style.cssText=
+   'background:white;color:#18251e;width:100%;max-width:520px;max-height:85vh;overflow:auto;padding:18px;border-radius:14px;font-family:Arial,sans-serif';
+
+  const title=document.createElement('h3');
+  title.textContent='Backup Management';
+  card.appendChild(title);
+
+  const count=document.createElement('p');
+  count.textContent='மொத்த Backup: '+items.length;
+  card.appendChild(count);
+
+  const exportAll=document.createElement('button');
+  exportAll.textContent='முழு Backup பட்டியலை Download';
+  exportAll.style.cssText='padding:10px;margin:5px;background:#176b45;color:white;border:0;border-radius:7px';
+  exportAll.onclick=()=>{
+   const blob=new Blob(
+    [JSON.stringify(items,null,2)],
+    {type:'application/json'}
+   );
+   const url=URL.createObjectURL(blob);
+   const a=document.createElement('a');
+   a.href=url;
+   a.download='SRI-SABARI-ALL-BACKUPS.json';
+   a.click();
+   setTimeout(()=>URL.revokeObjectURL(url),2000);
+  };
+  card.appendChild(exportAll);
+
+  items.forEach(item=>{
+   const row=document.createElement('div');
+   row.style.cssText='border:1px solid #ddd;padding:10px;margin-top:10px;border-radius:8px';
+
+   const info=document.createElement('p');
+   info.textContent=item.date+' | '+Object.keys(item.data||{}).length+' தரவு பகுதிகள்';
+   row.appendChild(info);
+
+   const down=document.createElement('button');
+   down.textContent='Download';
+   down.style.cssText='padding:8px;margin:3px;background:#176b45;color:white;border:0;border-radius:6px';
+   down.onclick=()=>downloadBackup(item);
+   row.appendChild(down);
+
+   const restore=document.createElement('button');
+   restore.textContent='Restore';
+   restore.style.cssText='padding:8px;margin:3px;background:#b7791f;color:white;border:0;border-radius:6px';
+   restore.onclick=()=>restoreBackup(item);
+   row.appendChild(restore);
+
+   card.appendChild(row);
+  });
+
+  const close=document.createElement('button');
+  close.textContent='மூடு';
+  close.style.cssText='padding:10px;margin-top:15px;background:#555;color:white;border:0;border-radius:7px';
+  close.onclick=()=>panel.remove();
+  card.appendChild(close);
+
+  panel.appendChild(card);
+  panel.onclick=e=>{if(e.target===panel)panel.remove();};
+  document.body.appendChild(panel);
+ }
+
+ window.openSriSabariBackupManager=showPanel;
+
+ window.addEventListener('load',()=>{
+  const btn=document.createElement('button');
+  btn.textContent='📦 Backup Management';
+  btn.style.cssText=
+   'position:fixed;bottom:65px;right:10px;z-index:99998;background:#176b45;color:white;padding:12px;border:0;border-radius:9px;font-weight:bold';
+  btn.onclick=showPanel;
+  document.body.appendChild(btn);
+ });
+})();
+</script>
+</body></html>
