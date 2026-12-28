@@ -857,7 +857,7 @@ function renderOutstanding(){
 
  const creditTotal=sales
   .filter(x=>String(x.payment).toLowerCase()==='credit')
-  .reduce((a,x)=>a+Number(x.total||0),0);
+  .reduce((a,x)=>a+Math.max(0,Number(x.total||0)-v16CreditAdjustmentForBill(x)),0);
 
  const received=receipts.reduce((a,x)=>a+Number(x.amount||0),0);
 
@@ -1099,7 +1099,7 @@ receivePayment=function(){
  const credit=sales.filter(x=>
   String(x.payment).toLowerCase()==='credit' &&
   normText(x.customer)===normText(name)
- ).reduce((a,x)=>a+Number(x.total||0),0);
+ ).reduce((a,x)=>a+Math.max(0,Number(x.total||0)-v16CreditAdjustmentForBill(x)),0);
 
  const paid=receipts.filter(x=>
   normText(x.customer)===normText(name)
@@ -1140,6 +1140,16 @@ receivePayment=function(){
 // ===== END CUSTOMER LEDGER =====
 // ===== V15 OUTSTANDING BILL-WISE PAYMENT FIX =====
 
+// V16 FIX: Credit Adjustment sales returns must reduce the linked credit bill balance.
+function v16CreditAdjustmentForBill(bill){
+ try{
+  const list=JSON.parse(localStorage.getItem('sriSabariV16SalesReturns')||'[]');
+  const billNo=String(bill?.no||bill?.billNo||'');
+  return list.filter(r=>String(r.billNo||'')===billNo&&String(r.mode||'').toLowerCase()==='credit adjustment')
+    .reduce((sum,r)=>sum+Number(r.amount||0),0);
+ }catch(e){return 0;}
+}
+
 renderOutstanding = function(){
 
  const host=document.getElementById('outstandingRows');
@@ -1172,7 +1182,7 @@ renderOutstanding = function(){
   );
 
   const totalCredit=bills.reduce(
-   (a,x)=>a+Number(x.total||0),0
+   (a,x)=>a+Math.max(0,Number(x.total||0)-v16CreditAdjustmentForBill(x)),0
   );
 
   const totalReceived=customerReceipts.reduce(
@@ -1183,7 +1193,7 @@ renderOutstanding = function(){
 
   bills.forEach(b=>{
 
-   const billAmount=Number(b.total||0);
+   const billAmount=Math.max(0,Number(b.total||0)-v16CreditAdjustmentForBill(b));
 
    const billPaid=Math.min(billAmount,remainingPaid);
 
@@ -1318,7 +1328,7 @@ renderCustomerLedger=function(){
  let total=0,paidTotal=0,dueTotal=0;
 
  bills.innerHTML=related.map(b=>{
-  const amount=Number(b.total||0);
+  const amount=Math.max(0,Number(b.total||0)-v16CreditAdjustmentForBill(b));
   const paid=Math.min(amount,remainingPaid);
   remainingPaid=Math.max(0,remainingPaid-paid);
   const due=amount-paid;
@@ -2759,14 +2769,7 @@ async function initFirebase(){
 }
 function saveFirebaseConfig(){try{const c=JSON.parse(document.getElementById('firebaseConfigInput').value);if(!c.apiKey||!c.projectId||!c.appId)throw Error('apiKey, projectId, appId தேவை');localStorage.setItem('sriSabariV15FirebaseConfig',JSON.stringify(c));document.getElementById('firebaseStatus').textContent='Firebase Config சேமிக்கப்பட்டது. Email/Password Authentication மற்றும் Firestore அமைக்கவும்.';alert('Firebase Config சேமிக்கப்பட்டது')}catch(e){alert('சரியான Firebase Config JSON உள்ளிடவும்: '+e.message)}}
 async function firebaseSignIn(create){
-alert('Login Function இயங்குகிறது');
- try{const {authM}=await initFirebase();
-alert('Firebase Init வெற்றி');
-const email=document.getElementById('firebaseEmail').value.trim();
-const password=document.getElementById('firebasePassword').value;if(!email||password.length<6)throw Error('சரியான Email மற்றும் குறைந்தது 6 எழுத்து Password தேவை');alert('Authentication தொடங்குகிறது');const authPromise=create?authM.createUserWithEmailAndPassword(fbAuth,email,password):authM.signInWithEmailAndPassword(fbAuth,email,password);
-const waitTimer=setTimeout(()=>alert('Firebase பதில் 10 விநாடிகளாக வரவில்லை'),10000);
-const result=await authPromise;
-clearTimeout(waitTimer);alert('Firebase Authentication பதில் கிடைத்தது');fbUser=result.user;document.getElementById('firebaseStatus').textContent='Firebase Login வெற்றி: '+fbUser.email+' | UID: '+fbUser.uid;alert('Firebase Login வெற்றிகரமாக முடிந்தது')}
+ try{const {authM}=await initFirebase(),email=document.getElementById('firebaseEmail').value.trim(),password=document.getElementById('firebasePassword').value;if(!email||password.length<6)throw Error('சரியான Email மற்றும் குறைந்தது 6 எழுத்து Password தேவை');const result=create?await authM.createUserWithEmailAndPassword(fbAuth,email,password):await authM.signInWithEmailAndPassword(fbAuth,email,password);fbUser=result.user;document.getElementById('firebaseStatus').textContent='Firebase Login வெற்றி: '+fbUser.email+' | UID: '+fbUser.uid;alert('Firebase Login வெற்றிகரமாக முடிந்தது')}
  catch(e){document.getElementById('firebaseStatus').textContent='Firebase Login பிழை: '+e.message;alert('Firebase Login பிழை: '+e.message)}
 }
 function collectV15Data(){
@@ -2910,363 +2913,5 @@ addUI();v16Refresh();
 
 })();
 
-</script>
-<script>
-(function(){
- const DB_NAME='SRI_SABARI_DAILY_BACKUP';
- const STORE='dailyBackups';
- const PREFIXES=['sriSabariV15','sriSabariV16'];
-
- function todayDate(){
-  const d=new Date();
-  return d.getFullYear()+'-'+
-   String(d.getMonth()+1).padStart(2,'0')+'-'+
-   String(d.getDate()).padStart(2,'0');
- }
-
- function openDB(){
-  return new Promise((resolve,reject)=>{
-   const req=indexedDB.open(DB_NAME,1);
-
-   req.onupgradeneeded=()=>{
-    const db=req.result;
-    if(!db.objectStoreNames.contains(STORE)){
-     db.createObjectStore(STORE,{keyPath:'date'});
-    }
-   };
-
-   req.onsuccess=()=>resolve(req.result);
-   req.onerror=()=>reject(req.error);
-  });
- }
-
- async function dailyBackup(){
-  const today=todayDate();
-  const data={};
-
-  for(let i=0;i<localStorage.length;i++){
-   const key=localStorage.key(i);
-
-   if(PREFIXES.some(p=>key.startsWith(p))){
-    data[key]=localStorage.getItem(key);
-   }
-  }
-
-  if(!Object.keys(data).length)return;
-
-  const db=await openDB();
-
-  await new Promise((resolve,reject)=>{
-   const tx=db.transaction(STORE,'readwrite');
-   const store=tx.objectStore(STORE);
-   const check=store.get(today);
-
-   check.onsuccess=()=>{
-    if(!check.result){
-     store.add({
-      date:today,
-      createdAt:new Date().toISOString(),
-      version:'V16.1',
-      data:data
-     });
-    }
-   };
-
-   tx.oncomplete=resolve;
-   tx.onerror=()=>reject(tx.error);
-   tx.onabort=()=>reject(tx.error);
-  });
-
-  await new Promise((resolve,reject)=>{
-   const tx=db.transaction(STORE,'readwrite');
-   const store=tx.objectStore(STORE);
-   const req=store.getAll();
-
-   req.onsuccess=()=>{
-    const all=req.result.sort(
-     (a,b)=>b.date.localeCompare(a.date)
-    );
-
-    all.slice(30).forEach(x=>{
-     store.delete(x.date);
-    });
-   };
-
-   tx.oncomplete=resolve;
-   tx.onerror=()=>reject(tx.error);
-   tx.onabort=()=>reject(tx.error);
-  });
-
-  db.close();
- }
-
- window.addEventListener('load',()=>{
-  setTimeout(()=>{
-   dailyBackup().catch(e=>{
-    console.error('Daily backup error:',e);
-   });
-  },1500);
- });
-
-})();
-</script>
-<script>
-(function(){
- const DB='SRI_SABARI_DAILY_BACKUP';
- const STORE='dailyBackups';
-
- function showStatus(){
-  const box=document.createElement('div');
-  box.id='dailyBackupStatus';
-  box.style.cssText=
-   'position:fixed;bottom:10px;right:10px;z-index:99999;background:#176b45;color:white;padding:12px;border-radius:10px;font-size:13px;max-width:260px';
-  box.textContent='Backup நிலை சரிபார்க்கப்படுகிறது...';
-  document.body.appendChild(box);
-
-  if(!window.indexedDB){
-   box.textContent='Backup சேமிப்பு வசதி கிடைக்கவில்லை';
-   return;
-  }
-
-  const req=indexedDB.open(DB,1);
-
-  req.onsuccess=()=>{
-   const db=req.result;
-
-   if(!db.objectStoreNames.contains(STORE)){
-    box.textContent='இன்னும் Backup உருவாகவில்லை';
-    db.close();
-    return;
-   }
-
-   const tx=db.transaction(STORE,'readonly');
-   const r=tx.objectStore(STORE).getAll();
-
-   r.onsuccess=()=>{
-    const items=r.result.sort(
-     (a,b)=>b.date.localeCompare(a.date)
-    );
-
-    if(items.length){
-     box.textContent=
-      '✅ Backup பாதுகாப்பு\n'+
-      'மொத்தம்: '+items.length+
-      '\nகடைசி Backup: '+items[0].date;
-    }else{
-     box.textContent='இன்னும் Backup உருவாகவில்லை';
-    }
-
-    db.close();
-   };
-  };
-
-  req.onerror=()=>{
-   box.textContent='Backup நிலையைப் படிக்க முடியவில்லை';
-  };
- }
-
- window.addEventListener('load',()=>{
-  setTimeout(showStatus,2500);
- });
-})();
-</script>
-<script>
-(function(){
- const DB='SRI_SABARI_DAILY_BACKUP';
- const STORE='dailyBackups';
- const PREFIXES=['sriSabariV15','sriSabariV16'];
-
- function openDB(){
-  return new Promise((resolve,reject)=>{
-   const r=indexedDB.open(DB,1);
-   r.onsuccess=()=>resolve(r.result);
-   r.onerror=()=>reject(r.error);
-  });
- }
-
- function collectData(){
-  const data={};
-  for(let i=0;i<localStorage.length;i++){
-   const k=localStorage.key(i);
-   if(PREFIXES.some(p=>k.startsWith(p))){
-    data[k]=localStorage.getItem(k);
-   }
-  }
-  return data;
- }
-
- async function saveSnapshot(label){
-  const db=await openDB();
-  const data=collectData();
-
-  const date=label+'-'+new Date().toISOString();
-
-  await new Promise((resolve,reject)=>{
-   const tx=db.transaction(STORE,'readwrite');
-   tx.objectStore(STORE).add({
-    date,
-    createdAt:new Date().toISOString(),
-    version:'V16.1',
-    data
-   });
-   tx.oncomplete=resolve;
-   tx.onerror=()=>reject(tx.error);
-  });
-
-  db.close();
- }
-
- async function getBackups(){
-  const db=await openDB();
-  const items=await new Promise((resolve,reject)=>{
-   const tx=db.transaction(STORE,'readonly');
-   const r=tx.objectStore(STORE).getAll();
-   r.onsuccess=()=>resolve(r.result);
-   r.onerror=()=>reject(r.error);
-  });
-  db.close();
-  return items.sort((a,b)=>b.date.localeCompare(a.date));
- }
-
- function downloadBackup(item){
-  const blob=new Blob(
-   [JSON.stringify(item,null,2)],
-   {type:'application/json'}
-  );
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement('a');
-  a.href=url;
-  a.download='SRI-SABARI-BACKUP-'+
-   item.date.replace(/[^0-9A-Za-z-]/g,'_')+'.json';
-  a.click();
-  setTimeout(()=>URL.revokeObjectURL(url),2000);
- }
-
- async function restoreBackup(item){
-  if(!item || !item.data ||
-     typeof item.data!=='object'){
-   alert('Backup கோப்பு சரியானதல்ல.');
-   return;
-  }
-
-  const keys=Object.keys(item.data);
-  if(!keys.length ||
-     !keys.every(k=>PREFIXES.some(p=>k.startsWith(p)))){
-   alert('Backup தரவுகள் சரிபார்ப்பில் தோல்வியடைந்தன.');
-   return;
-  }
-
-  if(!confirm(
-   'முதலில் தற்போதைய தரவுகளுக்கு பாதுகாப்பு Backup எடுக்கப்படும்.\\n'+
-   'பிறகு தேர்ந்தெடுத்த Backup Restore செய்யப்படும்.\\n'+
-   'தொடரலாமா?'
-  ))return;
-
-  try{
-   await saveSnapshot('before-restore');
-
-   keys.forEach(k=>{
-    localStorage.setItem(k,item.data[k]);
-   });
-
-   alert('Restore முடிந்தது. செயலி மீண்டும் திறக்கப்படும்.');
-   location.reload();
-  }catch(e){
-   console.error(e);
-   alert('Restore செய்ய முடியவில்லை: '+e.message);
-  }
- }
-
- async function showPanel(){
-  let items;
-  try{
-   items=await getBackups();
-  }catch(e){
-   alert('Backup பட்டியலைப் பெற முடியவில்லை.');
-   return;
-  }
-
-  const old=document.getElementById('backupManager');
-  if(old)old.remove();
-
-  const panel=document.createElement('div');
-  panel.id='backupManager';
-  panel.style.cssText=
-   'position:fixed;inset:0;background:#0009;z-index:100000;display:flex;align-items:center;justify-content:center;padding:12px';
-
-  const card=document.createElement('div');
-  card.style.cssText=
-   'background:white;color:#18251e;width:100%;max-width:520px;max-height:85vh;overflow:auto;padding:18px;border-radius:14px;font-family:Arial,sans-serif';
-
-  const title=document.createElement('h3');
-  title.textContent='Backup Management';
-  card.appendChild(title);
-
-  const count=document.createElement('p');
-  count.textContent='மொத்த Backup: '+items.length;
-  card.appendChild(count);
-
-  const exportAll=document.createElement('button');
-  exportAll.textContent='முழு Backup பட்டியலை Download';
-  exportAll.style.cssText='padding:10px;margin:5px;background:#176b45;color:white;border:0;border-radius:7px';
-  exportAll.onclick=()=>{
-   const blob=new Blob(
-    [JSON.stringify(items,null,2)],
-    {type:'application/json'}
-   );
-   const url=URL.createObjectURL(blob);
-   const a=document.createElement('a');
-   a.href=url;
-   a.download='SRI-SABARI-ALL-BACKUPS.json';
-   a.click();
-   setTimeout(()=>URL.revokeObjectURL(url),2000);
-  };
-  card.appendChild(exportAll);
-
-  items.forEach(item=>{
-   const row=document.createElement('div');
-   row.style.cssText='border:1px solid #ddd;padding:10px;margin-top:10px;border-radius:8px';
-
-   const info=document.createElement('p');
-   info.textContent=item.date+' | '+Object.keys(item.data||{}).length+' தரவு பகுதிகள்';
-   row.appendChild(info);
-
-   const down=document.createElement('button');
-   down.textContent='Download';
-   down.style.cssText='padding:8px;margin:3px;background:#176b45;color:white;border:0;border-radius:6px';
-   down.onclick=()=>downloadBackup(item);
-   row.appendChild(down);
-
-   const restore=document.createElement('button');
-   restore.textContent='Restore';
-   restore.style.cssText='padding:8px;margin:3px;background:#b7791f;color:white;border:0;border-radius:6px';
-   restore.onclick=()=>restoreBackup(item);
-   row.appendChild(restore);
-
-   card.appendChild(row);
-  });
-
-  const close=document.createElement('button');
-  close.textContent='மூடு';
-  close.style.cssText='padding:10px;margin-top:15px;background:#555;color:white;border:0;border-radius:7px';
-  close.onclick=()=>panel.remove();
-  card.appendChild(close);
-
-  panel.appendChild(card);
-  panel.onclick=e=>{if(e.target===panel)panel.remove();};
-  document.body.appendChild(panel);
- }
-
- window.openSriSabariBackupManager=showPanel;
-
- window.addEventListener('load',()=>{
-  const btn=document.createElement('button');
-  btn.textContent='📦 Backup Management';
-  btn.style.cssText=
-   'position:fixed;bottom:65px;right:10px;z-index:99998;background:#176b45;color:white;padding:12px;border:0;border-radius:9px;font-weight:bold';
-  btn.onclick=showPanel;
-  document.body.appendChild(btn);
- });
-})();
 </script>
 </body></html>
