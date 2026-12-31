@@ -2783,8 +2783,68 @@ async function firebaseSyncNow(){
  catch(e){document.getElementById('firebaseStatus').textContent='Sync பிழை: '+e.message;alert('Firebase Sync பிழை: '+e.message)}
 }
 async function firebaseRestoreNow(){
- try{const {dbM}=await initFirebase();if(!fbAuth.currentUser)await firebaseSignIn(false);if(!fbAuth.currentUser)throw Error('Firebase Login செய்யவும்');fbUser=fbAuth.currentUser;const ref=dbM.doc(fbDb,'users',fbUser.uid,'store','main'),snap=await dbM.getDoc(ref);if(!snap.exists())throw Error('இந்த Firebase கணக்கில் Backup இல்லை');const data=snap.data();if(!data.localData)throw Error('Cloud தரவு வடிவம் தவறானது');if(!confirm('Cloud தரவை இந்த சாதனத்தில் Restore செய்யவா? தற்போதைய உள்ளூர் தரவு மாற்றப்படும். முதலில் Backup எடுக்கவும்.'))return;Object.entries(data.localData).forEach(([k,v])=>localStorage.setItem(k,v));alert('Cloud Restore முடிந்தது. பக்கம் மீண்டும் திறக்கப்படும்.');location.reload()}
- catch(e){document.getElementById('firebaseStatus').textContent='Restore பிழை: '+e.message;alert('Firebase Restore பிழை: '+e.message)}
+ try{
+  const {dbM}=await initFirebase();
+  if(!fbAuth.currentUser)await firebaseSignIn(false);
+  if(!fbAuth.currentUser)throw Error('Firebase Login செய்யவும்');
+  fbUser=fbAuth.currentUser;
+
+  const ref=dbM.doc(fbDb,'users',fbUser.uid,'store','main');
+  const snap=await dbM.getDoc(ref);
+  let restoredMap=null;
+
+  if(snap.exists() && snap.data()?.localData && typeof snap.data().localData==='object'){
+   restoredMap=snap.data().localData;
+  }else{
+   // Fallback: read storeSync/main
+   const syncSnap=await dbM.getDoc(dbM.doc(fbDb,'storeSync','main'));
+   const map={};
+   if(syncSnap.exists()){
+    const sd=syncSnap.data()||{};
+    if(Array.isArray(sd.products))map[KEYS.products]=JSON.stringify(sd.products);
+    if(Array.isArray(sd.sales))map[KEYS.sales]=JSON.stringify(sd.sales);
+    if(Array.isArray(sd.purchases))map[KEYS.purchases]=JSON.stringify(sd.purchases);
+    if(Array.isArray(sd.customers))map[KEYS.customers]=JSON.stringify(sd.customers);
+    if(Array.isArray(sd.suppliers))map[V15_SUP]=JSON.stringify(sd.suppliers);
+    if(Array.isArray(sd.expenses))map[V15_EXP]=JSON.stringify(sd.expenses);
+    if(Array.isArray(sd.receipts))map[V15_REC]=JSON.stringify(sd.receipts);
+    if(Array.isArray(sd.stockAdjustments))map[KEYS.adjustments]=JSON.stringify(sd.stockAdjustments);
+    if(sd.settings && typeof sd.settings==='object')map[V15_SET]=JSON.stringify(sd.settings);
+    if(sd.nextBill)map['sriSabariV15NextBill']=String(sd.nextBill);
+    if(sd.nextPurchase)map['sriSabariV15NextPurchase']=String(sd.nextPurchase);
+   }
+   // Fallback: read root collections if any key is still missing
+   const colMap=[
+    ['products',KEYS.products],
+    ['sales',KEYS.sales],
+    ['purchases',KEYS.purchases],
+    ['customers',KEYS.customers],
+    ['suppliers',V15_SUP],
+    ['expenses',V15_EXP]
+   ];
+   for(const [colName,lsKey] of colMap){
+    if(map[lsKey])continue;
+    const qs=await dbM.getDocs(dbM.collection(fbDb,colName));
+    if(!qs.empty){
+     const arr=qs.docs.map(d=>({id:d.id,...d.data()}));
+     map[lsKey]=JSON.stringify(arr);
+    }
+   }
+   if(Object.keys(map).length)restoredMap=map;
+  }
+
+  if(!restoredMap)throw Error('Cloud தரவு வடிவம் தவறானது அல்லது Backup இல்லை');
+  if(!confirm('Cloud தரவை இந்த சாதனத்தில் Restore செய்யவா? முதலில் உள்ளூர் Backup எடுக்கவும்.'))return;
+
+  Object.entries(restoredMap).forEach(([k,v])=>{
+   if(typeof v==='string')localStorage.setItem(k,v);
+  });
+  alert('Cloud Restore முடிந்தது. பக்கம் மீண்டும் திறக்கப்படும்.');
+  location.reload();
+ }catch(e){
+  document.getElementById('firebaseStatus').textContent='Restore பிழை: '+e.message;
+  alert('Firebase Restore பிழை: '+e.message);
+ }
 }
 function firebaseSyncStatus(){document.getElementById('firebaseStatus').textContent=localStorage.getItem('sriSabariV15FirebaseConfig')?'Firebase Config சேமிக்கப்பட்டுள்ளது. Login செய்து Upload / Restore பயன்படுத்தலாம்.':'Firebase Config இல்லை.'}
 document.addEventListener('DOMContentLoaded',()=>{enforceLocalPin();renderStockAdjustmentHistory();renderExpiryTracking();showLowStockAlerts()});
@@ -2909,8 +2969,6 @@ addUI();v16Refresh();
  window.stopBarcodeScanner=function(){if(window.barcodeTimer)clearInterval(window.barcodeTimer);window.barcodeTimer=null;if(window.barcodeStream)window.barcodeStream.getTracks().forEach(t=>t.stop());window.barcodeStream=null;if(window.html5QrCode){window.html5QrCode.stop().catch(()=>{});window.html5QrCode.clear().catch(()=>{});window.html5QrCode=null}const v=$id('barcodeVideo');if(v){v.pause();v.srcObject=null;v.style.display='none'}const box=$id('html5QrReader');if(box)box.style.display='none'};
  // refresh report print controls after Reports page opens
  const _show=window.showPage; if(_show)window.showPage=function(id){_show(id);if(id==='reports'){addReportPrintButtons();if(typeof renderSales==='function')renderSales()}};
-})();
-
 })();
 
 </script>
