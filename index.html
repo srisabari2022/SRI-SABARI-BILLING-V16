@@ -2972,4 +2972,214 @@ addUI();v16Refresh();
 })();
 
 </script>
+  <script>
+async function firebaseRestoreNow(){
+ try{
+  const {dbM}=await initFirebase();
+
+  if(!fbAuth.currentUser) await firebaseSignIn(false);
+  if(!fbAuth.currentUser) throw Error('Firebase Login செய்யவும்');
+
+  fbUser=fbAuth.currentUser;
+
+  const ref=dbM.doc(fbDb,'users',fbUser.uid,'store','main');
+  const snap=await dbM.getDoc(ref);
+
+  if(!snap.exists()) throw Error('Firebase Backup இல்லை');
+
+  const cloud=snap.data()||{};
+  const source=cloud.data||cloud.localData;
+
+  if(!source || typeof source!=='object')
+   throw Error('Cloud Data கிடைக்கவில்லை');
+
+  const map={};
+
+  if(source.localData && typeof source.localData==='object'){
+   Object.assign(map,source.localData);
+  }else{
+   const fields={
+    products:KEYS.products,
+    sales:KEYS.sales,
+    purchases:KEYS.purchases,
+    customers:KEYS.customers,
+    suppliers:V15_SUP,
+    expenses:V15_EXP,
+    customerPayments:V15_REC,
+    receipts:V15_REC,
+    supplierPayments:V15_SUP_PAY,
+    stockAdjustments:KEYS.adjustments,
+    settings:V15_SET
+   };
+
+   Object.entries(fields).forEach(([field,key])=>{
+    if(source[field]!==undefined){
+     map[key]=JSON.stringify(source[field]);
+    }
+   });
+
+   if(source.nextBill!==undefined)
+    map.sriSabariV15NextBill=String(source.nextBill);
+
+   if(source.nextPurchase!==undefined)
+    map.sriSabariV15NextPurchase=String(source.nextPurchase);
+  }
+
+  const arr=JSON.parse(map[KEYS.products]||'[]');
+
+  if(!Array.isArray(arr)||arr.length!==382)
+   throw Error('382 பொருட்கள் சரிபார்ப்பு தோல்வி. Restore நிறுத்தப்பட்டது.');
+
+  if(!confirm('Firebase-ல் 382 பொருட்கள் உள்ளன. Restore செய்யவா?')) return;
+
+  const backup={};
+  const keys=[
+   ...Object.values(KEYS),V15_SUP,V15_EXP,V15_REC,
+   V15_SET,V15_SUP_PAY,
+   'sriSabariV15NextBill','sriSabariV15NextPurchase'
+  ];
+
+  keys.forEach(k=>{
+   const v=localStorage.getItem(k);
+   if(v!==null) backup[k]=v;
+  });
+
+  localStorage.setItem(
+   'sriSabariV16BeforeCloudRestoreBackup',
+   JSON.stringify(backup)
+  );
+
+  Object.entries(map).forEach(([k,v])=>{
+   if(typeof v==='string') localStorage.setItem(k,v);
+  });
+
+  alert('Restore வெற்றி! 382 பொருட்கள் மீட்டெடுக்கப்பட்டன.');
+  location.reload();
+
+ }catch(e){
+  document.getElementById('firebaseStatus').textContent='Restore பிழை: '+e.message;
+  alert('Restore பிழை: '+e.message);
+ }
+}
+</script>
+  <script>
+async function firebaseRestoreNow(){
+ try{
+  const {dbM}=await initFirebase();
+
+  if(!fbAuth.currentUser) await firebaseSignIn(false);
+  if(!fbAuth.currentUser) throw Error('Firebase Login செய்யவும்');
+
+  fbUser=fbAuth.currentUser;
+
+  const ref=dbM.doc(fbDb,'users',fbUser.uid,'store','main');
+  const snap=await dbM.getDoc(ref);
+
+  if(!snap.exists()) throw Error('Firebase Backup இல்லை');
+
+  const cloud=snap.data()||{};
+  const raw=cloud.data||cloud.localData;
+
+  if(!raw || typeof raw!=='object')
+   throw Error('Cloud Data கிடைக்கவில்லை');
+
+  const source=raw.localData &&
+   typeof raw.localData==='object' ? raw.localData : raw;
+
+  const map={};
+
+  const fields={
+   products:KEYS.products,
+   sales:KEYS.sales,
+   purchases:KEYS.purchases,
+   customers:KEYS.customers,
+   suppliers:V15_SUP,
+   expenses:V15_EXP,
+    settings:V15_SET,
+
+   supplierPayments:V15_SUP_PAY,
+   stockAdjustments:KEYS.adjustments
+  };
+
+  Object.entries(fields).forEach(([field,key])=>{
+   if(Object.prototype.hasOwnProperty.call(source,field)){
+    map[key]=JSON.stringify(source[field]);
+   }
+  });
+
+  Object.values(KEYS).forEach(key=>{
+   if(typeof source[key]==='string') map[key]=source[key];
+  });
+
+  [
+   V15_SUP,V15_EXP,V15_REC,V15_SET,V15_SUP_PAY
+  ].forEach(key=>{
+   if(typeof source[key]==='string') map[key]=source[key];
+  });
+
+  const expected={
+   [KEYS.products]:382,
+   [KEYS.sales]:45,
+   [KEYS.purchases]:5,
+   [KEYS.customers]:3,
+   [V15_SUP]:1,
+   [V15_EXP]:0
+  };
+
+  for(const [key,count] of Object.entries(expected)){
+   const arr=JSON.parse(map[key]||'null');
+   if(!Array.isArray(arr)||arr.length!==count){
+    throw Error('தரவு சரிபார்ப்பு தோல்வி: '+key);
+   }
+  }
+
+  if(source.nextBill!==undefined)
+   map.sriSabariV15NextBill=String(source.nextBill);
+
+  if(source.nextPurchase!==undefined)
+   map.sriSabariV15NextPurchase=String(source.nextPurchase);
+
+  if(!confirm(
+   'Firebase தரவு சரிபார்க்கப்பட்டது.\n'+
+   'பொருட்கள்: 382\nவிற்பனை: 45\n'+
+   'கொள்முதல்: 5\nவாடிக்கையாளர்கள்: 3\n'+
+   'சப்ளையர்கள்: 1\n\n'+
+   'முதலில் உள்ளூர் Backup எடுத்து Restore செய்யவா?'
+  )) return;
+
+  const keys=[
+   ...Object.values(KEYS),
+   V15_SUP,V15_EXP,V15_REC,V15_SET,V15_SUP_PAY,
+   'sriSabariV15NextBill',
+   'sriSabariV15NextPurchase'
+  ];
+
+  const backup={};
+  keys.forEach(k=>{
+   const v=localStorage.getItem(k);
+   if(v!==null) backup[k]=v;
+  });
+
+  localStorage.setItem(
+   'sriSabariV16BeforeCloudRestoreBackup',
+   JSON.stringify(backup)
+  );
+
+  if(!localStorage.getItem('sriSabariV16BeforeCloudRestoreBackup'))
+   throw Error('உள்ளூர் Backup உருவாக்க முடியவில்லை');
+
+  Object.entries(map).forEach(([k,v])=>{
+   localStorage.setItem(k,v);
+  });
+
+  alert('Restore முடிந்தது. பக்கம் மீண்டும் திறக்கப்படும்.');
+  location.reload();
+
+ }catch(e){
+  document.getElementById('firebaseStatus').textContent=
+   'Restore பிழை: '+e.message;
+  alert('Restore பிழை: '+e.message);
+ }
+}
+</script>
 </body></html>
